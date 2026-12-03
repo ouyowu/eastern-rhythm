@@ -1,7 +1,8 @@
 # eastern-rhythm — notes for Claude
 
 Mobile-first web app: birth data → deterministic BaZi chart (JSON) → LLM writes short, actionable readings →
-free result card + paid report, weekly email (+ optional .ics). Languages: 繁體中文, 简体中文 (新馬), English.
+free result card + paid report, weekly email (+ optional .ics). Languages: 繁體中文 and English only (user decided
+2026-12-03 not to add 简体).
 
 ## 工作原则（用户要求，所有项目通用，优先于默认习惯）
 
@@ -34,7 +35,12 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - `app/[lang]/` — Next.js App Router, one route per language (`/zh-Hant`, `/en`); `page.tsx` is a server-rendered GET
   form, no client JS yet. `proxy.ts` redirects paths without a language from Accept-Language (any zh → 繁體).
 - `src/i18n/` — UI strings and display terms (ten gods, elements, pinyin). Engine output stays in Chinese characters;
-  only display changes. Adding 简体 = one more entry per table.
+  only display changes.
+- `src/reading/` — weekly reading: `signals.ts` (chart + week → model input, every fact a citable signal id),
+  `prompt.ts`, `validate.ts` (zod shape + checks: dates only as `12/10（週四）` / `Dec 10 (Thu)` with the right weekday
+  and inside the week, text dates and 冲/合 claims backed by cited signals, 干支 only from chart/week, lengths, banned
+  phrases, Traditional script, no hour-pillar talk without a birth time), `generate.ts` (ask → validate → retry ×3;
+  the model call is injected). A reading that never passes is not shown.
 - `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).

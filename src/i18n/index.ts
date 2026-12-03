@@ -1,5 +1,5 @@
 // UI strings and chart terms for each language. Chart facts stay in Chinese characters inside the engine;
-// this module only changes how they are shown. Adding 简体 later = one more entry in each table.
+// this module only changes how they are shown.
 import type { Element } from "@/engine/chart";
 import type { City } from "@/engine/cities";
 
