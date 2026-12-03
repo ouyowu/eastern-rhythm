@@ -42,7 +42,11 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   phrases, Traditional script, no hour-pillar talk without a birth time), `generate.ts` (ask → validate → retry ×3;
   the model call is injected; `provider.ts` returns none until the eval). A reading that never passes is not shown.
   `sample.ts` holds hand-written readings for the example chart, checked by the validator in tests.
-- Result page: chart, then `ReadingCard` — free shows headline, hook and one action; locked parts are not sent to the
+- `src/reading/cache.ts` — each chart + week + language is generated once (`readings`, keyed by a hash of the input;
+  a reading that never validated is stored as failed, a thrown model error is not stored). The page and the weekly
+  email both go through `getOrGenerate`. New readings from the page are capped at 5 per IP per hour and 300 per day
+  (`reading_starts`); stored ones are always served. Re-run `db/schema.sql` after deploying schema changes.
+- Result page: chart, then `ReadingCard` streamed in via `<Suspense>` (`WeeklyReading.tsx`) — free shows headline, hook and one action; locked parts are not sent to the
   browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
 - `src/email/weekly.ts` — Monday email (subject, HTML, text). Tables and inline styles only; escape everything; font
   names in single quotes (they sit inside `style="..."`). Needs a postal address (CAN-SPAM). `confirm.ts` is the

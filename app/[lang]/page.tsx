@@ -1,4 +1,4 @@
-// Skeleton: a plain form (GET) that renders the deterministic chart on the server. No LLM, no payment yet.
+// A plain form (GET) that renders the deterministic chart on the server; the weekly reading streams in after it.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
@@ -6,13 +6,9 @@ import { CITIES } from "@/engine/cities";
 import { parseBirth } from "@/birth";
 import type { StoredBirth } from "@/subscribe/store";
 import { SubscribeForm } from "./SubscribeForm";
-import { transitsFor } from "@/engine/transits";
-import { generateWeeklyReading } from "@/reading/generate";
+import { Suspense } from "react";
 import { getCallModel } from "@/reading/provider";
-import { buildReadingInput, type ReadingInput } from "@/reading/signals";
-import type { WeeklyReading } from "@/reading/validate";
-import { todayIn } from "@/reading/week";
-import { ReadingCard } from "./ReadingCard";
+import { WeeklyReading } from "./WeeklyReading";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -31,15 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const t = messages(lang);
   const { chart, birth, error } = compute(query, t);
 
-  // Seven days from today. The birth city's time zone stands in for where the user lives now.
-  let reading: { reading: WeeklyReading; input: ReadingInput } | null = null;
   const call = getCallModel();
-  if (chart && call) {
-    const start = todayIn(birth!.timeZone);
-    const input = buildReadingInput(chart, transitsFor(chart, start, 7), lang, start.year);
-    const result = await generateWeeklyReading(input, call);
-    if (result.reading) reading = { reading: result.reading, input };
-  }
   const v = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : undefined);
   const other: Lang = lang === "en" ? "zh-Hant" : "en";
   const qs = new URLSearchParams(Object.entries(query).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
@@ -117,7 +105,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </section>
       )}
 
-      {chart && (reading ? <ReadingCard {...reading} lang={lang} full={false} /> : <p className="muted">{t.readingPending}</p>)}
+      {chart && (call ? (
+        <Suspense fallback={<p className="muted">{t.readingLoading}</p>}>
+          <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} call={call} />
+        </Suspense>
+      ) : <p className="muted">{t.readingPending}</p>)}
 
       {chart && <SubscribeForm lang={lang} query={query} />}
 

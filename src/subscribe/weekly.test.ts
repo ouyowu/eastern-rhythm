@@ -56,4 +56,15 @@ describe("runWeekly", () => {
     expect(r.failed).toHaveLength(1);
     expect((await runWeekly({ ...opts(), call: sample })).sent).toBe(1);
   });
+
+  it("generates one reading for subscribers with the same chart", async () => {
+    const token = await requestSubscription(sql, {
+      email: "b@example.com", lang: "zh-Hant", timeZone: "Asia/Taipei", birth: { ...SAMPLE_BIRTH, cityId: "beijing" },
+    });
+    await confirmSubscription(sql, token!);
+    let calls = 0;
+    const r = await runWeekly({ ...opts(), call: async () => (calls++, sample()) });
+    expect(r.sent).toBe(2);
+    expect(calls).toBe(1);
+  });
 });

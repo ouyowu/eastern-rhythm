@@ -5,7 +5,8 @@ import { buildChart } from "@/engine/chart";
 import { transitsFor } from "@/engine/transits";
 import type { SendEmail } from "@/email/send";
 import { renderWeeklyEmail } from "@/email/weekly";
-import { generateWeeklyReading, type CallModel } from "@/reading/generate";
+import { getOrGenerate, purgeReadings } from "@/reading/cache";
+import type { CallModel } from "@/reading/generate";
 import { buildReadingInput } from "@/reading/signals";
 import { dueSubscribers, markSent, purgeUnconfirmed } from "./store";
 
@@ -32,6 +33,7 @@ export interface WeeklyRunResult {
 
 export async function runWeekly(o: WeeklyRunOptions): Promise<WeeklyRunResult> {
   const result: WeeklyRunResult = { purged: await purgeUnconfirmed(o.sql, o.now), sent: 0, skipped: [], failed: [] };
+  await purgeReadings(o.sql, o.now);
   // Nothing unvalidated is ever sent, so without a model nobody is due anything yet.
   if (!o.call) return { ...result, noModel: true };
 
@@ -39,7 +41,8 @@ export async function runWeekly(o: WeeklyRunOptions): Promise<WeeklyRunResult> {
     const [year, month, day] = s.local_monday.split("-").map(Number);
     const chart = buildChart(s.birth);
     const input = buildReadingInput(chart, transitsFor(chart, { year, month, day }, 7), s.lang, year);
-    const { reading } = await generateWeeklyReading(input, o.call);
+    // Subscribers with the same chart share one reading, and a re-run does not pay twice.
+    const { reading } = await getOrGenerate(o.sql, input, o.call);
     if (!reading) {
       await markSent(o.sql, s.id, s.local_monday);
       result.skipped.push(s.id);
