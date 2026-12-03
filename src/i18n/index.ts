@@ -1,0 +1,103 @@
+// UI strings and chart terms for each language. Chart facts stay in Chinese characters inside the engine;
+// this module only changes how they are shown. Adding 简体 later = one more entry in each table.
+import type { Element } from "@/engine/chart";
+import type { City } from "@/engine/cities";
+
+export const LANGS = ["zh-Hant", "en"] as const;
+export type Lang = (typeof LANGS)[number];
+export const isLang = (s: string): s is Lang => (LANGS as readonly string[]).includes(s);
+
+/** Picks a language from an Accept-Language header: any Chinese → 繁體, otherwise English. */
+export function langFromAcceptLanguage(header: string | null): Lang {
+  const first = (header ?? "").split(",").map((p) => p.trim().toLowerCase())
+    .find((p) => p.startsWith("zh") || p.startsWith("en"));
+  return first?.startsWith("zh") ? "zh-Hant" : "en";
+}
+
+const UI = {
+  "zh-Hant": {
+    title: "30 秒看懂你的能量節律",
+    trust: "天文真太陽時排盤 · 無需註冊即可查看簡版",
+    birthDate: "出生日期",
+    birthTime: "出生時間",
+    unknownTime: "不記得時辰",
+    birthPlace: "出生地",
+    gender: "性別",
+    female: "女",
+    male: "男",
+    submit: "生成我的命盤",
+    pillars: { year: "年柱", month: "月柱", day: "日柱", hour: "時柱" },
+    dayMasterTag: "日主",
+    trueSolar: (t: string, m: number) => `真太陽時 ${t}（校正 ${m} 分鐘）`,
+    noHour: "未提供時辰：不排時柱",
+    ambiguous: "。出生當天交節氣，月柱可能有兩種，請盡量提供時間。",
+    dayMaster: "日主",
+    fiveElements: "五行：",
+    luck: "大運：",
+    age: (n: number) => `${n}歲`,
+    luckApprox: "（起運歲數為估算）",
+    errInvalid: "資料不完整，請檢查日期、時間與出生地。",
+    errNoTime: "請填出生時間，或勾選「不記得時辰」。",
+    errRange: "目前支援 1901–2099 年。",
+    switchTo: "English",
+  },
+  en: {
+    title: "Decode your Eastern Energy Rhythm in 30 seconds",
+    trust: "Astronomical true solar time · No sign-up for the free summary",
+    birthDate: "Date of birth",
+    birthTime: "Time of birth",
+    unknownTime: "I don't know my birth time",
+    birthPlace: "Place of birth",
+    gender: "Gender",
+    female: "Female",
+    male: "Male",
+    submit: "Generate my chart",
+    pillars: { year: "Year", month: "Month", day: "Day", hour: "Hour" },
+    dayMasterTag: "Day Master",
+    trueSolar: (t: string, m: number) => `True solar time ${t} (${m > 0 ? "+" : ""}${m} min)`,
+    noHour: "No birth time given: hour pillar left out",
+    ambiguous: ". A solar term begins on your birth date, so the month pillar has two possibilities — add your birth time if you can.",
+    dayMaster: "Day Master",
+    fiveElements: "Five elements: ",
+    luck: "10-year cycles: ",
+    age: (n: number) => `age ${n}`,
+    luckApprox: " (start ages estimated)",
+    errInvalid: "Some details are missing. Please check the date, time and place.",
+    errNoTime: "Enter a birth time, or tick “I don't know my birth time”.",
+    errRange: "Years 1901–2099 are supported.",
+    switchTo: "繁體中文",
+  },
+};
+export type Messages = (typeof UI)["en"];
+export const messages = (lang: Lang): Messages => UI[lang];
+
+// lunar-javascript returns simplified ten-god names.
+const TEN_GODS: Record<string, Record<Lang, string>> = {
+  比肩: { "zh-Hant": "比肩", en: "Companion" },
+  劫财: { "zh-Hant": "劫財", en: "Rob Wealth" },
+  食神: { "zh-Hant": "食神", en: "Eating God" },
+  伤官: { "zh-Hant": "傷官", en: "Hurting Officer" },
+  偏财: { "zh-Hant": "偏財", en: "Indirect Wealth" },
+  正财: { "zh-Hant": "正財", en: "Direct Wealth" },
+  七杀: { "zh-Hant": "七殺", en: "Seven Killings" },
+  正官: { "zh-Hant": "正官", en: "Direct Officer" },
+  偏印: { "zh-Hant": "偏印", en: "Indirect Resource" },
+  正印: { "zh-Hant": "正印", en: "Direct Resource" },
+};
+export const tenGod = (term: string, lang: Lang) => TEN_GODS[term]?.[lang] ?? term;
+export const TEN_GOD_TERMS = Object.keys(TEN_GODS);
+
+const ELEMENT_EN: Record<Element, string> = { 木: "Wood", 火: "Fire", 土: "Earth", 金: "Metal", 水: "Water" };
+export const element = (el: Element, lang: Lang) => (lang === "en" ? ELEMENT_EN[el] : el);
+
+const STEM_PINYIN: Record<string, string> = {
+  甲: "Jia", 乙: "Yi", 丙: "Bing", 丁: "Ding", 戊: "Wu", 己: "Ji", 庚: "Geng", 辛: "Xin", 壬: "Ren", 癸: "Gui",
+};
+const BRANCH_PINYIN: Record<string, string> = {
+  子: "Zi", 丑: "Chou", 寅: "Yin", 卯: "Mao", 辰: "Chen", 巳: "Si",
+  午: "Wu", 未: "Wei", 申: "Shen", 酉: "You", 戌: "Xu", 亥: "Hai",
+};
+/** Romanised pillar for English pages, e.g. 癸酉 → "Gui You". */
+export const pinyin = (ganzhi: string) => `${STEM_PINYIN[ganzhi[0]]} ${BRANCH_PINYIN[ganzhi[1]]}`;
+
+export const cityName = (c: City, lang: Lang) => (lang === "en" ? c.en : c.zhHant);

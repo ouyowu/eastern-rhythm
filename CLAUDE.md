@@ -31,11 +31,14 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - `src/engine/` — deterministic chart, no I/O: `solarTime.ts` (IANA zone → UTC → true solar time), `chart.ts`
   (pillars, ten gods, hidden stems, five-element counts, luck pillars; conventions listed in `CONVENTIONS`),
   `transits.ts` (daily 干支 + 冲 / 六合 / 五合 against the natal chart), `cities.ts` (starter birthplace list).
-- `app/` — Next.js App Router; `page.tsx` is a server-rendered GET form, no client JS yet.
+- `app/[lang]/` — Next.js App Router, one route per language (`/zh-Hant`, `/en`); `page.tsx` is a server-rendered GET
+  form, no client JS yet. `proxy.ts` redirects paths without a language from Accept-Language (any zh → 繁體).
+- `src/i18n/` — UI strings and display terms (ten gods, elements, pinyin). Engine output stays in Chinese characters;
+  only display changes. Adding 简体 = one more entry per table.
 - `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).
-- lunar-javascript returns simplified characters (七杀, 伤官); convert for 繁體 / English at display time.
+- lunar-javascript returns simplified ten-god names (七杀, 伤官); `tenGod()` converts them for display.
 
 ## MVP scope (phase 1)
 Landing + input → result card (free) → one paid product (single report) → weekly email (+ .ics as a calendar view, not

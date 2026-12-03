@@ -28,7 +28,7 @@
     },
     "allowJs": true
   },
-  "include": [
+  "include": ["proxy.ts", 
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
