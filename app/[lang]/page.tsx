@@ -1,9 +1,11 @@
 // Skeleton: a plain form (GET) that renders the deterministic chart on the server. No LLM, no payment yet.
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { z } from "zod";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
 import { CITIES } from "@/engine/cities";
+import { parseBirth } from "@/birth";
+import type { StoredBirth } from "@/subscribe/store";
+import { SubscribeForm } from "./SubscribeForm";
 import { transitsFor } from "@/engine/transits";
 import { generateWeeklyReading } from "@/reading/generate";
 import { getCallModel } from "@/reading/provider";
@@ -13,36 +15,13 @@ import { todayIn } from "@/reading/week";
 import { ReadingCard } from "./ReadingCard";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
-const Query = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  time: z.string().regex(/^\d{2}:\d{2}$/).optional(),
-  unknownTime: z.literal("on").optional(),
-  city: z.enum(CITIES.map((c) => c.id) as [string, ...string[]]),
-  gender: z.enum(["male", "female"]),
-});
-
 type Params = Record<string, string | string[] | undefined>;
 
-function compute(params: Params, t: Messages): { chart?: Chart; timeZone?: string; error?: string } {
+function compute(params: Params, t: Messages): { chart?: Chart; birth?: StoredBirth; error?: string } {
   if (!params.date) return {};
-  const q = Query.safeParse(params);
-  if (!q.success) return { error: t.errInvalid };
-  const { date, time, unknownTime, city, gender } = q.data;
-  if (!unknownTime && !time) return { error: t.errNoTime };
-  const [year, month, day] = date.split("-").map(Number);
-  if (year < 1901 || year > 2099) return { error: t.errRange };
-  const c = CITIES.find((x) => x.id === city)!;
-  const [hour, minute] = (time ?? "12:00").split(":").map(Number);
-  return {
-    timeZone: c.timeZone,
-    chart: buildChart({
-      date: { year, month, day },
-      time: unknownTime ? null : { hour, minute },
-      timeZone: c.timeZone,
-      longitude: c.longitude,
-      gender,
-    }),
-  };
+  const r = parseBirth(params);
+  if ("error" in r) return { error: t[r.error] };
+  return { chart: buildChart(r.birth), birth: r.birth };
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<Params> }) {
@@ -50,13 +29,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!isLang(lang)) notFound();
   const query = await searchParams;
   const t = messages(lang);
-  const { chart, timeZone, error } = compute(query, t);
+  const { chart, birth, error } = compute(query, t);
 
   // Seven days from today. The birth city's time zone stands in for where the user lives now.
   let reading: { reading: WeeklyReading; input: ReadingInput } | null = null;
   const call = getCallModel();
   if (chart && call) {
-    const start = todayIn(timeZone!);
+    const start = todayIn(birth!.timeZone);
     const input = buildReadingInput(chart, transitsFor(chart, start, 7), lang, start.year);
     const result = await generateWeeklyReading(input, call);
     if (result.reading) reading = { reading: result.reading, input };
@@ -139,6 +118,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       )}
 
       {chart && (reading ? <ReadingCard {...reading} lang={lang} full={false} /> : <p className="muted">{t.readingPending}</p>)}
+
+      {chart && <SubscribeForm lang={lang} query={query} />}
 
       <p className="disclaimer">{t.disclaimer}</p>
     </main>

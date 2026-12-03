@@ -1,0 +1,20 @@
+# Hourly trigger for the Monday email (Vercel Hobby crons run only once a day).
+# Local Monday 08:00 falls between Sunday 18:00 and Monday 20:00 UTC, and late sends are allowed until the
+# end of local Monday (Tuesday ~12:00 UTC), so it only runs Sunday–Tuesday.
+# Repository secrets needed: SITE_URL, CRON_SECRET.
+name: weekly-email
+on:
+  schedule:
+    - cron: "5 * * * 0,1,2"
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          curl --fail-with-body -sS -X POST "$SITE_URL/api/cron/weekly" \
+            -H "Authorization: Bearer $CRON_SECRET" --max-time 310
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}

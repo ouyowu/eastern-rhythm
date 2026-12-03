@@ -45,7 +45,17 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - Result page: chart, then `ReadingCard` — free shows headline, hook and one action; locked parts are not sent to the
   browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
 - `src/email/weekly.ts` — Monday email (subject, HTML, text). Tables and inline styles only; escape everything; font
-  names in single quotes (they sit inside `style="..."`). Needs a postal address (CAN-SPAM). Sending is not built yet.
+  names in single quotes (they sit inside `style="..."`). Needs a postal address (CAN-SPAM). `confirm.ts` is the
+  opt-in email, `send.ts` wraps Resend.
+- Subscriptions (free for now, user decided 2026-12-03; Vercel + Neon Postgres + Resend): `db/schema.sql` (run once),
+  `src/db/` (tagged-template `Sql`; Neon in production, PGlite in tests via `testDb()`), `src/subscribe/store.ts`
+  (double opt-in; an active address is never overwritten; unsubscribing DELETEs the row; unconfirmed rows go after
+  7 days), `src/subscribe/weekly.ts` (due = local Monday ≥ 08:00 and not yet sent this Monday; no model or no valid
+  reading → nothing sent). `src/birth.ts` parses birth fields for both the page and the subscribe action.
+- Confirm / unsubscribe links open a page with a button; only the POST changes data (mail scanners follow links).
+  `/api/unsubscribe` is the RFC 8058 one-click endpoint; `/api/cron/weekly` needs `Bearer $CRON_SECRET`.
+- Vercel Hobby crons run once a day, so `.github/workflows/weekly-email.yml` calls the cron endpoint hourly,
+  Sunday–Tuesday UTC. Environment variables: `.env.example`.
 - `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).
@@ -54,7 +64,7 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 ## MVP scope (phase 1)
 Landing + input → result card (free) → one paid product (single report) → weekly email (+ .ics as a calendar view, not
 as a notification channel: subscribed calendars refresh slowly and often drop alerts).
-Later, not now: subscription, LINE / Telegram / Web Push, compatibility (合盤), follow-up chat, MCP links.
+Later, not now: paid subscription, LINE / Telegram / Web Push, compatibility (合盤), follow-up chat, MCP links.
 
 ## Open decisions (ask the user)
 - BaZi school for strength / favorable elements.

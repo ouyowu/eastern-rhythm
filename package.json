@@ -10,13 +10,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "lunar-javascript": "^1.7.8",
     "next": "16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "resend": "^6.41.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
