@@ -24,6 +24,19 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - No medical, legal or guaranteed-financial claims; risky days are framed as "slow-down windows". Entertainment disclaimer.
 - Birth data is personal data: store the minimum, allow deletion.
 
+## Commands
+- `pnpm install` · `pnpm dev` · `pnpm test` (vitest) · `pnpm typecheck` · `pnpm build`
+
+## Layout
+- `src/engine/` — deterministic chart, no I/O: `solarTime.ts` (IANA zone → UTC → true solar time), `chart.ts`
+  (pillars, ten gods, hidden stems, five-element counts, luck pillars; conventions listed in `CONVENTIONS`),
+  `transits.ts` (daily 干支 + 冲 / 六合 / 五合 against the natal chart), `cities.ts` (starter birthplace list).
+- `app/` — Next.js App Router; `page.tsx` is a server-rendered GET form, no client JS yet.
+- `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
+- Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
+  1949-10-01 甲子, NOAA equation of time, historical DST).
+- lunar-javascript returns simplified characters (七杀, 伤官); convert for 繁體 / English at display time.
+
 ## MVP scope (phase 1)
 Landing + input → result card (free) → one paid product (single report) → weekly email (+ .ics as a calendar view, not
 as a notification channel: subscribed calendars refresh slowly and often drop alerts).
