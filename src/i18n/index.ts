@@ -40,6 +40,18 @@ const UI = {
     errNoTime: "請填出生時間，或勾選「不記得時辰」。",
     errRange: "目前支援 1901–2099 年。",
     switchTo: "English",
+    weekTitle: (s: string, e: string) => `${s} – ${e} 本週節律`,
+    categories: { money: "搞錢／工作", emotion: "情緒／避坑", habit: "微習慣" },
+    lockedTitle: "完整版還包括",
+    lockedItems: ["另外兩張本週行動卡", "本週行事曆提醒（可匯入手機日曆）", "每週一早上 8 點推送下一週"],
+    unlock: "解鎖完整版（即將開放）",
+    calendar: "行事曆提醒",
+    readingPending: "本週解讀稍後提供。",
+    disclaimer: "內容僅供娛樂與自我反思參考，不構成醫療、法律或投資建議。",
+    emailIntro: "這是你下週的能量節律。",
+    emailUnsubscribe: "取消訂閱",
+    emailWhy: "你收到這封信，是因為你在 Eastern Rhythm 訂閱了每週節律。",
+    emailOpen: "在網頁上查看",
   },
   en: {
     title: "Decode your Eastern Energy Rhythm in 30 seconds",
@@ -66,6 +78,18 @@ const UI = {
     errNoTime: "Enter a birth time, or tick “I don't know my birth time”.",
     errRange: "Years 1901–2099 are supported.",
     switchTo: "繁體中文",
+    weekTitle: (s: string, e: string) => `Your rhythm, ${s} – ${e}`,
+    categories: { money: "Money & work", emotion: "Emotions", habit: "Small habit" },
+    lockedTitle: "The full version adds",
+    lockedItems: ["Two more action cards for this week", "Calendar reminders you can add to your phone", "A new reading every Monday at 8 am"],
+    unlock: "Unlock the full version (coming soon)",
+    calendar: "Calendar reminders",
+    readingPending: "This week's reading is coming soon.",
+    disclaimer: "For entertainment and self-reflection only. Not medical, legal or financial advice.",
+    emailIntro: "Here is your energy rhythm for the week ahead.",
+    emailUnsubscribe: "Unsubscribe",
+    emailWhy: "You are receiving this because you subscribed to the weekly rhythm on Eastern Rhythm.",
+    emailOpen: "View in your browser",
   },
 };
 export type Messages = (typeof UI)["en"];
@@ -101,3 +125,12 @@ const BRANCH_PINYIN: Record<string, string> = {
 export const pinyin = (ganzhi: string) => `${STEM_PINYIN[ganzhi[0]]} ${BRANCH_PINYIN[ganzhi[1]]}`;
 
 export const cityName = (c: City, lang: Lang) => (lang === "en" ? c.en : c.zhHant);
+
+/** "2026-12-07" → "12/7（週一）" or "Dec 7 (Mon)", the same form readings use. */
+export function shortDate(date: string, lang: Lang): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  const wd = d.getUTCDay();
+  return lang === "en"
+    ? `${d.toLocaleString("en-US", { month: "short", timeZone: "UTC" })} ${d.getUTCDate()} (${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wd]})`
+    : `${d.getUTCMonth() + 1}/${d.getUTCDate()}（週${"日一二三四五六"[wd]}）`;
+}

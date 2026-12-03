@@ -3,6 +3,7 @@ import { buildChart } from "@/engine/chart";
 import { transitsFor } from "@/engine/transits";
 import { generateWeeklyReading, type CallModel } from "./generate";
 import { buildReadingInput } from "./signals";
+import { SAMPLE_READINGS } from "./sample";
 import { validateReading, type WeeklyReading } from "./validate";
 
 // 甲戌 壬申 癸酉 己未; week of 2026-12-07: 12-07 乙卯 (冲 day branch 酉, 六合 year branch 戌), 12-10 戊午 (五合 day master, 六合 hour 未).
@@ -11,29 +12,8 @@ const week = transitsFor(chart, { year: 2026, month: 12, day: 7 }, 7);
 const zh = buildReadingInput(chart, week, "zh-Hant", 2026);
 const en = buildReadingInput(chart, week, "en", 2026);
 
-const goodZh: WeeklyReading = {
-  headline: "先收拳，後半週再出擊",
-  hook: "你常替別人把事情扛下來，這週前半段容易越扛越煩。",
-  hookBasis: ["natal.dayMaster"],
-  actions: [
-    { category: "money", text: "報價和談判排在 12/10（週四），這天的五合讓你更容易談成。", basis: ["day.2026-12-10.五合.day"] },
-    { category: "emotion", text: "12/7（週一）沖到日支，重要訊息先放兩小時再發。", basis: ["day.2026-12-07.冲.day"] },
-    { category: "habit", text: "卡關時離開座位走十分鐘，比硬撐更有效。", basis: ["natal.fiveElements"] },
-  ],
-  calendar: [{ date: "2026-12-07", title: "放慢日：重大決定緩半天", basis: ["day.2026-12-07.冲.day"] }],
-};
-
-const goodEn: WeeklyReading = {
-  headline: "Hold back early, push late",
-  hook: "You tend to carry everyone's load; early this week that turns into quiet resentment.",
-  hookBasis: ["natal.dayMaster"],
-  actions: [
-    { category: "money", text: "Put pitches and negotiations on Dec 10 (Thu), your strongest day for agreement.", basis: ["day.2026-12-10.五合.day"] },
-    { category: "emotion", text: "Dec 7 (Mon) is a friction day: let important replies sit for two hours.", basis: ["day.2026-12-07.冲.day"] },
-    { category: "habit", text: "When stuck, walk for ten minutes instead of forcing it.", basis: ["natal.fiveElements"] },
-  ],
-  calendar: [{ date: "2026-12-07", title: "Slow-down window: delay big decisions", basis: ["day.2026-12-07.冲.day"] }],
-};
+const goodZh = SAMPLE_READINGS["zh-Hant"];
+const goodEn = SAMPLE_READINGS.en;
 
 const withAction = (r: WeeklyReading, i: number, patch: Partial<WeeklyReading["actions"][number]>): WeeklyReading => ({
   ...r,

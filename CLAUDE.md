@@ -40,7 +40,12 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   `prompt.ts`, `validate.ts` (zod shape + checks: dates only as `12/10（週四）` / `Dec 10 (Thu)` with the right weekday
   and inside the week, text dates and 冲/合 claims backed by cited signals, 干支 only from chart/week, lengths, banned
   phrases, Traditional script, no hour-pillar talk without a birth time), `generate.ts` (ask → validate → retry ×3;
-  the model call is injected). A reading that never passes is not shown.
+  the model call is injected; `provider.ts` returns none until the eval). A reading that never passes is not shown.
+  `sample.ts` holds hand-written readings for the example chart, checked by the validator in tests.
+- Result page: chart, then `ReadingCard` — free shows headline, hook and one action; locked parts are not sent to the
+  browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
+- `src/email/weekly.ts` — Monday email (subject, HTML, text). Tables and inline styles only; escape everything; font
+  names in single quotes (they sit inside `style="..."`). Needs a postal address (CAN-SPAM). Sending is not built yet.
 - `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).

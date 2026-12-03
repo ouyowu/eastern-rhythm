@@ -4,6 +4,13 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
 import { CITIES } from "@/engine/cities";
+import { transitsFor } from "@/engine/transits";
+import { generateWeeklyReading } from "@/reading/generate";
+import { getCallModel } from "@/reading/provider";
+import { buildReadingInput, type ReadingInput } from "@/reading/signals";
+import type { WeeklyReading } from "@/reading/validate";
+import { todayIn } from "@/reading/week";
+import { ReadingCard } from "./ReadingCard";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
 const Query = z.object({
@@ -16,7 +23,7 @@ const Query = z.object({
 
 type Params = Record<string, string | string[] | undefined>;
 
-function compute(params: Params, t: Messages): { chart?: Chart; error?: string } {
+function compute(params: Params, t: Messages): { chart?: Chart; timeZone?: string; error?: string } {
   if (!params.date) return {};
   const q = Query.safeParse(params);
   if (!q.success) return { error: t.errInvalid };
@@ -27,6 +34,7 @@ function compute(params: Params, t: Messages): { chart?: Chart; error?: string }
   const c = CITIES.find((x) => x.id === city)!;
   const [hour, minute] = (time ?? "12:00").split(":").map(Number);
   return {
+    timeZone: c.timeZone,
     chart: buildChart({
       date: { year, month, day },
       time: unknownTime ? null : { hour, minute },
@@ -42,7 +50,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!isLang(lang)) notFound();
   const query = await searchParams;
   const t = messages(lang);
-  const { chart, error } = compute(query, t);
+  const { chart, timeZone, error } = compute(query, t);
+
+  // Seven days from today. The birth city's time zone stands in for where the user lives now.
+  let reading: { reading: WeeklyReading; input: ReadingInput } | null = null;
+  const call = getCallModel();
+  if (chart && call) {
+    const start = todayIn(timeZone!);
+    const input = buildReadingInput(chart, transitsFor(chart, start, 7), lang, start.year);
+    const result = await generateWeeklyReading(input, call);
+    if (result.reading) reading = { reading: result.reading, input };
+  }
   const v = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : undefined);
   const other: Lang = lang === "en" ? "zh-Hant" : "en";
   const qs = new URLSearchParams(Object.entries(query).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
@@ -119,6 +137,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </p>
         </section>
       )}
+
+      {chart && (reading ? <ReadingCard {...reading} lang={lang} full={false} /> : <p className="muted">{t.readingPending}</p>)}
+
+      <p className="disclaimer">{t.disclaimer}</p>
     </main>
   );
 }
