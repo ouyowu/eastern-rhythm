@@ -30,7 +30,7 @@
   },
   "include": ["proxy.ts", 
     "next-env.d.ts",
-    "src/**/*.ts",
+    "src/**/*.ts", "scripts/**/*.ts",
     "src/**/*.tsx",
     "app/**/*.ts",
     "app/**/*.tsx",
