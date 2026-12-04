@@ -26,7 +26,7 @@ export interface WeeklyRunResult {
   sent: number;
   /** No valid reading after retries: skipped for this week, so the model is not called again every hour. */
   skipped: string[];
-  /** Email not accepted: retried next run. */
+  /** Model error or email not accepted: retried next run. */
   failed: string[];
   noModel?: true;
 }
@@ -42,7 +42,14 @@ export async function runWeekly(o: WeeklyRunOptions): Promise<WeeklyRunResult> {
     const chart = buildChart(s.birth);
     const input = buildReadingInput(chart, transitsFor(chart, { year, month, day }, 7), s.lang, year);
     // Subscribers with the same chart share one reading, and a re-run does not pay twice.
-    const { reading } = await getOrGenerate(o.sql, input, o.call);
+    let reading;
+    try {
+      ({ reading } = await getOrGenerate(o.sql, input, o.call));
+    } catch {
+      // Model down or rate-limited: not marked sent, so the next hourly run tries again; the others still go out.
+      result.failed.push(s.id);
+      continue;
+    }
     if (!reading) {
       await markSent(o.sql, s.id, s.local_monday);
       result.skipped.push(s.id);

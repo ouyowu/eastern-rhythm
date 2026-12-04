@@ -4,6 +4,7 @@ import { testDb } from "@/db/testing";
 import type { OutgoingEmail } from "@/email/send";
 import { SAMPLE_BIRTH, SAMPLE_READINGS } from "@/reading/sample";
 import { confirmSubscription, requestSubscription } from "./store";
+import type { CallModel } from "@/reading/generate";
 import { runWeekly } from "./weekly";
 
 let sql: Sql;
@@ -66,5 +67,22 @@ describe("runWeekly", () => {
     const r = await runWeekly({ ...opts(), call: async () => (calls++, sample()) });
     expect(r.sent).toBe(2);
     expect(calls).toBe(1);
+  });
+
+  it("keeps going when the model call throws, and retries that subscriber next run", async () => {
+    const token = await requestSubscription(sql, {
+      email: "b@example.com", lang: "en", timeZone: "Asia/Taipei", birth: { ...SAMPLE_BIRTH, cityId: "beijing" },
+    });
+    await confirmSubscription(sql, token!);
+    // The zh-Hant reading works; the en one hits a model error.
+    const call: CallModel = async (_s, m) => {
+      if (m[0].content.startsWith("Write this week's reading in English")) throw new Error("529 overloaded");
+      return sample();
+    };
+    const r = await runWeekly({ ...opts(), call });
+    expect(r.sent).toBe(1);
+    expect(r.failed).toHaveLength(1);
+    const next = await runWeekly({ ...opts(), call: async () => JSON.stringify(SAMPLE_READINGS.en) });
+    expect(next.sent).toBe(1);
   });
 });
