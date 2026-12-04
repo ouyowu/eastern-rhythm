@@ -60,6 +60,12 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   `/api/unsubscribe` is the RFC 8058 one-click endpoint; `/api/cron/weekly` needs `Bearer $CRON_SECRET`.
 - Vercel Hobby crons run once a day, so `.github/workflows/weekly-email.yml` calls the cron endpoint hourly,
   Sunday–Tuesday UTC. Environment variables: `.env.example`.
+- `src/legal/content.ts` — privacy policy and terms (both languages), shown at `/[lang]/privacy` and `/[lang]/terms`,
+  linked from the footer, the subscribe form (required 18+ / agree checkbox, also checked in the action) and the weekly
+  email. They describe what the code does: **update them in the same commit whenever data handling changes** (what is
+  stored, retention, which providers receive what). Operator, contact and governing law come from `OPERATOR_NAME`,
+  `CONTACT_EMAIL`, `GOVERNING_LAW` (placeholders outside production, 500 in production if missing). Not reviewed by a
+  lawyer yet. The layout sets `referrer: no-referrer` because birth details are in the query string.
 - `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).
@@ -74,4 +80,5 @@ Later, not now: paid subscription, LINE / Telegram / Web Push, compatibility (�
 - BaZi school for strength / favorable elements.
 - Payment provider: Paddle and Amazon Pay ban horoscopes/fortune-telling; Stripe and Lemon Squeezy must confirm in
   writing before any payment code is written.
+- Governing law for the terms (user chose "where I live", country not given yet) and a legal review of `src/legal/`.
 - Runtime LLM (Claude vs Gemini): decide by an eval on ~30 real charts (validator error rate + user's tone rating).

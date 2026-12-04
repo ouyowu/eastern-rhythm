@@ -60,7 +60,7 @@ ${
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;font-family:${FONT};">
 <tr><td style="padding:16px 8px;font-size:12px;line-height:1.5;color:${C.muted};">
-${esc(t.disclaimer)}<br>${esc(t.emailWhy)} <a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};">${esc(t.emailUnsubscribe)}</a><br>${esc(o.postalAddress)}
+${esc(t.disclaimer)}<br>${esc(t.emailWhy)} <a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};">${esc(t.emailUnsubscribe)}</a> · <a href="${esc(o.webUrl)}/privacy" style="color:${C.muted};">${esc(t.emailPrivacy)}</a><br>${esc(o.postalAddress)}
 </td></tr></table>
 </td></tr></table>
 </body></html>`;
@@ -79,6 +79,7 @@ ${esc(t.disclaimer)}<br>${esc(t.emailWhy)} <a href="${esc(o.unsubscribeUrl)}" st
     "",
     t.disclaimer,
     `${t.emailWhy} ${t.emailUnsubscribe}: ${o.unsubscribeUrl}`,
+    `${t.emailPrivacy}: ${o.webUrl}/privacy`,
     o.postalAddress,
   ].join("\n");
 

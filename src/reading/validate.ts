@@ -39,7 +39,7 @@ const COMBINE = /六合|五合|相合|合日|合身|combin/i;
 const HOUR_ONLY = /[時时]柱|hour pillar|子女|children|晚年|later life|old age/i;
 const BANNED = /保持好心[態态]|一切都[會会][變变]好|stay positive|everything will be (fine|ok)|guarantee|保[證证]|穩賺|稳赚|diagnos|[診诊]斷|治療|治疗|\bcure\b/i;
 // Common characters that only exist in simplified Chinese; models drift into them.
-const SIMPLIFIED = /[这们说时运财杀伤会对发为东车门间关开长见么问让认还进过钱实现经业]/g;
+export const SIMPLIFIED = /[这们说时运财杀伤会对发为东车门间关开长见么问让认还进过钱实现经业]/g;
 
 /** Valid sexagenary pairs only (stem and branch both yang or both yin), not preceded by 自 (自己未來 is not 己未). */
 function ganzhiMentions(text: string): string[] {

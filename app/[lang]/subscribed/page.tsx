@@ -11,7 +11,7 @@ export default async function Subscribed({ params, searchParams }: {
   const t = messages(lang);
   return (
     <main>
-      <p className="card">{error === "email" ? t.subBadEmail : error === "send" ? t.subFailed : t.subCheckInbox}</p>
+      <p className="card">{error === "agree" ? t.subAgreeMissing : error === "email" ? t.subBadEmail : error === "send" ? t.subFailed : t.subCheckInbox}</p>
     </main>
   );
 }

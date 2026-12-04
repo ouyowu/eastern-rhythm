@@ -32,3 +32,9 @@ button:disabled { opacity: 0.6; }
 .disclaimer { margin-top: 24px; font-size: 12px; color: var(--muted); }
 .subscribe h2 { font-size: 17px; margin: 0 0 12px; }
 .subscribe .muted { margin: 8px 0 0; font-size: 12px; }
+.legal h2 { font-size: 16px; margin: 20px 0 4px; }
+.legal p { margin: 0 0 8px; }
+footer { max-width: 480px; margin: 0 auto; padding: 0 16px 32px; font-size: 12px; color: var(--muted); }
+footer a { color: var(--muted); margin-right: 12px; }
+.subscribe .check { font-size: 13px; }
+.subscribe .check a, .legal a { color: var(--accent); }

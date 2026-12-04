@@ -12,4 +12,9 @@ export const config = {
   emailFrom: () => need("EMAIL_FROM"),
   postalAddress: () => need("POSTAL_ADDRESS"),
   cronSecret: () => need("CRON_SECRET"),
+  /** Named in the privacy policy and terms. Placeholders outside production so the pages can be previewed. */
+  legal: () => {
+    const get = (name: string) => (process.env.NODE_ENV === "production" ? need(name) : process.env[name] || `[${name}]`);
+    return { operator: get("OPERATOR_NAME"), contact: get("CONTACT_EMAIL"), law: get("GOVERNING_LAW") };
+  },
 };

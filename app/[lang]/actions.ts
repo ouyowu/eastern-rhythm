@@ -30,6 +30,7 @@ export async function subscribe(form: FormData) {
   const fields = Object.fromEntries(form);
   const email = z.email().safeParse(String(fields.email ?? "").trim());
   const parsed = parseBirth(fields);
+  if (fields.agree !== "on") redirect(`/${lang}/subscribed?error=agree`);
   if (!email.success || "error" in parsed) redirect(`/${lang}/subscribed?error=email`);
 
   const tz = String(fields.tz ?? "");
