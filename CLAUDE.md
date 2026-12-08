@@ -1,7 +1,8 @@
 # eastern-rhythm — notes for Claude
 
 Mobile-first web app: birth data → deterministic BaZi chart (JSON) → LLM writes short, actionable readings →
-free result card + paid report, weekly email (+ optional .ics). Languages: 繁體中文, 简体中文 (新馬), English.
+free result card + paid report, weekly email (+ optional .ics). Languages: 繁體中文 and English only (user decided
+2026-12-03 not to add 简体).
 
 ## 工作原则（用户要求，所有项目通用，优先于默认习惯）
 
@@ -24,13 +25,61 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - No medical, legal or guaranteed-financial claims; risky days are framed as "slow-down windows". Entertainment disclaimer.
 - Birth data is personal data: store the minimum, allow deletion.
 
+## Commands
+- `pnpm install` · `pnpm dev` · `pnpm test` (vitest) · `pnpm typecheck` · `pnpm build`
+- `pnpm check:deploy` — read-only check of a deployment from `.env.local` (`vercel env pull`); steps in `docs/deploy.md`
+
+## Layout
+- `src/engine/` — deterministic chart, no I/O: `solarTime.ts` (IANA zone → UTC → true solar time), `chart.ts`
+  (pillars, ten gods, hidden stems, five-element counts, luck pillars; conventions listed in `CONVENTIONS`),
+  `transits.ts` (daily 干支 + 冲 / 六合 / 五合 against the natal chart), `cities.ts` (starter birthplace list).
+- `app/[lang]/` — Next.js App Router, one route per language (`/zh-Hant`, `/en`); `page.tsx` is a server-rendered GET
+  form, no client JS yet. `proxy.ts` redirects paths without a language from Accept-Language (any zh → 繁體).
+- `src/i18n/` — UI strings and display terms (ten gods, elements, pinyin). Engine output stays in Chinese characters;
+  only display changes.
+- `src/reading/` — weekly reading: `signals.ts` (chart + week → model input, every fact a citable signal id),
+  `prompt.ts`, `validate.ts` (zod shape + checks: dates only as `12/10（週四）` / `Dec 10 (Thu)` with the right weekday
+  and inside the week, text dates and 冲/合 claims backed by cited signals, 干支 only from chart/week, lengths, banned
+  phrases, Traditional script, no hour-pillar talk without a birth time), `generate.ts` (ask → validate → retry ×3;
+  the model call is injected; `provider.ts` returns none until the eval). A reading that never passes is not shown.
+  `sample.ts` holds hand-written readings for the example chart, checked by the validator in tests.
+- `src/reading/cache.ts` — each chart + week + language is generated once (`readings`, keyed by a hash of the input;
+  a reading that never validated is stored as failed, a thrown model error is not stored). The page and the weekly
+  email both go through `getOrGenerate`. New readings from the page are capped at 5 per IP per hour and 300 per day
+  (`reading_starts`); stored ones are always served. Re-run `db/schema.sql` after deploying schema changes.
+- Result page: chart, then `ReadingCard` streamed in via `<Suspense>` (`WeeklyReading.tsx`) — free shows headline, hook and one action; locked parts are not sent to the
+  browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
+- `src/email/weekly.ts` — Monday email (subject, HTML, text). Tables and inline styles only; escape everything; font
+  names in single quotes (they sit inside `style="..."`). Needs a postal address (CAN-SPAM). `confirm.ts` is the
+  opt-in email, `send.ts` wraps Resend.
+- Subscriptions (free for now, user decided 2026-12-03; Vercel + Neon Postgres + Resend): `db/schema.sql` (run once),
+  `src/db/` (tagged-template `Sql`; Neon in production, PGlite in tests via `testDb()`), `src/subscribe/store.ts`
+  (double opt-in; an active address is never overwritten; unsubscribing DELETEs the row; unconfirmed rows go after
+  7 days), `src/subscribe/weekly.ts` (due = local Monday ≥ 08:00 and not yet sent this Monday; no model or no valid
+  reading → nothing sent). `src/birth.ts` parses birth fields for both the page and the subscribe action.
+- Confirm / unsubscribe links open a page with a button; only the POST changes data (mail scanners follow links).
+  `/api/unsubscribe` is the RFC 8058 one-click endpoint; `/api/cron/weekly` needs `Bearer $CRON_SECRET`.
+- Vercel Hobby crons run once a day, so `.github/workflows/weekly-email.yml` calls the cron endpoint hourly,
+  Sunday–Tuesday UTC. Environment variables: `.env.example`.
+- `src/legal/content.ts` — privacy policy and terms (both languages), shown at `/[lang]/privacy` and `/[lang]/terms`,
+  linked from the footer, the subscribe form (required 18+ / agree checkbox, also checked in the action) and the weekly
+  email. They describe what the code does: **update them in the same commit whenever data handling changes** (what is
+  stored, retention, which providers receive what). Operator, contact and governing law come from `OPERATOR_NAME`,
+  `CONTACT_EMAIL`, `GOVERNING_LAW` (placeholders outside production, 500 in production if missing). Not reviewed by a
+  lawyer yet. The layout sets `referrer: no-referrer` because birth details are in the query string.
+- `docs/` — decisions and drafts (`payment-inquiry.md`; `deploy.md`, the deployment guide for the user, in 繁體).
+- Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
+  1949-10-01 甲子, NOAA equation of time, historical DST).
+- lunar-javascript returns simplified ten-god names (七杀, 伤官); `tenGod()` converts them for display.
+
 ## MVP scope (phase 1)
 Landing + input → result card (free) → one paid product (single report) → weekly email (+ .ics as a calendar view, not
 as a notification channel: subscribed calendars refresh slowly and often drop alerts).
-Later, not now: subscription, LINE / Telegram / Web Push, compatibility (合盤), follow-up chat, MCP links.
+Later, not now: paid subscription, LINE / Telegram / Web Push, compatibility (合盤), follow-up chat, MCP links.
 
 ## Open decisions (ask the user)
 - BaZi school for strength / favorable elements.
 - Payment provider: Paddle and Amazon Pay ban horoscopes/fortune-telling; Stripe and Lemon Squeezy must confirm in
   writing before any payment code is written.
+- Governing law for the terms (user chose "where I live", country not given yet) and a legal review of `src/legal/`.
 - Runtime LLM (Claude vs Gemini): decide by an eval on ~30 real charts (validator error rate + user's tone rating).
