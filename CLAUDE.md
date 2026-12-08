@@ -27,6 +27,7 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 
 ## Commands
 - `pnpm install` · `pnpm dev` · `pnpm test` (vitest) · `pnpm typecheck` · `pnpm build`
+- `pnpm check:deploy` — read-only check of a deployment from `.env.local` (`vercel env pull`); steps in `docs/deploy.md`
 
 ## Layout
 - `src/engine/` — deterministic chart, no I/O: `solarTime.ts` (IANA zone → UTC → true solar time), `chart.ts`
@@ -66,7 +67,7 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   stored, retention, which providers receive what). Operator, contact and governing law come from `OPERATOR_NAME`,
   `CONTACT_EMAIL`, `GOVERNING_LAW` (placeholders outside production, 500 in production if missing). Not reviewed by a
   lawyer yet. The layout sets `referrer: no-referrer` because birth details are in the query string.
-- `docs/` — decisions and drafts (e.g. `payment-inquiry.md`).
+- `docs/` — decisions and drafts (`payment-inquiry.md`; `deploy.md`, the deployment guide for the user, in 繁體).
 - Tests check the engine against sources independent of lunar-javascript where possible (60-day cycle from
   1949-10-01 甲子, NOAA equation of time, historical DST).
 - lunar-javascript returns simplified ten-god names (七杀, 伤官); `tenGod()` converts them for display.
