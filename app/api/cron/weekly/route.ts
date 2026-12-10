@@ -2,7 +2,7 @@
 import { config } from "@/config";
 import { getSql } from "@/db";
 import { resendSender } from "@/email/send";
-import { getCallModel } from "@/reading/provider";
+import { getReader } from "@/reading/provider";
 import { runWeekly } from "@/subscribe/weekly";
 
 export const maxDuration = 300;
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   const result = await runWeekly({
     sql: getSql(),
     send: resendSender(config.resendApiKey(), config.emailFrom()),
-    call: getCallModel(),
+    reader: getReader("weekly"),
     now: new Date(),
     siteUrl: config.siteUrl(),
     postalAddress: config.postalAddress(),

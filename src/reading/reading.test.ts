@@ -49,6 +49,16 @@ describe("validateReading", () => {
     expect(validateReading(withAction(goodEn, 0, { text: "Pitch on 12/10." }), en).issues.join()).toContain("write dates only");
   });
 
+  it("rejects zero-padded dates and dates in calendar titles", () => {
+    const padded = withAction(goodZh, 0, { text: "報價排在 12/09（週三）。", basis: ["day.2026-12-09.ganzhi"] });
+    expect(validateReading(padded, zh).issues.join()).toContain("write dates only");
+    expect(validateReading(withAction(goodEn, 0, { text: "Pitch on Dec 09 (Wed)." }), en).issues.join()).toContain("write dates only");
+    const zhTitle = { ...goodZh, calendar: goodZh.calendar.map((c) => ({ ...c, title: `12/10（週四） ${c.title}` })) };
+    expect(validateReading(zhTitle, zh).issues.join()).toContain("no date or weekday in the title");
+    const enTitle = { ...goodEn, calendar: goodEn.calendar.map((c) => ({ ...c, title: `Thursday ${c.title}` })) };
+    expect(validateReading(enTitle, en).issues.join()).toContain("no date or weekday in the title");
+  });
+
   it("rejects a day or relation the cited signals do not support", () => {
     // The blueprint's mistake: calling 12/10 a clash day.
     const r = withAction(goodZh, 1, { text: "12/10（週四）沖日支，別在氣頭上拍板。", basis: ["day.2026-12-10.五合.day"] });

@@ -7,7 +7,7 @@ import { parseBirth } from "@/birth";
 import type { StoredBirth } from "@/subscribe/store";
 import { SubscribeForm } from "./SubscribeForm";
 import { Suspense } from "react";
-import { getCallModel } from "@/reading/provider";
+import { getReader } from "@/reading/provider";
 import { WeeklyReading } from "./WeeklyReading";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const t = messages(lang);
   const { chart, birth, error } = compute(query, t);
 
-  const call = getCallModel();
+  const reader = getReader("page");
   const v = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : undefined);
   const other: Lang = lang === "en" ? "zh-Hant" : "en";
   const qs = new URLSearchParams(Object.entries(query).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
@@ -105,9 +105,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </section>
       )}
 
-      {chart && (call ? (
+      {chart && (reader ? (
         <Suspense fallback={<p className="muted">{t.readingLoading}</p>}>
-          <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} call={call} />
+          <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} reader={reader} />
         </Suspense>
       ) : <p className="muted">{t.readingPending}</p>)}
 

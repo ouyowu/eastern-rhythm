@@ -1,17 +1,19 @@
-// Each chart + week + language is generated once and stored; the page and the weekly email both read from here.
+// Each chart + week + language + model is generated once and stored; the page and the weekly email both read from here.
 // New generations from the page are limited per visitor and per day, so nobody can run up the model bill.
 // Limits are a fixed-window counter in Postgres, after rate-limiter-flexible's Postgres store (which needs `pg`).
 import { createHash } from "node:crypto";
 import type { Sql } from "@/db";
-import { generateWeeklyReading, type CallModel } from "./generate";
+import { generateWeeklyReading } from "./generate";
+import type { Reader } from "./provider";
 import type { ReadingInput } from "./signals";
 import type { WeeklyReading } from "./validate";
 
 export const PER_IP_PER_HOUR = 5;
-export const GLOBAL_PER_DAY = 300;
+// Page readings use Haiku at about $0.0016 each (docs/eval/), so 1000 a day costs at most about $1.60.
+export const GLOBAL_PER_DAY = 1000;
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
-export const readingKey = (input: ReadingInput) => sha256(JSON.stringify(input));
+export const readingKey = (input: ReadingInput, model: string) => sha256(`${model}\n${JSON.stringify(input)}`);
 
 export interface CachedResult {
   reading?: WeeklyReading;
@@ -19,13 +21,13 @@ export interface CachedResult {
 }
 
 /** A model error (rate limit, outage) throws and stores nothing; only a reading that never validated is stored as failed. */
-export async function getOrGenerate(sql: Sql, input: ReadingInput, call: CallModel, allow?: () => Promise<boolean>): Promise<CachedResult> {
-  const key = readingKey(input);
+export async function getOrGenerate(sql: Sql, input: ReadingInput, reader: Reader, allow?: () => Promise<boolean>): Promise<CachedResult> {
+  const key = readingKey(input, reader.model);
   const [row] = await sql<{ reading: WeeklyReading | null }>`SELECT reading FROM readings WHERE key = ${key}`;
   if (row) return row.reading ? { reading: row.reading, status: "cached" } : { status: "failed" };
   if (allow && !(await allow())) return { status: "limited" };
 
-  const { reading } = await generateWeeklyReading(input, call);
+  const { reading } = await generateWeeklyReading(input, reader.call);
   await sql`INSERT INTO readings (key, week_start, reading) VALUES (${key}, ${input.week.start}, ${reading ? JSON.stringify(reading) : null}::jsonb)
             ON CONFLICT (key) DO NOTHING`;
   return reading ? { reading, status: "generated" } : { status: "failed" };

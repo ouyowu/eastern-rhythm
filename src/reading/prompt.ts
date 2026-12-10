@@ -14,7 +14,7 @@ FACTS
 - No strength (身强/身弱) or favourable-element (喜用神) claims: they are not provided.
 
 DATES
-- Write a date only in this form: zh-Hant "12/10（週四）", en "Dec 10 (Thu)". Never write a weekday on its own.
+- Write a date only in this form: zh-Hant "12/10（週四）", en "Dec 10 (Thu)". Never write a weekday on its own. A calendar title never contains a date or weekday: the date is shown next to it.
 
 STYLE
 - No walls of classical jargon. A Chinese term may appear once, followed straight away by what it means in everyday life. English readings use plain psychological / energy-rhythm language and no Chinese characters at all.

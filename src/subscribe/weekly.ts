@@ -6,14 +6,14 @@ import { transitsFor } from "@/engine/transits";
 import type { SendEmail } from "@/email/send";
 import { renderWeeklyEmail } from "@/email/weekly";
 import { getOrGenerate, purgeReadings } from "@/reading/cache";
-import type { CallModel } from "@/reading/generate";
+import type { Reader } from "@/reading/provider";
 import { buildReadingInput } from "@/reading/signals";
 import { dueSubscribers, markSent, purgeUnconfirmed } from "./store";
 
 export interface WeeklyRunOptions {
   sql: Sql;
   send: SendEmail;
-  call: CallModel | null;
+  reader: Reader | null;
   now: Date;
   siteUrl: string;
   postalAddress: string;
@@ -35,7 +35,7 @@ export async function runWeekly(o: WeeklyRunOptions): Promise<WeeklyRunResult> {
   const result: WeeklyRunResult = { purged: await purgeUnconfirmed(o.sql, o.now), sent: 0, skipped: [], failed: [] };
   await purgeReadings(o.sql, o.now);
   // Nothing unvalidated is ever sent, so without a model nobody is due anything yet.
-  if (!o.call) return { ...result, noModel: true };
+  if (!o.reader) return { ...result, noModel: true };
 
   for (const s of await dueSubscribers(o.sql, o.now, o.limit ?? 20)) {
     const [year, month, day] = s.local_monday.split("-").map(Number);
@@ -44,7 +44,7 @@ export async function runWeekly(o: WeeklyRunOptions): Promise<WeeklyRunResult> {
     // Subscribers with the same chart share one reading, and a re-run does not pay twice.
     let reading;
     try {
-      ({ reading } = await getOrGenerate(o.sql, input, o.call));
+      ({ reading } = await getOrGenerate(o.sql, input, o.reader));
     } catch {
       // Model down or rate-limited: not marked sent, so the next hourly run tries again; the others still go out.
       result.failed.push(s.id);
