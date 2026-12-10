@@ -10,10 +10,8 @@
 - **一個網域**（例如 `eastern-rhythm.com`）。寄信必須用你自己的網域，在網域商那裡要能改 DNS。
 - **一個收信地址（郵寄地址）**。美國反垃圾郵件法（CAN-SPAM）要求每封商業郵件都寫實體郵寄地址，它會出現在每封信底部。
   不想公開住家地址，可以用郵政信箱（PO Box）或虛擬信箱服務。
-- **把程式碼合併到 `main`**。現在所有程式碼都在 `claude/busy-shannon-1zdmhl` 分支，`main` 只有第一次提交。
-  - Vercel 預設從 `main` 部署正式站。
-  - GitHub 的定時工作流程（每週郵件）**只會在預設分支上執行**。
-  - 做法：在 GitHub 開一個從這個分支到 `main` 的 Pull Request 並合併。要我幫你開，跟我說一聲。
+- **程式碼要在 `main` 上**（已經合併）。Vercel 從 `main` 部署正式站，每週郵件的 GitHub 定時工作流程也只在預設分支上執行。
+  以後的改動一樣要合併進 `main` 才會上線。
 
 ## 1. Vercel：建立專案
 
@@ -74,7 +72,7 @@ Vercel 專案 → **Settings → Environment Variables**，環境勾 **Productio
 | `CONTACT_EMAIL` | 收隱私問題的信箱 |
 | `GOVERNING_LAW` | 準據法，例如 `Taiwan` 或 `the State of California, USA` |
 | `DATABASE_URL` | 第 2 步已自動加好，不用動 |
-| `ANTHROPIC_API_KEY` | **先不要加**，等模型評測選定後再加（見第 10 步） |
+| `ANTHROPIC_API_KEY` | Anthropic Console 的金鑰，建議專門給網站建一把；打開 Sensitive。先接好資料庫再加（見第 10 步） |
 
 加完之後要**重新部署**才會生效：**Deployments** → 最新一筆右邊的 **⋯** → **Redeploy**。
 
