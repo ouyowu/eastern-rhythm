@@ -1,0 +1,782 @@
+{
+  "summary": {
+    "model": "claude-haiku-5-5",
+    "runs": 60,
+    "firstTryPass": 0.85,
+    "finalPass": 1,
+    "errors": 0,
+    "fallbackReadings": 0,
+    "meanAttempts": 1.15,
+    "medianMs": 11495,
+    "inputTokens": 246249,
+    "outputTokens": 140316,
+    "issues": {
+      "actions[0]: … — write dates only as …（週四）.": 3,
+      "calendar[1]: … — write dates only as …（週四）.": 2,
+      "actions[2]: … — write dates only as …（週四）.": 2,
+      "actions[2]: … — write dates only as … (Thu).": 2,
+      "calendar[2]: … — write dates only as …（週四）.": 1,
+      "calendar[1]: 21 characters, limit 20.": 1
+    }
+  },
+  "rows": [
+    {
+      "chart": 1,
+      "city": "hongkong",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "actions[0]: \"週五\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 14110,
+      "inputTokens": 7571,
+      "outputTokens": 2618
+    },
+    {
+      "chart": 1,
+      "city": "hongkong",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11542,
+      "inputTokens": 3532,
+      "outputTokens": 2342
+    },
+    {
+      "chart": 2,
+      "city": "penang",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11564,
+      "inputTokens": 3551,
+      "outputTokens": 2090
+    },
+    {
+      "chart": 2,
+      "city": "penang",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11810,
+      "inputTokens": 3532,
+      "outputTokens": 2280
+    },
+    {
+      "chart": 3,
+      "city": "vancouver",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "calendar[1]: \"週日\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 14012,
+      "inputTokens": 7567,
+      "outputTokens": 2734
+    },
+    {
+      "chart": 3,
+      "city": "vancouver",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10871,
+      "inputTokens": 3544,
+      "outputTokens": 2270
+    },
+    {
+      "chart": 4,
+      "city": "beijing",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "calendar[1]: \"週六\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 15521,
+      "inputTokens": 7596,
+      "outputTokens": 3069
+    },
+    {
+      "chart": 4,
+      "city": "beijing",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10597,
+      "inputTokens": 3533,
+      "outputTokens": 2085
+    },
+    {
+      "chart": 5,
+      "city": "penang",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10928,
+      "inputTokens": 3687,
+      "outputTokens": 2272
+    },
+    {
+      "chart": 5,
+      "city": "penang",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11244,
+      "inputTokens": 3668,
+      "outputTokens": 2155
+    },
+    {
+      "chart": 6,
+      "city": "taichung",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "calendar[2]: \"週日\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 16284,
+      "inputTokens": 7362,
+      "outputTokens": 3275
+    },
+    {
+      "chart": 6,
+      "city": "taichung",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9506,
+      "inputTokens": 3403,
+      "outputTokens": 1953
+    },
+    {
+      "chart": 7,
+      "city": "chengdu",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10986,
+      "inputTokens": 3551,
+      "outputTokens": 2055
+    },
+    {
+      "chart": 7,
+      "city": "chengdu",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11658,
+      "inputTokens": 3532,
+      "outputTokens": 2426
+    },
+    {
+      "chart": 8,
+      "city": "macau",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10594,
+      "inputTokens": 3477,
+      "outputTokens": 2022
+    },
+    {
+      "chart": 8,
+      "city": "macau",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9604,
+      "inputTokens": 3458,
+      "outputTokens": 1903
+    },
+    {
+      "chart": 9,
+      "city": "shanghai",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "actions[0]: \"週五\" — write dates only as 12/10（週四）.",
+          "actions[2]: \"週日\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 12239,
+      "inputTokens": 7165,
+      "outputTokens": 2334
+    },
+    {
+      "chart": 9,
+      "city": "shanghai",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11198,
+      "inputTokens": 3331,
+      "outputTokens": 2258
+    },
+    {
+      "chart": 10,
+      "city": "london",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12356,
+      "inputTokens": 3478,
+      "outputTokens": 2310
+    },
+    {
+      "chart": 10,
+      "city": "london",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12297,
+      "inputTokens": 3459,
+      "outputTokens": 2464
+    },
+    {
+      "chart": 11,
+      "city": "taichung",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12034,
+      "inputTokens": 3621,
+      "outputTokens": 2165
+    },
+    {
+      "chart": 11,
+      "city": "taichung",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12745,
+      "inputTokens": 3602,
+      "outputTokens": 2647
+    },
+    {
+      "chart": 12,
+      "city": "hongkong",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12771,
+      "inputTokens": 3352,
+      "outputTokens": 2349
+    },
+    {
+      "chart": 12,
+      "city": "hongkong",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12034,
+      "inputTokens": 3333,
+      "outputTokens": 2425
+    },
+    {
+      "chart": 13,
+      "city": "urumqi",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11831,
+      "inputTokens": 3694,
+      "outputTokens": 2342
+    },
+    {
+      "chart": 13,
+      "city": "urumqi",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 8687,
+      "inputTokens": 3675,
+      "outputTokens": 1777
+    },
+    {
+      "chart": 14,
+      "city": "penang",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9966,
+      "inputTokens": 3616,
+      "outputTokens": 2061
+    },
+    {
+      "chart": 14,
+      "city": "penang",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10943,
+      "inputTokens": 3597,
+      "outputTokens": 2027
+    },
+    {
+      "chart": 15,
+      "city": "urumqi",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9662,
+      "inputTokens": 3421,
+      "outputTokens": 2015
+    },
+    {
+      "chart": 15,
+      "city": "urumqi",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 14728,
+      "inputTokens": 3402,
+      "outputTokens": 3016
+    },
+    {
+      "chart": 16,
+      "city": "sanfrancisco",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10129,
+      "inputTokens": 3619,
+      "outputTokens": 1862
+    },
+    {
+      "chart": 16,
+      "city": "sanfrancisco",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11227,
+      "inputTokens": 3600,
+      "outputTokens": 2223
+    },
+    {
+      "chart": 17,
+      "city": "auckland",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9741,
+      "inputTokens": 3690,
+      "outputTokens": 2001
+    },
+    {
+      "chart": 17,
+      "city": "auckland",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12412,
+      "inputTokens": 3671,
+      "outputTokens": 2519
+    },
+    {
+      "chart": 18,
+      "city": "urumqi",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11253,
+      "inputTokens": 3420,
+      "outputTokens": 2091
+    },
+    {
+      "chart": 18,
+      "city": "urumqi",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10360,
+      "inputTokens": 3401,
+      "outputTokens": 2092
+    },
+    {
+      "chart": 19,
+      "city": "london",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11629,
+      "inputTokens": 3552,
+      "outputTokens": 2223
+    },
+    {
+      "chart": 19,
+      "city": "london",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "actions[2]: \"Saturday\" — write dates only as Dec 10 (Thu)."
+        ]
+      ],
+      "ms": 18347,
+      "inputTokens": 7576,
+      "outputTokens": 3576
+    },
+    {
+      "chart": 20,
+      "city": "vancouver",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12101,
+      "inputTokens": 3622,
+      "outputTokens": 2274
+    },
+    {
+      "chart": 20,
+      "city": "vancouver",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10769,
+      "inputTokens": 3603,
+      "outputTokens": 2197
+    },
+    {
+      "chart": 21,
+      "city": "auckland",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 12283,
+      "inputTokens": 3348,
+      "outputTokens": 2426
+    },
+    {
+      "chart": 21,
+      "city": "auckland",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10426,
+      "inputTokens": 3329,
+      "outputTokens": 1898
+    },
+    {
+      "chart": 22,
+      "city": "vancouver",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11267,
+      "inputTokens": 3477,
+      "outputTokens": 2134
+    },
+    {
+      "chart": 22,
+      "city": "vancouver",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10734,
+      "inputTokens": 3458,
+      "outputTokens": 2010
+    },
+    {
+      "chart": 23,
+      "city": "toronto",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11230,
+      "inputTokens": 3618,
+      "outputTokens": 2096
+    },
+    {
+      "chart": 23,
+      "city": "toronto",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11353,
+      "inputTokens": 3599,
+      "outputTokens": 2317
+    },
+    {
+      "chart": 24,
+      "city": "sanfrancisco",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11790,
+      "inputTokens": 3491,
+      "outputTokens": 2398
+    },
+    {
+      "chart": 24,
+      "city": "sanfrancisco",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11684,
+      "inputTokens": 3472,
+      "outputTokens": 2388
+    },
+    {
+      "chart": 25,
+      "city": "urumqi",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10516,
+      "inputTokens": 3547,
+      "outputTokens": 2022
+    },
+    {
+      "chart": 25,
+      "city": "urumqi",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 14397,
+      "inputTokens": 3528,
+      "outputTokens": 2984
+    },
+    {
+      "chart": 26,
+      "city": "singapore",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11247,
+      "inputTokens": 3545,
+      "outputTokens": 2039
+    },
+    {
+      "chart": 26,
+      "city": "singapore",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11556,
+      "inputTokens": 3526,
+      "outputTokens": 2337
+    },
+    {
+      "chart": 27,
+      "city": "singapore",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "actions[0]: \"週四\" — write dates only as 12/10（週四）.",
+          "actions[2]: \"週六\" — write dates only as 12/10（週四）."
+        ]
+      ],
+      "ms": 14247,
+      "inputTokens": 7223,
+      "outputTokens": 2721
+    },
+    {
+      "chart": 27,
+      "city": "singapore",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "actions[2]: \"Sunday\" — write dates only as Dec 10 (Thu)."
+        ]
+      ],
+      "ms": 18910,
+      "inputTokens": 7186,
+      "outputTokens": 4176
+    },
+    {
+      "chart": 28,
+      "city": "losangeles",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11495,
+      "inputTokens": 3624,
+      "outputTokens": 2100
+    },
+    {
+      "chart": 28,
+      "city": "losangeles",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 10086,
+      "inputTokens": 3605,
+      "outputTokens": 2118
+    },
+    {
+      "chart": 29,
+      "city": "newyork",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11094,
+      "inputTokens": 3481,
+      "outputTokens": 2126
+    },
+    {
+      "chart": 29,
+      "city": "newyork",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 9698,
+      "inputTokens": 3462,
+      "outputTokens": 2010
+    },
+    {
+      "chart": 30,
+      "city": "sydney",
+      "lang": "zh-Hant",
+      "birthTimeKnown": false,
+      "attempts": 2,
+      "passed": true,
+      "failures": [
+        [
+          "calendar[1]: 21 characters, limit 20."
+        ]
+      ],
+      "ms": 15621,
+      "inputTokens": 7268,
+      "outputTokens": 2961
+    },
+    {
+      "chart": 30,
+      "city": "sydney",
+      "lang": "en",
+      "birthTimeKnown": false,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 11321,
+      "inputTokens": 3398,
+      "outputTokens": 2258
+    }
+  ]
+}
