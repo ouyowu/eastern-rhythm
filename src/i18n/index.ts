@@ -41,7 +41,7 @@ const UI = {
     errRange: "目前支援 1901–2099 年。",
     switchTo: "English",
     weekTitle: (s: string, e: string) => `${s} – ${e} 本週節律`,
-    categories: { money: "搞錢／工作", emotion: "情緒／避坑", habit: "微習慣" },
+    categories: { money: "工作與收入", emotion: "情緒／避坑", habit: "微習慣" },
     lockedTitle: "完整版還包括",
     lockedItems: ["另外兩張本週行動卡", "本週行事曆提醒（可匯入手機日曆）", "每週一早上 8 點推送下一週"],
     unlock: "解鎖完整版（即將開放）",
