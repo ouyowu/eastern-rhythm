@@ -2,8 +2,9 @@
 // pass rates and validator issues (JSON) plus every reading as Markdown for the tone rating.
 //   pnpm tsx scripts/eval-readings.ts claude [claude-opus-5-5]
 //   pnpm tsx scripts/eval-readings.ts gemini <model-id>
+//   pnpm tsx scripts/eval-readings.ts claude claude-opus-5-5 2   # pilot: first 2 charts, written as <model>-pilot
 // Real API calls cost money; keys come from ANTHROPIC_API_KEY / GEMINI_API_KEY.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { buildChart } from "../src/engine/chart";
 import { CITIES } from "../src/engine/cities";
 import { transitsFor } from "../src/engine/transits";
@@ -13,13 +14,17 @@ import { geminiCaller } from "../src/reading/providers/gemini";
 import { buildReadingInput } from "../src/reading/signals";
 import { shortDate, messages, type Lang } from "../src/i18n";
 
-const [provider, modelArg] = process.argv.slice(2);
+const [provider, modelArg, limitArg] = process.argv.slice(2);
 if (provider !== "claude" && provider !== "gemini") throw new Error("usage: eval-readings.ts claude|gemini [model]");
 if (provider === "gemini" && !modelArg) throw new Error("gemini needs a model id");
 const model = modelArg ?? "claude-opus-5-5";
 
 let usage: Usage = { inputTokens: 0, outputTokens: 0 };
-const onUsage = (u: Usage) => (usage = { inputTokens: usage.inputTokens + u.inputTokens, outputTokens: usage.outputTokens + u.outputTokens });
+let served: string[] = []; // models that answered the calls of the current reading
+const onUsage = (u: Usage) => {
+  usage = { inputTokens: usage.inputTokens + u.inputTokens, outputTokens: usage.outputTokens + u.outputTokens };
+  if (u.servedModel) served.push(u.servedModel);
+};
 const call = provider === "claude" ? claudeCaller({ model, onUsage }) : geminiCaller({ model, onUsage });
 
 // Fixed pseudo-random charts (mulberry32), so every model sees the same 30.
@@ -31,7 +36,7 @@ const rand = () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 const pick = <T>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)];
-const charts = Array.from({ length: 30 }, (_, i) => {
+const allCharts = Array.from({ length: 30 }, (_, i) => {
   const city = pick(CITIES);
   return {
     id: i + 1,
@@ -46,6 +51,8 @@ const charts = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
+const charts = limitArg ? allCharts.slice(0, Number(limitArg)) : allCharts;
+
 const WEEK = { year: 2026, month: 12, day: 7 };
 const rows = [];
 let md = `# Reading eval: ${model}\n\nWeek of 2026-12-07. Rate each reading's tone 1–5 in the margin.\n`;
@@ -54,6 +61,7 @@ for (const c of charts) {
   for (const lang of ["zh-Hant", "en"] as Lang[]) {
     const input = buildReadingInput(chart, transitsFor(chart, WEEK, 7), lang, 2026);
     const before = usage;
+    served = [];
     const t0 = Date.now();
     let result, error;
     try {
@@ -64,6 +72,8 @@ for (const c of charts) {
     const row = {
       chart: c.id, city: c.city, lang, birthTimeKnown: c.birth.time !== null,
       attempts: result?.attempts, passed: !!result?.reading, failures: result?.failures, error,
+      // Set only when a fallback model wrote at least one reply: that reading is not the requested model's alone.
+      servedBy: served.some((m) => m !== model) ? [...new Set(served)] : undefined,
       ms: Date.now() - t0,
       inputTokens: usage.inputTokens - before.inputTokens, outputTokens: usage.outputTokens - before.outputTokens,
     };
@@ -97,12 +107,14 @@ const summary = {
   firstTryPass: rows.filter((r) => r.passed && r.attempts === 1).length / n,
   finalPass: rows.filter((r) => r.passed).length / n,
   errors: rows.filter((r) => r.error).length,
+  fallbackReadings: rows.filter((r) => r.servedBy).length,
   meanAttempts: rows.reduce((s, r) => s + (r.attempts ?? 0), 0) / n,
   medianMs: rows.map((r) => r.ms).sort((a, b) => a - b)[Math.floor(n / 2)],
   ...usage,
   issues: Object.fromEntries(Object.entries(issues).sort((a, b) => b[1] - a[1])),
 };
-const name = `docs/eval/${model}`;
+mkdirSync("docs/eval", { recursive: true });
+const name = `docs/eval/${model}${limitArg ? "-pilot" : ""}`;
 writeFileSync(`${name}.json`, JSON.stringify({ summary, rows }, null, 2) + "\n");
 writeFileSync(`${name}.md`, md);
 console.log(summary);
