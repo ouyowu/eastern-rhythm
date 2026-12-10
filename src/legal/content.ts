@@ -49,7 +49,7 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
       {
         h: "誰會接觸到資料",
         p: [
-          "只有幫我們提供服務的廠商，而且只接觸到各自需要的部分：Vercel（網站主機）、Neon（資料庫）、Resend（寄信）、Anthropic 或 Google（AI 撰寫解讀，只收到命盤符號）。這些廠商主要在美國處理資料。",
+          "只有幫我們提供服務的廠商，而且只接觸到各自需要的部分：Vercel（網站主機）、Neon（資料庫）、Resend（寄信）、Anthropic（AI 撰寫解讀，只收到命盤符號）。這些廠商主要在美國處理資料。",
           "除非法律要求，我們不會把資料交給其他人。",
         ],
       },
@@ -100,7 +100,7 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
       {
         h: "Who else sees data",
         p: [
-          "Only the companies that run parts of the service for us, each seeing just what it needs: Vercel (hosting), Neon (database), Resend (email delivery), and Anthropic or Google (AI writing of readings; chart symbols only). They process data mainly in the United States.",
+          "Only the companies that run parts of the service for us, each seeing just what it needs: Vercel (hosting), Neon (database), Resend (email delivery), and Anthropic (AI writing of readings; chart symbols only). They process data mainly in the United States.",
           "We do not give data to anyone else unless the law requires it.",
         ],
       },

@@ -15,7 +15,7 @@ const NOW = new Date("2026-12-07T10:15:00Z");
 
 let sql: Sql;
 let calls: number;
-const counting = (reply: string): CallModel => async () => (calls++, reply);
+const counting = (reply: string) => ({ model: "test", call: (async () => (calls++, reply)) as CallModel });
 const good = counting(JSON.stringify(SAMPLE_READINGS["zh-Hant"]));
 
 beforeEach(async () => {
@@ -30,10 +30,12 @@ describe("getOrGenerate", () => {
     expect(calls).toBe(1);
   });
 
-  it("keys by language and week", () => {
-    expect(readingKey(input("en"))).not.toBe(readingKey(zh));
-    expect(readingKey(input("zh-Hant", 8))).not.toBe(readingKey(zh));
-    expect(readingKey(input("zh-Hant"))).toBe(readingKey(zh));
+  it("keys by language, week and model", () => {
+    expect(readingKey(input("en"), "m")).not.toBe(readingKey(zh, "m"));
+    expect(readingKey(input("zh-Hant", 8), "m")).not.toBe(readingKey(zh, "m"));
+    expect(readingKey(input("zh-Hant"), "m")).toBe(readingKey(zh, "m"));
+    // The page (Haiku) and the weekly email (Opus) never share a reading.
+    expect(readingKey(zh, "claude-haiku-5-5")).not.toBe(readingKey(zh, "claude-opus-5-5"));
   });
 
   it("stores a reading that never validated and does not retry it", async () => {
@@ -44,7 +46,7 @@ describe("getOrGenerate", () => {
   });
 
   it("stores nothing when the model call throws", async () => {
-    await expect(getOrGenerate(sql, zh, async () => { throw new Error("429"); })).rejects.toThrow("429");
+    await expect(getOrGenerate(sql, zh, { model: "test", call: async () => { throw new Error("429"); } })).rejects.toThrow("429");
     expect(await getOrGenerate(sql, zh, good)).toMatchObject({ status: "generated" });
   });
 

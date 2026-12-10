@@ -38,14 +38,15 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - `src/i18n/` — UI strings and display terms (ten gods, elements, pinyin). Engine output stays in Chinese characters;
   only display changes.
 - `src/reading/` — weekly reading: `signals.ts` (chart + week → model input, every fact a citable signal id),
-  `prompt.ts`, `validate.ts` (zod shape + checks: dates only as `12/10（週四）` / `Dec 10 (Thu)` with the right weekday
+  `prompt.ts`, `validate.ts` (zod shape + checks: dates only as `12/10（週四）` / `Dec 10 (Thu)` (no leading zero, none in calendar titles) with the right weekday
   and inside the week, text dates and 冲/合 claims backed by cited signals, 干支 only from chart/week, lengths, banned
   phrases, Traditional script, no hour-pillar talk without a birth time), `generate.ts` (ask → validate → retry ×3;
-  the model call is injected; `provider.ts` returns none until the eval). A reading that never passes is not shown.
+  the model call is injected). `provider.ts`: `getReader("page")` = Haiku, `getReader("weekly")` = Opus (user
+  decided 2026-12-10 after the eval in `docs/eval`); none without `ANTHROPIC_API_KEY`. A reading that never passes is not shown.
   `sample.ts` holds hand-written readings for the example chart, checked by the validator in tests.
-- `src/reading/cache.ts` — each chart + week + language is generated once (`readings`, keyed by a hash of the input;
+- `src/reading/cache.ts` — each chart + week + language + model is generated once (`readings`, keyed by a hash of them;
   a reading that never validated is stored as failed, a thrown model error is not stored). The page and the weekly
-  email both go through `getOrGenerate`. New readings from the page are capped at 5 per IP per hour and 300 per day
+  email both go through `getOrGenerate`. New readings from the page are capped at 5 per IP per hour and 1000 per day (Haiku: about US$1.6)
   (`reading_starts`); stored ones are always served. Re-run `db/schema.sql` after deploying schema changes.
 - Result page: chart, then `ReadingCard` streamed in via `<Suspense>` (`WeeklyReading.tsx`) — free shows headline, hook and one action; locked parts are not sent to the
   browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
@@ -82,4 +83,3 @@ Later, not now: paid subscription, LINE / Telegram / Web Push, compatibility (�
 - Payment provider: Paddle and Amazon Pay ban horoscopes/fortune-telling; Stripe and Lemon Squeezy must confirm in
   writing before any payment code is written.
 - Governing law for the terms (user chose "where I live", country not given yet) and a legal review of `src/legal/`.
-- Runtime LLM (Claude vs Gemini): decide by an eval on ~30 real charts (validator error rate + user's tone rating).

@@ -24,9 +24,9 @@ export type WeeklyReading = z.infer<typeof WeeklyReading>;
 const ZH_WEEKDAY: Record<string, string> = { 日: "Sun", 一: "Mon", 二: "Tue", 三: "Wed", 四: "Thu", 五: "Fri", 六: "Sat" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// Dates must be written exactly like this, so they can be checked.
-const ZH_DATE = /(\d{1,2})\/(\d{1,2})（週([日一二三四五六])）/g;
-const EN_DATE = new RegExp(`\\b(${MONTHS.join("|")}) (\\d{1,2}) \\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)`, "g");
+// Dates must be written exactly like this (no leading zero: 12/9, not 12/09), so they can be checked.
+const ZH_DATE = /(?<!\d)([1-9]\d?)\/([1-9]\d?)（週([日一二三四五六])）/g;
+const EN_DATE = new RegExp(`\\b(${MONTHS.join("|")}) ([1-9]\\d?) \\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)`, "g");
 // Anything else that looks like a date or a weekday.
 const ZH_LOOSE = /\d{1,2}\/\d{1,2}|\d{1,2}月\d{1,2}[日號号]|\d{4}-\d{1,2}-\d{1,2}|[週周]\s?[日一二三四五六]|星期[日天一二三四五六]|禮拜|礼拜/g;
 const EN_LOOSE = new RegExp(
@@ -137,6 +137,11 @@ export function validateReading(raw: unknown, input: ReadingInput): { reading?: 
   r.calendar.forEach((c, i) => {
     checkText(c.title, `calendar[${i}]`, zh ? 20 : 10);
     const cited = checkClaims(c.title, c.basis, `calendar[${i}]`);
+    // The date is shown next to the title, so writing it again only repeats it.
+    // (search, not test: these regexes are global, and test would keep lastIndex between titles)
+    if (c.title.search(zh ? ZH_LOOSE : EN_LOOSE) >= 0) {
+      issues.push(`calendar[${i}]: no date or weekday in the title; it is shown next to the date.`);
+    }
     if (!input.days.some((d) => d.date === c.date)) issues.push(`calendar[${i}]: ${c.date} is not in this week.`);
     else if (!cited.some((s) => s.date === c.date)) issues.push(`calendar[${i}]: cites no signal for ${c.date}.`);
   });

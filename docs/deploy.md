@@ -132,13 +132,14 @@ pnpm check:deploy
 6. GitHub → **Actions → weekly-email → Run workflow**，手動跑一次。
    在接上模型之前，它會回傳 `"noModel": true`，這是正常的：沒有通過檢查的解讀，就不寄信。
 
-## 10. 接上模型之後（評測選定以後）
+## 10. 接上模型
 
-1. 在 Vercel 加 `ANTHROPIC_API_KEY`（或 Gemini 的金鑰），重新部署。
-2. 程式裡也要改：`src/reading/provider.ts` 目前固定不回傳模型，評測選定後我會改好並提交。
-3. 依選定模型的價格重新檢查每日生成上限（`src/reading/cache.ts` 的 `GLOBAL_PER_DAY`）。
-4. 在 Anthropic Console 的 **Limits** 設每月花費上限。
-5. 再跑一次 `pnpm check:deploy`，然後才開放訂閱。
+程式已經接好（`src/reading/provider.ts`）：結果頁用 Haiku，每週郵件用 Opus。沒有金鑰時兩者都不生成，網站照常運作。
+
+1. 在 Vercel 加 `ANTHROPIC_API_KEY`，重新部署。
+2. 在 Anthropic Console 的 **Limits** 設每月花費上限。
+   估算（依 2026-12 的評測）：結果頁每篇約 US$0.0016，每天最多 1000 篇新解讀（`src/reading/cache.ts` 的 `GLOBAL_PER_DAY`），即每天最多約 US$1.6；每週郵件每位訂閱者每週約 US$0.047。
+3. 再跑一次 `pnpm check:deploy`，然後才開放訂閱。
 
 ## 之後要改設定
 
