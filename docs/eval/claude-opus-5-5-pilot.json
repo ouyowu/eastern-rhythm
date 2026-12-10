@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "model": "claude-opus-5-5",
+    "runs": 4,
+    "firstTryPass": 1,
+    "finalPass": 1,
+    "errors": 0,
+    "fallbackReadings": 0,
+    "meanAttempts": 1,
+    "medianMs": 15912,
+    "inputTokens": 14166,
+    "outputTokens": 6236,
+    "issues": {}
+  },
+  "rows": [
+    {
+      "chart": 1,
+      "city": "hongkong",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 15912,
+      "inputTokens": 3551,
+      "outputTokens": 1434
+    },
+    {
+      "chart": 1,
+      "city": "hongkong",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 15101,
+      "inputTokens": 3532,
+      "outputTokens": 1598
+    },
+    {
+      "chart": 2,
+      "city": "penang",
+      "lang": "zh-Hant",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 17520,
+      "inputTokens": 3551,
+      "outputTokens": 1749
+    },
+    {
+      "chart": 2,
+      "city": "penang",
+      "lang": "en",
+      "birthTimeKnown": true,
+      "attempts": 1,
+      "passed": true,
+      "failures": [],
+      "ms": 14850,
+      "inputTokens": 3532,
+      "outputTokens": 1455
+    }
+  ]
+}
