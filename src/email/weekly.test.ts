@@ -17,7 +17,7 @@ describe("weekly email", () => {
     expect(zh.html).toContain("12/7（週一） – 12/13（週日） 本週節律");
     expect(zh.html).toContain("取消訂閱");
     expect(zh.html).toContain("1 Main St");
-    expect(zh.text).toContain("【搞錢／工作】");
+    expect(zh.text).toContain("【工作與收入】");
 
     const en = renderWeeklyEmail({ ...opts, reading: SAMPLE_READINGS.en, input: input("en"), lang: "en" });
     expect(en.html).toContain("Dec 10 (Thu)</b> Push day");
