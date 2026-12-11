@@ -1,7 +1,7 @@
 /* Light, colourful look after the UI component libraries in docs "UI 素材库" (Transitions.dev's glowing input,
    Awesmos' pastel gradient tiles, Bencho's dark pill buttons). Colour carries meaning: each of the five elements has
-   its own hue, used for the tiles, the pillars and the radar. Follows the system dark mode. All motion is off under
-   prefers-reduced-motion. Radii: cards and tiles 22px, inputs and buttons full pill. */
+   its own hue, used for the ring, the pillars and the radar. Follows the system dark mode. All motion is off under
+   prefers-reduced-motion. Radii: cards and ring cards 22px, inputs and buttons full pill. */
 :root {
   --bg: #f4f5f9; --fg: #15171c; --muted: #5d6370; --card: #fff; --line: #e3e5ec; --field: #f4f5f9;
   --btn: #15171c; --btn-fg: #fff; --shadow: 0 10px 40px rgba(60, 70, 110, .10);
@@ -52,24 +52,27 @@ h1, h2, h3 { letter-spacing: -.02em; }
 .lang { display: flex; justify-content: flex-end; font-size: 14px; }
 .lang a { padding: 6px 14px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); text-decoration: none; }
 
-/* Top: title, element tiles, form. One column on phones; title + tiles left, form right from 900px. */
+/* Top: title, ring, form. One column on phones; title + ring left, form right from 900px. */
 .top { display: grid; gap: 20px; margin-top: 12px; }
 .hero h1 { font-size: clamp(32px, 8vw, 50px); line-height: 1.12; margin: 16px 0 10px; font-weight: 800; text-wrap: balance; }
 .hero p { margin: 0; font-size: 15px; max-width: 34em; }
 
-.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1 / 1.25;
-  padding: 10px; border-radius: 22px; color: var(--ink); background: linear-gradient(160deg, var(--a), var(--b));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5); overflow: hidden;
-  animation: pop .7s cubic-bezier(.2, 1.3, .4, 1) backwards, bob 5s ease-in-out infinite;
-  transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
-.tile:nth-child(2n) { animation-duration: .7s, 6s; }
-.tile b { font-size: clamp(26px, 7vw, 44px); line-height: 1; font-weight: 800; }
-.tile span { font-size: 13px; font-weight: 700; text-align: right; }
-.tile::after { content: ""; position: absolute; right: -30%; top: -30%; width: 80%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.55), transparent 70%); }
-@keyframes pop { from { transform: translateY(24px) scale(.85); opacity: 0; } }
-@keyframes bob { 50% { translate: 0 -6px; } }
+/* The ring: cards spread round a circle and turn; on load they fly out from the centre one by one.
+   Touch or hover stops it. The radius grows with the number of cards so neighbours never overlap. */
+.ring { --w: 72px; --r: calc(var(--count) * 15px + 20px); height: 230px; display: grid; place-items: center; perspective: 900px; }
+.tilt { transform: rotateX(-14deg); transform-style: preserve-3d; }
+.spin { position: relative; width: var(--w); height: calc(var(--w) * 1.3); transform-style: preserve-3d;
+  animation: spin 22s linear infinite; }
+.ring:hover .spin, .ring:active .spin { animation-play-state: paused; }
+.orb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 22px; color: var(--ink); background: linear-gradient(160deg, var(--a), var(--b));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 24px rgba(60,70,110,.12);
+  transform: rotateY(calc(var(--i) * 360deg / var(--count))) translateZ(var(--r));
+  animation: fly .9s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 80ms); }
+.orb b { font-size: 34px; line-height: 1; font-weight: 800; }
+.orb span { font-size: 11px; font-weight: 700; opacity: .8; }
+@keyframes spin { to { transform: rotateY(-360deg); } }
+@keyframes fly { from { scale: 0; opacity: 0; } }
 
 /* The form sits on a softly turning ring of the five colours. */
 .formwrap { position: relative; isolation: isolate; }
@@ -138,19 +141,14 @@ button:disabled { opacity: .45; cursor: default; }
 footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; font-size: 12px; color: var(--muted); }
 footer a { margin-right: 14px; }
 
-@media (hover: hover) {
-  .tile:hover { transform: translateY(-6px) rotate(-2deg); }
-}
-
 @media (min-width: 900px) {
   main { padding-top: 24px; overflow-x: visible; display: grid; grid-template-columns: 1.1fr .9fr; column-gap: 28px; grid-auto-flow: dense; align-items: start; }
   main > * { grid-column: 1 / -1; }
   .top { grid-template-columns: 1.1fr .9fr; column-gap: 48px; row-gap: 28px; align-items: center; }
-  .hero, .tiles { grid-column: 1; }
+  .hero, .ring { grid-column: 1; }
+  .ring { --w: 96px; --r: calc(var(--count) * 20px + 30px); height: 320px; }
+  .orb b { font-size: 44px; }
   .formwrap { grid-column: 2; grid-row: 1 / span 2; }
-  /* Tiles grow with the element's count once there is a chart (1 by default). */
-  .tiles { align-items: end; }
-  .tile { aspect-ratio: auto; height: calc(96px + var(--n) * 18px); max-height: 220px; }
   main > .card:not(.reading) { grid-column: 1; grid-row: span 3; }
   main > .reading, main > .subscribe, main > p.muted { grid-column: 2; }
   main > .subscribe { margin-top: 16px; }

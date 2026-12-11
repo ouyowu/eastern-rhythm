@@ -9,7 +9,8 @@ import { SubscribeForm } from "./SubscribeForm";
 import { Suspense } from "react";
 import { getReader } from "@/reading/provider";
 import { WeeklyReading } from "./WeeklyReading";
-import { EL_KEY, ElementRadar, ORDER } from "./ElementRadar";
+import { EL_KEY, ElementRadar } from "./ElementRadar";
+import { Ring } from "./Ring";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -43,15 +44,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <h1>{t.title}</h1>
           <p className="muted">{t.trust}</p>
         </header>
-        {/* The five elements as coloured tiles; with a chart, each shows its count and grows with it. */}
-        <div className="tiles" aria-hidden="true">
-          {ORDER.map((e, i) => (
-            <div key={e} className="tile" data-el={EL_KEY[e]} style={{ animationDelay: `${i * 90}ms`, ["--n" as string]: chart ? chart.fiveElementCounts[e] : 1 }}>
-              <b>{e}</b>
-              <span>{chart ? chart.fiveElementCounts[e] : lang === "en" ? element(e, lang) : ""}</span>
-            </div>
-          ))}
-        </div>
+        <Ring chart={chart} lang={lang} />
         <div className="formwrap">
           <form method="get">
             <label>
