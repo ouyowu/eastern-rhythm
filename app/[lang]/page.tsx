@@ -9,7 +9,7 @@ import { SubscribeForm } from "./SubscribeForm";
 import { Suspense } from "react";
 import { getReader } from "@/reading/provider";
 import { WeeklyReading } from "./WeeklyReading";
-import { ElementRadar } from "./ElementRadar";
+import { EL_KEY, ElementRadar, ORDER } from "./ElementRadar";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -38,42 +38,53 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <nav className="lang">
         <Link href={`/${other}${qs ? `?${qs}` : ""}`} hrefLang={other}>{t.switchTo}</Link>
       </nav>
-      <header className="hero">
-        <div className="orbit" aria-hidden="true" />
-        <h1>{t.title}</h1>
-        <p className="muted">{t.trust}</p>
-      </header>
-
-      <form method="get">
-        <label>
-          {t.birthDate}
-          <input type="date" name="date" required defaultValue={v("date")} />
-        </label>
-        <label>
-          {t.birthTime}
-          <input type="time" name="time" defaultValue={v("time")} />
-        </label>
-        <label className="check">
-          <input type="checkbox" name="unknownTime" defaultChecked={v("unknownTime") === "on"} />
-          {t.unknownTime}
-        </label>
-        <label>
-          {t.birthPlace}
-          <select name="city" defaultValue={v("city") ?? (lang === "en" ? "newyork" : "taipei")}>
-            {CITIES.map((c) => (
-              <option key={c.id} value={c.id}>{cityName(c, lang)}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t.gender}
-          <select name="gender" defaultValue={v("gender") ?? "female"}>
-            <option value="female">{t.female}</option>
-            <option value="male">{t.male}</option>
-          </select>
-        </label>
-        <button type="submit">{t.submit}</button>
-      </form>
+      <section className="top">
+        <header className="hero">
+          <h1>{t.title}</h1>
+          <p className="muted">{t.trust}</p>
+        </header>
+        {/* The five elements as coloured tiles; with a chart, each shows its count and grows with it. */}
+        <div className="tiles" aria-hidden="true">
+          {ORDER.map((e, i) => (
+            <div key={e} className="tile" data-el={EL_KEY[e]} style={{ animationDelay: `${i * 90}ms`, ["--n" as string]: chart ? chart.fiveElementCounts[e] : 1 }}>
+              <b>{e}</b>
+              <span>{chart ? chart.fiveElementCounts[e] : lang === "en" ? element(e, lang) : ""}</span>
+            </div>
+          ))}
+        </div>
+        <div className="formwrap">
+          <form method="get">
+            <label>
+              {t.birthDate}
+              <input type="date" name="date" required defaultValue={v("date")} />
+            </label>
+            <label>
+              {t.birthTime}
+              <input type="time" name="time" defaultValue={v("time")} />
+            </label>
+            <label className="check">
+              <input type="checkbox" name="unknownTime" defaultChecked={v("unknownTime") === "on"} />
+              {t.unknownTime}
+            </label>
+            <label>
+              {t.birthPlace}
+              <select name="city" defaultValue={v("city") ?? (lang === "en" ? "newyork" : "taipei")}>
+                {CITIES.map((c) => (
+                  <option key={c.id} value={c.id}>{cityName(c, lang)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t.gender}
+              <select name="gender" defaultValue={v("gender") ?? "female"}>
+                <option value="female">{t.female}</option>
+                <option value="male">{t.male}</option>
+              </select>
+            </label>
+            <button type="submit">{t.submit}</button>
+          </form>
+        </div>
+      </section>
 
       {error && <p className="error">{error}</p>}
 
@@ -83,11 +94,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             {(["hour", "day", "month", "year"] as const).map((k, i) => {
               const p = chart.pillars[k];
               return (
-                <div key={k} className={k === "day" ? "day" : undefined}>
+                <div key={k} className={k === "day" ? "day" : undefined} data-el={p ? EL_KEY[p.stemElement] : undefined}>
                   <span className="muted">{t.pillars[k]}</span>
                   {/* Each character flips in like a departure board, left to right. */}
                   <b>
-                    {[...(p?.ganzhi ?? "—")].map((ch, j) => (
+                    {[...(p?.ganzhi ?? "??")].map((ch, j) => (
                       <span key={j} className="flap" style={{ animationDelay: `${(i * 2 + j) * 120}ms` }}>{ch}</span>
                     ))}
                   </b>

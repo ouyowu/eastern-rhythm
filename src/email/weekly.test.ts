@@ -14,7 +14,7 @@ describe("weekly email", () => {
     const zh = renderWeeklyEmail({ ...opts, reading: SAMPLE_READINGS["zh-Hant"], input: input("zh-Hant"), lang: "zh-Hant" });
     expect(zh.subject).toBe("先收拳，後半週再出擊");
     for (const a of SAMPLE_READINGS["zh-Hant"].actions) expect(zh.html).toContain(a.text);
-    expect(zh.html).toContain("12/7（週一） – 12/13（週日） 本週節律");
+    expect(zh.html).toContain("12/7（週一） - 12/13（週日） 本週節律");
     expect(zh.html).toContain("取消訂閱");
     expect(zh.html).toContain("1 Main St");
     expect(zh.text).toContain("【工作與收入】");
