@@ -82,7 +82,7 @@ Vercel 專案 → **Settings → Environment Variables**，環境勾 **Productio
 2. 加兩個：
    - `SITE_URL`：跟第 6 步一樣。
    - `CRON_SECRET`：跟第 6 步**同一串**。
-3. 確認第 0 步已經合併到 `main`。工作流程檔 `.github/workflows/weekly-email.yml` 要在 `main` 上才會定時執行。
+3. 確認第 0 步已經合併到 `main`。工作流程檔 `.github/workflows/weekly-email.yml` 和 `daily-email.yml`（每日郵件，每小時跑一次）要在 `main` 上才會定時執行。兩個用同樣的兩個密鑰。
 
 ## 8. 檢查全部設定
 
@@ -129,6 +129,8 @@ pnpm check:deploy
 5. 取消訂閱，確認資料被刪掉：在 Neon 的 SQL Editor 執行 `SELECT count(*) FROM subscribers;`。
 6. GitHub → **Actions → weekly-email → Run workflow**，手動跑一次。
    在接上模型之前，它會回傳 `"noModel": true`，這是正常的：沒有通過檢查的解讀，就不寄信。
+7. 訂閱時勾選每日郵件，再到 **Actions → daily-email → Run workflow** 手動跑一次。每日郵件不用模型，當地早上 7 點以後就會寄出。
+   注意 Resend 免費方案每天最多 100 封、每月 3000 封：每日郵件的訂閱者超過大約 90 人，就要升級付費方案。
 
 ## 10. 接上模型
 
@@ -142,5 +144,5 @@ pnpm check:deploy
 ## 之後要改設定
 
 - 改了環境變數 → 都要 Redeploy。
-- 改了 `db/schema.sql` → 到 Neon SQL Editor 再跑一次。
+- 改了 `db/schema.sql` → 到 Neon SQL Editor 再跑一次（每日郵件加了兩個欄位，更新這版之後要跑一次）。
 - 換寄信網域 → 改 `EMAIL_FROM`，並在 Resend 重新驗證。

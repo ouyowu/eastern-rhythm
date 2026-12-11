@@ -11,6 +11,7 @@ import { getReader } from "@/reading/provider";
 import { WeeklyReading } from "./WeeklyReading";
 import { EL_KEY, ElementRadar } from "./ElementRadar";
 import { Ring } from "./Ring";
+import { DailyDeck } from "./DailyDeck";
 import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -118,6 +119,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </p>
         </section>
       )}
+
+      {chart && <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />}
 
       {chart && (reader ? (
         <Suspense fallback={<p className="muted">{t.readingLoading}</p>}>

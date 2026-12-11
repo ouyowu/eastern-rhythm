@@ -34,9 +34,10 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
         ],
       },
       {
-        h: "訂閱每週郵件時",
+        h: "訂閱郵件時",
         p: [
           "我們會保存你的電子郵件、語言、所在時區和出生資料（含出生城市），用來每週計算並寄出下一週的節律。",
+          "如果你另外勾選每日郵件，我們用同一筆資料每天早上計算並寄出當天的穿衣顏色和宜忌。這部分由程式按固定規則計算，不經過 AI。我們會記住最後寄出的日期，以免重複寄送。",
           "我們採用兩步確認：你點了確認信裡的按鈕才會開始寄送。7 天內沒有確認的申請會自動刪除。",
           "每封郵件都有取消訂閱連結。取消訂閱時，我們會立刻刪除你的整筆資料，不另外保留。",
           "我們不開啟郵件的開信或點擊追蹤。",
@@ -85,9 +86,10 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
         ],
       },
       {
-        h: "When you subscribe to the weekly email",
+        h: "When you subscribe to the emails",
         p: [
           "We keep your email address, language, time zone and birth details (including birth city) to calculate and send each week's rhythm.",
+          "If you also tick the daily email, we use the same record to calculate and send each morning's colour and almanac notes. These are worked out by fixed rules in our code, with no AI. We keep the date of the last one sent so it is not sent twice.",
           "Sign-up is double opt-in: nothing is sent until you press the button in the confirmation email. Requests not confirmed within 7 days are deleted automatically.",
           "Every email has an unsubscribe link. When you unsubscribe, we delete your whole record straight away and keep no copy.",
           "We do not use open or click tracking in our emails.",
@@ -107,7 +109,7 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
       {
         h: "Legal basis",
         p: [
-          "The weekly email is based on your consent, which you can withdraw at any time by unsubscribing. Calculating your chart is needed to provide the service you ask for. Abuse-prevention counts rely on our legitimate interest in keeping the service secure.",
+          "The weekly and daily emails are based on your consent, which you can withdraw at any time by unsubscribing. Calculating your chart is needed to provide the service you ask for. Abuse-prevention counts rely on our legitimate interest in keeping the service secure.",
         ],
       },
       {
@@ -137,7 +139,7 @@ const terms = (i: LegalInfo): Record<Lang, LegalDoc> => ({
           "解讀由 AI 撰寫，並由程式核對日期、干支與命盤是否一致，但文字仍可能有錯或不適合你的情況。請自行判斷是否採用。",
         ],
       },
-      { h: "費用", p: ["目前本服務與每週郵件免費。日後若推出付費內容，會另行說明價格和條款，你同意之前不會收費。"] },
+      { h: "費用", p: ["目前本服務與每週、每日郵件免費。日後若推出付費內容，會另行說明價格和條款，你同意之前不會收費。"] },
       {
         h: "使用規範",
         p: ["請勿以自動程式大量請求、抓取內容、干擾服務運作，或用他人的電子郵件訂閱。我們可以限制或停止濫用者使用。"],
@@ -170,7 +172,7 @@ const terms = (i: LegalInfo): Record<Lang, LegalDoc> => ({
           "Readings are written by AI and checked by our code against your chart's dates and pillars, but the text can still be wrong or not fit your situation. Use your own judgement.",
         ],
       },
-      { h: "Price", p: ["The service and the weekly email are free for now. If paid content is added later, its price and terms will be shown first, and nothing is charged without your agreement."] },
+      { h: "Price", p: ["The service and the weekly and daily emails are free for now. If paid content is added later, its price and terms will be shown first, and nothing is charged without your agreement."] },
       {
         h: "Acceptable use",
         p: ["Do not send automated bulk requests, scrape content, disrupt the service, or subscribe someone else's email address. We may limit or stop access for anyone who misuses the service."],

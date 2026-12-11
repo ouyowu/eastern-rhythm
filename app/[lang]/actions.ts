@@ -39,6 +39,7 @@ export async function subscribe(form: FormData) {
     lang,
     timeZone: validTimeZone(tz) ? tz : parsed.birth.timeZone,
     birth: parsed.birth,
+    daily: fields.daily === "on",
   });
   if (token) {
     try {
