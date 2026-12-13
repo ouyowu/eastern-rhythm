@@ -14,12 +14,12 @@ export interface WeeklyEmailOptions {
   postalAddress: string;
 }
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-const C = { bg: "#faf8f4", card: "#ffffff", fg: "#1c1b19", muted: "#6b665e", line: "#e6e1d8", accent: "#b4532a" };
+export const C = { bg: "#faf8f4", card: "#ffffff", fg: "#1c1b19", muted: "#6b665e", line: "#e6e1d8", accent: "#b4532a" };
 // Single quotes: this goes inside style="...".
-const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif`;
+export const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif`;
 
 export function renderWeeklyEmail(o: WeeklyEmailOptions): { subject: string; html: string; text: string } {
   const t = messages(o.lang);

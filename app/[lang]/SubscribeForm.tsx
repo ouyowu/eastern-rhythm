@@ -26,6 +26,10 @@ export function SubscribeForm({ lang, query }: { lang: Lang; query: Record<strin
         <input type="email" name="email" required autoComplete="email" />
       </label>
       <label className="check">
+        <input type="checkbox" name="daily" />
+        <span>{t.subDaily}</span>
+      </label>
+      <label className="check">
         <input type="checkbox" name="agree" required />
         <span>
           {t.subAgree[0]}<Link href={`/${lang}/privacy`}>{t.subAgree[1]}</Link>{t.subAgree[2]}<Link href={`/${lang}/terms`}>{t.subAgree[3]}</Link>

@@ -26,15 +26,15 @@ export const newToken = () => randomBytes(24).toString("base64url");
  */
 export async function requestSubscription(
   sql: Sql,
-  s: { email: string; lang: Lang; timeZone: string; birth: StoredBirth },
+  s: { email: string; lang: Lang; timeZone: string; birth: StoredBirth; daily?: boolean },
 ): Promise<string | null> {
   const email = s.email.trim().toLowerCase();
   const token = newToken();
   const rows = await sql<{ token: string }>`
-    INSERT INTO subscribers (email, lang, time_zone, birth, token)
-    VALUES (${email}, ${s.lang}, ${s.timeZone}, ${JSON.stringify(s.birth)}::jsonb, ${token})
+    INSERT INTO subscribers (email, lang, time_zone, birth, token, daily)
+    VALUES (${email}, ${s.lang}, ${s.timeZone}, ${JSON.stringify(s.birth)}::jsonb, ${token}, ${s.daily ?? false})
     ON CONFLICT (email) DO UPDATE SET
-      lang = EXCLUDED.lang, time_zone = EXCLUDED.time_zone, birth = EXCLUDED.birth,
+      lang = EXCLUDED.lang, time_zone = EXCLUDED.time_zone, birth = EXCLUDED.birth, daily = EXCLUDED.daily,
       token = EXCLUDED.token, confirm_sent_at = now()
     WHERE subscribers.status = 'pending'
       AND subscribers.confirm_sent_at < now() - make_interval(mins => ${RESEND_AFTER_MINUTES})
@@ -73,6 +73,25 @@ export async function dueSubscribers(sql: Sql, now: Date, limit: number): Promis
 
 export async function markSent(sql: Sql, id: string, localMonday: string): Promise<void> {
   await sql`UPDATE subscribers SET last_sent_week = ${localMonday}::date WHERE id = ${id}`;
+}
+
+/** Active subscribers who chose the daily email, for whom it is 07:00 or later locally and today's has not gone out. */
+export async function dueDaily(sql: Sql, now: Date, limit: number): Promise<(Subscriber & { local_day: string })[]> {
+  return sql<Subscriber & { local_day: string }>`
+    SELECT id, email, lang, time_zone, birth, token, local_day
+    FROM (
+      SELECT *, (${now.toISOString()}::timestamptz AT TIME ZONE time_zone) AS local_now
+      FROM subscribers WHERE status = 'active' AND daily
+    ) s,
+    LATERAL (SELECT to_char(local_now::date, 'YYYY-MM-DD') AS local_day) m
+    WHERE extract(hour FROM local_now) >= 7
+      AND (last_sent_day IS NULL OR last_sent_day < local_now::date)
+    ORDER BY id
+    LIMIT ${limit}`;
+}
+
+export async function markDailySent(sql: Sql, id: string, localDay: string): Promise<void> {
+  await sql`UPDATE subscribers SET last_sent_day = ${localDay}::date WHERE id = ${id}`;
 }
 
 /** Pending sign-ups never confirmed within a week are deleted. */

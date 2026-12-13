@@ -11,9 +11,14 @@ CREATE TABLE IF NOT EXISTS subscribers (
   created_at       timestamptz NOT NULL DEFAULT now(),
   confirm_sent_at  timestamptz NOT NULL DEFAULT now(),
   confirmed_at     timestamptz,
-  last_sent_week   date                           -- local Monday of the last weekly email
+  last_sent_week   date,                          -- local Monday of the last weekly email
+  daily            boolean NOT NULL DEFAULT false, -- also wants the daily colour + almanac email (opt-in)
+  last_sent_day    date                           -- local date of the last daily email
 );
 CREATE INDEX IF NOT EXISTS subscribers_active ON subscribers (status, last_sent_week);
+-- Columns added after the first deploy (no-ops on a new database).
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS daily boolean NOT NULL DEFAULT false;
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS last_sent_day date;
 
 -- One reading per chart + week + language, shared by the result page and the weekly email.
 -- No birth data: the key is a hash of the derived reading input.

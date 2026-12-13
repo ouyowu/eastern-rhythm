@@ -1,0 +1,18 @@
+# Hourly trigger for the daily email (local 07:00 somewhere in the world every hour).
+# Repository secrets needed: SITE_URL, CRON_SECRET (the same as weekly-email.yml).
+name: daily-email
+on:
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          curl --fail-with-body -sS -X POST "$SITE_URL/api/cron/daily" \
+            -H "Authorization: Bearer $CRON_SECRET" --max-time 310
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
