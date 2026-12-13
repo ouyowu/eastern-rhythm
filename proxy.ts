@@ -1,11 +1,15 @@
-// Sends paths without a language prefix to /zh-Hant or /en, chosen from Accept-Language.
+// Pure English site (user decision 2026-12-13): redirect root and non-/en paths to /en.
+// src/i18n/index.ts remains intact so existing backend and email tests continue to pass.
 import { NextResponse, type NextRequest } from "next/server";
-import { LANGS, langFromAcceptLanguage } from "@/i18n";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (LANGS.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
-  request.nextUrl.pathname = `/${langFromAcceptLanguage(request.headers.get("accept-language"))}${pathname}`;
+  if (pathname === "/en" || pathname.startsWith("/en/")) return;
+  if (pathname === "/zh-Hant" || pathname.startsWith("/zh-Hant/")) {
+    request.nextUrl.pathname = pathname.replace(/^\/zh-Hant/, "/en");
+    return NextResponse.redirect(request.nextUrl);
+  }
+  request.nextUrl.pathname = `/en${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

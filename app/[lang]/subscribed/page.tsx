@@ -1,7 +1,12 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { isLang, messages } from "@/i18n";
 
-export default async function Subscribed({ params, searchParams }: {
+export default async function Subscribed({
+  params,
+  searchParams,
+}: {
   params: Promise<{ lang: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
@@ -9,9 +14,27 @@ export default async function Subscribed({ params, searchParams }: {
   if (!isLang(lang)) notFound();
   const { error } = await searchParams;
   const t = messages(lang);
+  const msg =
+    error === "agree"
+      ? t.subAgreeMissing
+      : error === "email"
+        ? t.subBadEmail
+        : error === "send"
+          ? t.subFailed
+          : t.subCheckInbox;
+
   return (
-    <main>
-      <p className="card">{error === "agree" ? t.subAgreeMissing : error === "email" ? t.subBadEmail : error === "send" ? t.subFailed : t.subCheckInbox}</p>
+    <main className="page-shell narrow">
+      <div className="back-nav">
+        <Link href={`/${lang}`} className="back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>{t.home}</span>
+        </Link>
+      </div>
+      <section className="glass-card token-card">
+        <p className="eyebrow">SUBSCRIPTION</p>
+        <p className="token-msg">{msg}</p>
+      </section>
     </main>
   );
 }

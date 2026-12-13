@@ -1,18 +1,22 @@
-// A plain form (GET) that renders the deterministic chart on the server; the weekly reading streams in after it.
-import Link from "next/link";
+// Server-rendered GET form + deterministic BaZi chart; the weekly reading streams in via <Suspense>.
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
 import { CITIES } from "@/engine/cities";
 import { parseBirth } from "@/birth";
 import type { StoredBirth } from "@/subscribe/store";
-import { SubscribeForm } from "./SubscribeForm";
-import { Suspense } from "react";
 import { getReader } from "@/reading/provider";
-import { WeeklyReading } from "./WeeklyReading";
-import { EL_KEY, ElementRadar } from "./ElementRadar";
+import { todayIn } from "@/reading/week";
+import { cityName, element, isLang, messages, pinyin, tenGod, type Messages } from "@/i18n";
+import { EL_KEY, ORDER, ElementRadar } from "./ElementRadar";
 import { Ring } from "./Ring";
+import type { RingToken } from "./Ring3D";
+import { BirthForm } from "./BirthForm";
+import { FourPillars, type PillarView } from "./FourPillars";
+import { LuckDial, type LuckItem } from "./LuckDial";
 import { DailyDeck } from "./DailyDeck";
-import { cityName, element, isLang, messages, pinyin, tenGod, type Lang, type Messages } from "@/i18n";
+import { WeeklyReading } from "./WeeklyReading";
+import { SubscribeForm } from "./SubscribeForm";
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -23,7 +27,21 @@ function compute(params: Params, t: Messages): { chart?: Chart; birth?: StoredBi
   return { chart: buildChart(r.birth), birth: r.birth };
 }
 
-export default async function Page({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<Params> }) {
+const STEM_ELEMENT: Record<string, Element> = {
+  甲: "木", 乙: "木",
+  丙: "火", 丁: "火",
+  戊: "土", 己: "土",
+  庚: "金", 辛: "金",
+  壬: "水", 癸: "水",
+};
+
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ lang: string }>;
+  searchParams: Promise<Params>;
+}) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const query = await searchParams;
@@ -32,103 +50,178 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   const reader = getReader("page");
   const v = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : undefined);
-  const other: Lang = lang === "en" ? "zh-Hant" : "en";
-  const qs = new URLSearchParams(Object.entries(query).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
+
+  // Build 3D Ring tokens: 5 elements on home; chart characters on result (never hour if unknown!)
+  const ringTokens: RingToken[] = chart
+    ? (["year", "month", "day", "hour"] as const).flatMap((k) => {
+        const p = chart.pillars[k];
+        if (!p) return [];
+        return [
+          {
+            ch: p.stem,
+            elKey: EL_KEY[p.stemElement] as RingToken["elKey"],
+            elName: element(p.stemElement, lang),
+            sublabel: `${t.pillars[k]}`,
+          },
+          {
+            ch: p.branch,
+            elKey: EL_KEY[p.branchElement] as RingToken["elKey"],
+            elName: element(p.branchElement, lang),
+            sublabel: `${t.pillars[k]}`,
+          },
+        ];
+      })
+    : ORDER.map((e) => ({
+        ch: e,
+        elKey: EL_KEY[e] as RingToken["elKey"],
+        elName: element(e, lang),
+      }));
+
+  // Build pillar views (strictly omit hour pillar when birth time is unknown)
+  const pillarViews: PillarView[] = chart
+    ? (["year", "month", "day", "hour"] as const)
+        .filter((k) => chart.pillars[k] !== null)
+        .map((k) => {
+          const p = chart.pillars[k]!;
+          return {
+            key: k,
+            label: t.pillars[k],
+            stem: p.stem,
+            branch: p.branch,
+            stemElKey: EL_KEY[p.stemElement],
+            branchElKey: EL_KEY[p.branchElement],
+            stemElName: element(p.stemElement, lang),
+            branchElName: element(p.branchElement, lang),
+            pinyin: pinyin(p.ganzhi),
+            role: k === "day" ? t.dayMasterTag : p.stemTenGod ? tenGod(p.stemTenGod, lang) : "",
+            isDayMaster: k === "day",
+          };
+        })
+    : [];
+
+  const luckItems: LuckItem[] = chart
+    ? chart.luckPillars.map((l) => {
+        const stemEl = STEM_ELEMENT[l.ganzhi[0]] ?? "土";
+        return {
+          ganzhi: l.ganzhi,
+          pinyin: pinyin(l.ganzhi),
+          startAge: l.startAge,
+          startYear: l.startYear,
+          stemElKey: EL_KEY[stemEl],
+          stemElName: element(stemEl, lang),
+        };
+      })
+    : [];
+
+  const solarNote = chart
+    ? `${
+        chart.meta.trueSolarTime
+          ? t.trueSolar(chart.meta.trueSolarTime, chart.meta.solarCorrectionMinutes!)
+          : t.noHour
+      }${chart.meta.ambiguous.length > 0 ? t.ambiguous : ""}`
+    : "";
+
+  const currentYear = birth ? todayIn(birth.timeZone).year : new Date().getFullYear();
 
   return (
-    <main>
-      <nav className="lang">
-        <Link href={`/${other}${qs ? `?${qs}` : ""}`} hrefLang={other}>{t.switchTo}</Link>
-      </nav>
-      <section className="top">
-        <header className="hero">
+    <main className="page-shell" data-dm={chart ? EL_KEY[chart.dayMaster.element] : undefined}>
+      <section className={`hero-grid ${chart ? "is-result" : "is-home"}`}>
+        <div className="hero-copy">
+          <p className="eyebrow">EASTERN FIVE-ELEMENT RHYTHM</p>
           <h1>{t.title}</h1>
-          <p className="muted">{t.trust}</p>
-        </header>
-        <Ring chart={chart} lang={lang} />
-        <div className="formwrap">
-          <form method="get">
-            <label>
-              {t.birthDate}
-              <input type="date" name="date" required defaultValue={v("date")} />
-            </label>
-            <label>
-              {t.birthTime}
-              <input type="time" name="time" defaultValue={v("time")} />
-            </label>
-            <label className="check">
-              <input type="checkbox" name="unknownTime" defaultChecked={v("unknownTime") === "on"} />
-              {t.unknownTime}
-            </label>
-            <label>
-              {t.birthPlace}
-              <select name="city" defaultValue={v("city") ?? (lang === "en" ? "newyork" : "taipei")}>
-                {CITIES.map((c) => (
-                  <option key={c.id} value={c.id}>{cityName(c, lang)}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t.gender}
-              <select name="gender" defaultValue={v("gender") ?? "female"}>
-                <option value="female">{t.female}</option>
-                <option value="male">{t.male}</option>
-              </select>
-            </label>
-            <button type="submit">{t.submit}</button>
-          </form>
+          <p className="hero-sub">{t.trust}</p>
+
+          <div className="glass-card form-card">
+            <BirthForm
+              cities={CITIES.map((c) => ({ id: c.id, label: cityName(c, lang) }))}
+              defaults={{
+                date: v("date"),
+                time: v("time"),
+                unknownTime: v("unknownTime") === "on",
+                city: v("city") ?? "singapore",
+                gender: v("gender") === "male" ? "male" : "female",
+              }}
+              labels={{
+                birthDate: t.birthDate,
+                birthTime: t.birthTime,
+                unknownTime: t.unknownTime,
+                birthPlace: t.birthPlace,
+                gender: t.gender,
+                female: t.female,
+                male: t.male,
+                submit: t.submit,
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <Ring items={ringTokens} />
         </div>
       </section>
 
-      {error && <p className="error">{error}</p>}
-
-      {chart && (
-        <section className="card">
-          <div className="pillars">
-            {(["hour", "day", "month", "year"] as const).map((k, i) => {
-              const p = chart.pillars[k];
-              return (
-                <div key={k} className={k === "day" ? "day" : undefined} data-el={p ? EL_KEY[p.stemElement] : undefined}>
-                  <span className="muted">{t.pillars[k]}</span>
-                  {/* Each character flips in like a departure board, left to right. */}
-                  <b>
-                    {[...(p?.ganzhi ?? "??")].map((ch, j) => (
-                      <span key={j} className="flap" style={{ animationDelay: `${(i * 2 + j) * 120}ms` }}>{ch}</span>
-                    ))}
-                  </b>
-                  {lang === "en" && p && <span className="muted">{pinyin(p.ganzhi)}</span>}
-                  <span className="muted">{k === "day" ? t.dayMasterTag : p?.stemTenGod ? tenGod(p.stemTenGod, lang) : ""}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="muted">
-            {chart.meta.trueSolarTime
-              ? t.trueSolar(chart.meta.trueSolarTime, chart.meta.solarCorrectionMinutes!)
-              : t.noHour}
-            {chart.meta.ambiguous.length > 0 && t.ambiguous}
-          </p>
-          <ElementRadar counts={chart.fiveElementCounts} lang={lang} />
-          <p>
-            {t.dayMaster} {chart.dayMaster.stem}{lang === "en" ? " " : ""}{element(chart.dayMaster.element, lang)} · {t.fiveElements}
-            {Object.entries(chart.fiveElementCounts).map(([el, n]) => `${element(el as Element, lang)} ${n}`).join(" · ")}
-          </p>
-          <p className="muted">
-            {t.luck}{chart.luckPillars.map((l) => `${l.ganzhi} (${t.age(l.startAge)})`).join(" ")}
-            {chart.luckPillarsApproximate && t.luckApprox}
-          </p>
-        </section>
+      {error && (
+        <div className="error-banner" role="alert">
+          {error}
+        </div>
       )}
 
-      {chart && <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />}
+      {chart && (
+        <div className="results-stack">
+          <FourPillars pillars={pillarViews} solarNote={solarNote} />
 
-      {chart && (reader ? (
-        <Suspense fallback={<p className="muted">{t.readingLoading}</p>}>
-          <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} reader={reader} />
-        </Suspense>
-      ) : <p className="muted">{t.readingPending}</p>)}
+          <div className="analytics-grid">
+            <section className="glass-card">
+              <div className="section-head compact">
+                <div>
+                  <p className="eyebrow">ELEMENTAL BALANCE</p>
+                  <h2>Five Elements</h2>
+                </div>
+              </div>
+              <ElementRadar
+                counts={chart.fiveElementCounts}
+                lang={lang}
+                dayMaster={chart.dayMaster}
+              />
+            </section>
 
-      {chart && <SubscribeForm lang={lang} query={query} />}
+            <section className="glass-card">
+              <div className="section-head compact">
+                <div>
+                  <p className="eyebrow">TIMING DIAL</p>
+                  <h2>10-Year Energy Cycles</h2>
+                </div>
+              </div>
+              <LuckDial
+                items={luckItems}
+                approxNote={chart.luckPillarsApproximate ? t.luckApprox.trim() : undefined}
+                currentYear={currentYear}
+              />
+            </section>
+          </div>
+
+          <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />
+
+          {reader ? (
+            <Suspense
+              fallback={
+                <section className="glass-card status-card">
+                  <p className="muted-note">{t.readingLoading}</p>
+                </section>
+              }
+            >
+              <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} reader={reader} />
+            </Suspense>
+          ) : (
+            <section className="glass-card status-card">
+              <p className="eyebrow">WEEKLY GUIDANCE</p>
+              <p className="muted-note">{t.readingPending}</p>
+            </section>
+          )}
+
+          <SubscribeForm lang={lang} query={query} />
+        </div>
+      )}
 
       <p className="disclaimer">{t.disclaimer}</p>
     </main>
