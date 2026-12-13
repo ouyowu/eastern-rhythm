@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { ArrowLeft } from "lucide-react";
 import { config } from "@/config";
 import { isLang, messages } from "@/i18n";
 import { legalDoc, type LegalKind } from "@/legal/content";
@@ -13,16 +14,25 @@ export async function LegalPage({ kind, params }: { kind: LegalKind; params: Pro
   if (!isLang(lang)) notFound();
   const doc = legalDoc(kind, lang, config.legal());
   return (
-    <main className="legal">
-      <nav className="lang"><Link href={`/${lang}`}>{messages(lang).home}</Link></nav>
-      <h1>{doc.title}</h1>
-      <p className="muted">{doc.updated}</p>
-      {doc.sections.map((s) => (
-        <section key={s.h}>
-          <h2>{s.h}</h2>
-          {s.p.map((p) => <p key={p}>{p}</p>)}
-        </section>
-      ))}
+    <main className="page-shell narrow">
+      <div className="back-nav">
+        <Link href={`/${lang}`} className="back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>{messages(lang).home}</span>
+        </Link>
+      </div>
+      <article className="glass-card legal-card">
+        <h1>{doc.title}</h1>
+        <p className="muted-note">{doc.updated}</p>
+        {doc.sections.map((s) => (
+          <section key={s.h} className="legal-section">
+            <h2>{s.h}</h2>
+            {s.p.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </section>
+        ))}
+      </article>
     </main>
   );
 }
