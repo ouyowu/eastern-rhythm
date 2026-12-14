@@ -1,9 +1,10 @@
 # Hourly trigger for the daily email (local 07:00 somewhere in the world every hour).
 # Repository secrets needed: SITE_URL, CRON_SECRET (the same as weekly-email.yml).
 name: daily-email
+# Paused 2026-12-14 (user decision): the sign-up form no longer offers the daily email, so the hourly schedule is
+# off. To resume: put the schedule back (cron "35 * * * *"), the checkbox in SubscribeForm.tsx and the daily
+# paragraph in src/legal/content.ts.
 on:
-  schedule:
-    - cron: "35 * * * *"
   workflow_dispatch:
 jobs:
   send:

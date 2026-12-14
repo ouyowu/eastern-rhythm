@@ -20,7 +20,7 @@ export function SubscribeForm({
       <div className="subscribe-head">
         <span className="eyebrow">
           <Mail size={13} aria-hidden="true" />
-          WEEKLY &amp; DAILY RITUAL
+          WEEKLY RITUAL
         </span>
         <h2>{t.subTitle}</h2>
       </div>
@@ -52,11 +52,6 @@ export function SubscribeForm({
       </label>
 
       <div className="subscribe-checks">
-        <label className="check-row">
-          <input type="checkbox" name="daily" />
-          <span>{t.subDaily}</span>
-        </label>
-
         <label className="check-row">
           <input type="checkbox" name="agree" required />
           <span>

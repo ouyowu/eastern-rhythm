@@ -82,7 +82,7 @@ Vercel 專案 → **Settings → Environment Variables**，環境勾 **Productio
 2. 加兩個：
    - `SITE_URL`：跟第 6 步一樣。
    - `CRON_SECRET`：跟第 6 步**同一串**。
-3. 確認第 0 步已經合併到 `main`。工作流程檔 `.github/workflows/weekly-email.yml` 和 `daily-email.yml`（每日郵件，每小時跑一次）要在 `main` 上才會定時執行。兩個用同樣的兩個密鑰。
+3. 確認第 0 步已經合併到 `main`。工作流程檔 `.github/workflows/weekly-email.yml` 要在 `main` 上才會定時執行。（`daily-email.yml` 每日郵件目前暫停，不會定時執行，只能手動觸發。）
 
 ## 8. 檢查全部設定
 
