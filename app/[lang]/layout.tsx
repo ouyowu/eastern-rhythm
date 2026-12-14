@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { LANGS, isLang, messages } from "@/i18n";
+import { fontVars } from "./fonts";
 import "./globals.css";
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
@@ -26,15 +27,7 @@ export default async function RootLayout({
   const t = messages(lang);
 
   return (
-    <html lang={lang}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+TC:wght@600;700&display=swap"
-        />
-      </head>
+    <html lang={lang} className={fontVars}>
       <body>
         <div className="ambient-backdrop" aria-hidden="true" />
         <header className="site-header">
