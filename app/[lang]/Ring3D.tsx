@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { inter, serifTC } from "./fonts";
 
 export type RingToken = {
   ch: string;
@@ -74,61 +75,72 @@ function createTileTexture(token: RingToken, style: MaterialStyle): THREE.Canvas
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
-
-  // Rich ceramic / glass studio gradient face
-  const grad = ctx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, style.accent);
-  grad.addColorStop(0.32, style.base);
-  grad.addColorStop(1, style.emissive);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
-
-  // Specular top-left sheen
-  const sheen = ctx.createRadialGradient(130, 110, 18, 170, 150, 310);
-  sheen.addColorStop(0, "rgba(255,255,255,0.42)");
-  sheen.addColorStop(0.5, "rgba(255,255,255,0.08)");
-  sheen.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, size, size);
-
-  // Subtle recessed inner frame
-  ctx.strokeStyle = "rgba(255,255,255,0.28)";
-  ctx.lineWidth = 6;
-  const pad = 34;
-  ctx.beginPath();
-  ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, 48);
-  ctx.stroke();
-
-  // Subtle top label (pillar or element)
-  if (token.sublabel) {
-    ctx.fillStyle = "rgba(255,255,255,0.82)";
-    ctx.font = '600 28px "Inter", -apple-system, sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(token.sublabel.toUpperCase(), size / 2, 86);
-  }
-
-  // Carved Chinese totem character
-  ctx.shadowColor = "rgba(0,0,0,0.32)";
-  ctx.shadowBlur = 16;
-  ctx.shadowOffsetY = 6;
-  ctx.fillStyle = style.ink;
-  ctx.font = '700 218px "Noto Serif TC", "Songti TC", serif';
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(token.ch, size / 2, size / 2 - 4);
-
-  // Bottom English element tag
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-  ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.font = '600 32px "Inter", -apple-system, sans-serif';
-  ctx.fillText(token.elName, size / 2, size - 78);
-
+  const sans = `${inter.style.fontFamily}, -apple-system, sans-serif`;
+  const tc = `700 218px ${serifTC.style.fontFamily}, "Songti TC", serif`;
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  draw();
+  // Web fonts may still be loading: draw again once the character's glyphs are here.
+  Promise.all([document.fonts.load(tc, token.ch), document.fonts.load(`600 32px ${sans}`)])
+    .then(() => {
+      draw();
+      tex.needsUpdate = true;
+    })
+    .catch(() => {});
   return tex;
+
+  function draw() {
+    // Rich ceramic / glass studio gradient face
+    const grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, style.accent);
+    grad.addColorStop(0.32, style.base);
+    grad.addColorStop(1, style.emissive);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    // Specular top-left sheen
+    const sheen = ctx.createRadialGradient(130, 110, 18, 170, 150, 310);
+    sheen.addColorStop(0, "rgba(255,255,255,0.42)");
+    sheen.addColorStop(0.5, "rgba(255,255,255,0.08)");
+    sheen.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, size, size);
+
+    // Subtle recessed inner frame
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 6;
+    const pad = 34;
+    ctx.beginPath();
+    ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, 48);
+    ctx.stroke();
+
+    // Subtle top label (pillar or element)
+    if (token.sublabel) {
+      ctx.fillStyle = "rgba(255,255,255,0.82)";
+      ctx.font = `600 28px ${sans}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(token.sublabel.toUpperCase(), size / 2, 86);
+    }
+
+    // Carved Chinese totem character
+    ctx.shadowColor = "rgba(0,0,0,0.32)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = style.ink;
+    ctx.font = tc;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(token.ch, size / 2, size / 2 - 4);
+
+    // Bottom English element tag
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.font = `600 32px ${sans}`;
+    ctx.fillText(token.elName, size / 2, size - 78);
+  }
 }
 
 function createRoundedPlaqueGeometry(w: number, h: number, radius: number, depth: number) {

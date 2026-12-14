@@ -2,10 +2,6 @@
    Zero black-and-gold clichés. Inspired by The Pattern, Awesmos, Bencho & BoardUI. */
 
 :root {
-  --font-serif: "Newsreader";
-  --font-sans: "Inter";
-  --font-serif-tc: "Noto Serif TC";
-  --font-mono: "JetBrains Mono";
   --bg: #080a11;
   --bg-elevated: #111522;
   --surface: rgba(18, 22, 36, 0.78);
