@@ -163,7 +163,7 @@ your list of restricted businesses, so I want to describe the product exactly an
 perhaps with conditions.
 
 **Website:** https://easternrhythm.com
-**Company:** Laokai Wang Thailand Co.,Ltd. (registered in Thailand), registration no. [optional]
+**Company:** Laokai Wang Thailand Co.,Ltd. (registered in Thailand)
 
 **Product:** a web app that calculates a BaZi chart (Chinese "Four Pillars" astrology) from the customer's birth
 details and generates written reports, presented as entertainment and self-reflection content with a disclaimer on
