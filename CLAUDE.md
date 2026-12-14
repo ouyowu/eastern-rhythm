@@ -89,4 +89,5 @@ Later, not now: paid subscription, LINE / Telegram / Web Push, compatibility (Âê
 - BaZi school for strength / favorable elements.
 - Payment provider: Paddle and Amazon Pay ban horoscopes/fortune-telling; Stripe and Lemon Squeezy must confirm in
   writing before any payment code is written.
-- Governing law for the terms (user chose "where I live", country not given yet) and a legal review of `src/legal/`.
+- A legal review of `src/legal/`. (Operator: Laokai Wang Thailand Co.,Ltd.; governing law: Thailand, set in Vercel
+  2026-12-14.)
