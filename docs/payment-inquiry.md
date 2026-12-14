@@ -115,7 +115,7 @@ Could you tell me:
 3. Is there anything we should change in how the product is described?
 
 Thank you,
-[name]
+Stefan Wang
 Laokai Wang Thailand Co.,Ltd. (Eastern Rhythm), info@easternrhythm.com
 
 ---
@@ -146,7 +146,7 @@ Could you confirm:
 2. whether a subscription version would be treated any differently?
 
 Thanks,
-[name]
+Stefan Wang
 Laokai Wang Thailand Co.,Ltd. (Eastern Rhythm), info@easternrhythm.com
 
 ---
@@ -182,5 +182,5 @@ Could you tell me:
 I can send company documents and screenshots of the product if that helps.
 
 Kind regards,
-[name]
+Stefan Wang
 Laokai Wang Thailand Co.,Ltd., info@easternrhythm.com
