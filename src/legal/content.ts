@@ -23,7 +23,7 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
     title: "隱私政策",
     updated: `最後更新：${LAST_UPDATED}`,
     sections: [
-      { h: "誰在處理你的資料", p: [`Eastern Rhythm 由 ${i.operator} 個人經營。任何隱私問題，請寫信到 ${i.contact}。`] },
+      { h: "誰在處理你的資料", p: [`Eastern Rhythm 由 ${i.operator} 經營。任何隱私問題，請寫信到 ${i.contact}。`] },
       {
         h: "查看命盤時",
         p: [
@@ -74,7 +74,7 @@ const privacy = (i: LegalInfo): Record<Lang, LegalDoc> => ({
     title: "Privacy Policy",
     updated: `Last updated: ${LAST_UPDATED}`,
     sections: [
-      { h: "Who handles your data", p: [`Eastern Rhythm is run by ${i.operator} as an individual. For any privacy question, email ${i.contact}.`] },
+      { h: "Who handles your data", p: [`Eastern Rhythm is run by ${i.operator}. For any privacy question, email ${i.contact}.`] },
       {
         h: "When you look up a chart",
         p: [
@@ -128,7 +128,7 @@ const terms = (i: LegalInfo): Record<Lang, LegalDoc> => ({
     title: "使用條款",
     updated: `最後更新：${LAST_UPDATED}`,
     sections: [
-      { h: "關於本服務", p: [`Eastern Rhythm（以下稱「本服務」）由 ${i.operator} 個人經營。使用本服務，即表示你同意以下條款。`] },
+      { h: "關於本服務", p: [`Eastern Rhythm（以下稱「本服務」）由 ${i.operator} 經營。使用本服務，即表示你同意以下條款。`] },
       { h: "年齡", p: [`你必須年滿 ${MIN_AGE} 歲才能使用本服務或訂閱郵件。`] },
       {
         h: "僅供娛樂與自我反思",
@@ -161,7 +161,7 @@ const terms = (i: LegalInfo): Record<Lang, LegalDoc> => ({
     title: "Terms of Use",
     updated: `Last updated: ${LAST_UPDATED}`,
     sections: [
-      { h: "About the service", p: [`Eastern Rhythm ("the service") is run by ${i.operator} as an individual. By using the service you agree to these terms.`] },
+      { h: "About the service", p: [`Eastern Rhythm ("the service") is run by ${i.operator}. By using the service you agree to these terms.`] },
       { h: "Age", p: [`You must be ${MIN_AGE} or over to use the service or subscribe to the email.`] },
       {
         h: "For entertainment and self-reflection only",
