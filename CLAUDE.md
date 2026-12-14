@@ -52,8 +52,9 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
 - `src/engine/daily.ts` — daily guide, no model: colour to wear from the day stem's element vs the day master (rule chosen
   by the user 2026-12-11, table in the file header), the almanac's 宜/忌 from lunar-javascript cut down to a few modern
   activities (same for everyone), and days whose branch clashes with the natal day branch. Shown as 7 swipeable cards
-  (`DailyDeck.tsx`) and sent as the opt-in daily email (`src/email/daily.ts`, `src/subscribe/daily.ts`, local 07:00,
-  `/api/cron/daily` from `.github/workflows/daily-email.yml`, hourly).
+  (`DailyDeck.tsx`). The daily email (`src/email/daily.ts`, `src/subscribe/daily.ts`, local 07:00, `/api/cron/daily`
+  from `.github/workflows/daily-email.yml`) is paused since 2026-12-14 (user decision): no checkbox on the form, no
+  schedule, not in the privacy policy. Resuming means restoring all three (see the workflow file).
 - Result page: chart, then `ReadingCard` streamed in via `<Suspense>` (`WeeklyReading.tsx`) — free shows headline, hook and one action; locked parts are not sent to the
   browser. `/[lang]/preview` (dev only) shows free, full and the email with the sample reading.
 - `src/email/weekly.ts` — Monday email (subject, HTML, text). Tables and inline styles only; escape everything; font
