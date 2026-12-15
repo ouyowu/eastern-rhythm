@@ -94,7 +94,7 @@ Before I apply and build a checkout with Polar, I would like to confirm that my 
 policy does not mention astrology, but I understand some payment partners restrict it, so I would rather ask first.
 
 **Website:** https://easternrhythm.com
-**Company:** Laokai Wang Thailand Co.,Ltd. (registered in Thailand)
+**Company:** LAOKAI WANG COMPANY LIMITED (registered in Thailand)
 
 **What it is:** a web app that calculates a person's BaZi chart (Chinese "Four Pillars" astrology) from their date,
 time and place of birth, and generates written reports from it. It is presented as entertainment and
@@ -116,7 +116,7 @@ Could you tell me:
 
 Thank you,
 Stefan Wang
-Laokai Wang Thailand Co.,Ltd. (Eastern Rhythm), info@easternrhythm.com
+LAOKAI WANG COMPANY LIMITED (Eastern Rhythm), info@easternrhythm.com
 
 ---
 
@@ -131,7 +131,7 @@ I'm planning to sell a digital product through Creem and want to check it is all
 Your prohibited-products page doesn't mention astrology, and it suggests asking support when unsure.
 
 **Website:** https://easternrhythm.com
-**Company:** Laokai Wang Thailand Co.,Ltd. (registered in Thailand)
+**Company:** LAOKAI WANG COMPANY LIMITED (registered in Thailand)
 
 **Product:** automatically generated reports based on BaZi (Chinese "Four Pillars" astrology), calculated from the
 customer's birth details and sold as entertainment and self-reflection content:
@@ -147,7 +147,7 @@ Could you confirm:
 
 Thanks,
 Stefan Wang
-Laokai Wang Thailand Co.,Ltd. (Eastern Rhythm), info@easternrhythm.com
+LAOKAI WANG COMPANY LIMITED (Eastern Rhythm), info@easternrhythm.com
 
 ---
 
@@ -163,7 +163,7 @@ your list of restricted businesses, so I want to describe the product exactly an
 perhaps with conditions.
 
 **Website:** https://easternrhythm.com
-**Company:** Laokai Wang Thailand Co.,Ltd. (registered in Thailand)
+**Company:** LAOKAI WANG COMPANY LIMITED (registered in Thailand)
 
 **Product:** a web app that calculates a BaZi chart (Chinese "Four Pillars" astrology) from the customer's birth
 details and generates written reports, presented as entertainment and self-reflection content with a disclaimer on
@@ -183,4 +183,4 @@ I can send company documents and screenshots of the product if that helps.
 
 Kind regards,
 Stefan Wang
-Laokai Wang Thailand Co.,Ltd., info@easternrhythm.com
+LAOKAI WANG COMPANY LIMITED, info@easternrhythm.com
