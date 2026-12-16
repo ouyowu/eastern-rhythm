@@ -23,11 +23,11 @@ export function TokenPage({
     <main className="page-shell narrow">
       <div className="back-nav">
         <Link href={`/${lang}`} className="back-link">
-          <ArrowLeft size={15} aria-hidden="true" />
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
           <span>{t.home}</span>
         </Link>
       </div>
-      <section className="glass-card token-card">
+      <section className="surface-card token-card">
         <h1>{kind === "confirm" ? t.confirmTitle : t.unsubTitle}</h1>
         {query.done ? (
           <p className="token-msg">{done}</p>

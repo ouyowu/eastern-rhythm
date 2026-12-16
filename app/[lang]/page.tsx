@@ -127,11 +127,11 @@ export default async function Page({
     <main className="page-shell" data-dm={chart ? EL_KEY[chart.dayMaster.element] : undefined}>
       <section className={`hero-grid ${chart ? "is-result" : "is-home"}`}>
         <div className="hero-copy">
-          <p className="eyebrow">EASTERN FIVE-ELEMENT RHYTHM</p>
+          <p className="eyebrow">Eastern five-element rhythm</p>
           <h1>{t.title}</h1>
           <p className="hero-sub">{t.trust}</p>
 
-          <div className="glass-card form-card">
+          <div className="surface-card form-card">
             <BirthForm
               cities={CITIES.map((c) => ({ id: c.id, label: cityName(c, lang) }))}
               defaults={{
@@ -171,11 +171,11 @@ export default async function Page({
           <FourPillars pillars={pillarViews} solarNote={solarNote} />
 
           <div className="analytics-grid">
-            <section className="glass-card">
+            <section className="surface-card">
               <div className="section-head compact">
                 <div>
-                  <p className="eyebrow">ELEMENTAL BALANCE</p>
-                  <h2>Five Elements</h2>
+                  <p className="eyebrow">Elemental balance</p>
+                  <h2>Five elements</h2>
                 </div>
               </div>
               <ElementRadar
@@ -185,11 +185,11 @@ export default async function Page({
               />
             </section>
 
-            <section className="glass-card">
+            <section className="surface-card">
               <div className="section-head compact">
                 <div>
-                  <p className="eyebrow">TIMING DIAL</p>
-                  <h2>10-Year Energy Cycles</h2>
+                  <p className="eyebrow">Timing dial</p>
+                  <h2>10-year energy cycles</h2>
                 </div>
               </div>
               <LuckDial
@@ -205,7 +205,7 @@ export default async function Page({
           {reader ? (
             <Suspense
               fallback={
-                <section className="glass-card status-card">
+                <section className="surface-card status-card">
                   <p className="muted-note">{t.readingLoading}</p>
                 </section>
               }
@@ -213,8 +213,8 @@ export default async function Page({
               <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} reader={reader} />
             </Suspense>
           ) : (
-            <section className="glass-card status-card">
-              <p className="eyebrow">WEEKLY GUIDANCE</p>
+            <section className="surface-card status-card">
+              <p className="eyebrow">Weekly guidance</p>
               <p className="muted-note">{t.readingPending}</p>
             </section>
           )}

@@ -38,13 +38,13 @@ export function FourPillars({
   };
 
   return (
-    <section className="glass-card pillars-section">
+    <section className="surface-card pillars-section">
       <div className="section-head">
         <div>
-          <p className="eyebrow">NATAL BLUEPRINT</p>
-          <h2>{pillars.length === 4 ? "Your Four Pillars" : "Your Three Pillars"}</h2>
+          <p className="eyebrow">Natal blueprint</p>
+          <h2>{pillars.length === 4 ? "Your four pillars" : "Your three pillars"}</h2>
         </div>
-        <p className="solar-badge">{solarNote}</p>
+        <p className="solar-meta">{solarNote}</p>
       </div>
 
       <div className={`pillars-grid cols-${pillars.length}`}>

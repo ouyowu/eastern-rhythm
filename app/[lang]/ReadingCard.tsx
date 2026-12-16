@@ -1,6 +1,6 @@
 // Weekly reading on the result page. Free: headline, hook, one action. Full (after payment): all of it.
 // Locked content is never sent to the browser, so nothing can be read from the page source.
-import { Lock, Sparkles, CalendarCheck2 } from "lucide-react";
+import { Lock, CalendarCheck2 } from "lucide-react";
 import { messages, shortDate, type Lang } from "@/i18n";
 import type { ReadingInput } from "@/reading/signals";
 import type { WeeklyReading } from "@/reading/validate";
@@ -20,10 +20,9 @@ export function ReadingCard({
   const actions = full ? reading.actions : reading.actions.slice(0, 1);
 
   return (
-    <section className="glass-card reading-section">
+    <section className="surface-card reading-section">
       <div className="reading-head">
         <span className="eyebrow">
-          <Sparkles size={13} aria-hidden="true" />
           {t.weekTitle(shortDate(input.week.start, lang), shortDate(input.week.end, lang))}
         </span>
         <h2>{reading.headline}</h2>
@@ -42,7 +41,7 @@ export function ReadingCard({
       {full && reading.calendar.length > 0 && (
         <div className="calendar-block">
           <h3>
-            <CalendarCheck2 size={16} aria-hidden="true" />
+            <CalendarCheck2 size={16} strokeWidth={1.5} aria-hidden="true" />
             {t.calendar}
           </h3>
           <ul className="calendar-list">
@@ -59,7 +58,7 @@ export function ReadingCard({
       {!full && (
         <div className="locked-box">
           <div className="locked-head">
-            <Lock size={15} aria-hidden="true" />
+            <Lock size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>{t.lockedTitle}</span>
           </div>
           <ul className="locked-list">

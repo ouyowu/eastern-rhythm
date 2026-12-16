@@ -29,7 +29,6 @@ export default async function RootLayout({
   return (
     <html lang={lang} className={fontVars}>
       <body>
-        <div className="ambient-backdrop" aria-hidden="true" />
         <header className="site-header">
           <div className="site-header-inner">
             <Link href={`/${lang}`} className="brand">
@@ -42,10 +41,7 @@ export default async function RootLayout({
               </span>
               <span className="brand-name">Eastern Rhythm</span>
             </Link>
-            <div className="header-pill">
-              <span className="pulse-dot" aria-hidden="true" />
-              <span>True Solar Time</span>
-            </div>
+            <span className="header-meta">True solar time</span>
           </div>
         </header>
 
@@ -53,7 +49,7 @@ export default async function RootLayout({
 
         <footer className="site-footer">
           <div className="site-footer-inner">
-            <span className="footer-brand">Eastern Rhythm · Self-Reflection &amp; Timing</span>
+            <span className="footer-brand">Eastern Rhythm · Self-reflection and timing</span>
             <nav className="footer-links" aria-label="Legal">
               <Link href={`/${lang}/privacy`}>{t.privacy}</Link>
               <Link href={`/${lang}/terms`}>{t.terms}</Link>

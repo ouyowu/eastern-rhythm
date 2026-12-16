@@ -17,11 +17,11 @@ export async function LegalPage({ kind, params }: { kind: LegalKind; params: Pro
     <main className="page-shell narrow">
       <div className="back-nav">
         <Link href={`/${lang}`} className="back-link">
-          <ArrowLeft size={15} aria-hidden="true" />
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
           <span>{messages(lang).home}</span>
         </Link>
       </div>
-      <article className="glass-card legal-card">
+      <article className="surface-card legal-card">
         <h1>{doc.title}</h1>
         <p className="muted-note">{doc.updated}</p>
         {doc.sections.map((s) => (

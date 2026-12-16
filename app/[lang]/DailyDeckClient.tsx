@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Sparkles, AlertTriangle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, AlertTriangle } from "lucide-react";
 
 export type DailyCardItem = {
   date: string;
@@ -56,10 +56,10 @@ export function DailyDeckClient({
   };
 
   return (
-    <section className="glass-card daily-section">
+    <section className="surface-card daily-section">
       <div className="section-head">
         <div>
-          <p className="eyebrow">DAILY COLOR &amp; TIMING RITUAL</p>
+          <p className="eyebrow">Daily color and timing</p>
           <h2>{title}</h2>
         </div>
 
@@ -70,7 +70,7 @@ export function DailyDeckClient({
             onClick={() => step(-1)}
             aria-label="Previous day"
           >
-            <ChevronLeft size={16} aria-hidden="true" />
+            <ChevronLeft size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -79,7 +79,11 @@ export function DailyDeckClient({
             aria-label={playing ? "Pause auto-rotation" : "Play auto-rotation"}
             aria-pressed={playing}
           >
-            {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            {playing ? (
+              <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Play size={16} strokeWidth={1.5} aria-hidden="true" />
+            )}
           </button>
           <button
             type="button"
@@ -87,7 +91,7 @@ export function DailyDeckClient({
             onClick={() => step(1)}
             aria-label="Next day"
           >
-            <ChevronRight size={16} aria-hidden="true" />
+            <ChevronRight size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -129,14 +133,14 @@ export function DailyDeckClient({
 
                 <div className="domino-wear">
                   <span className="wear-kicker">
-                    <Sparkles size={12} aria-hidden="true" /> {labels.wear} · {d.wearElName}
+                    {labels.wear} · {d.wearElName}
                   </span>
                   <strong>{d.wearColors}</strong>
                 </div>
 
                 {d.clash && (
                   <p className="domino-flag is-clash">
-                    <AlertTriangle size={13} aria-hidden="true" />
+                    <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
                     <span>{labels.clashDay}</span>
                   </p>
                 )}

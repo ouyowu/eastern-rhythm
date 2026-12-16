@@ -16,11 +16,11 @@ export function SubscribeForm({
 }) {
   const t = messages(lang);
   return (
-    <form action={subscribe} className="glass-card subscribe-card">
+    <form action={subscribe} className="surface-card subscribe-card">
       <div className="subscribe-head">
         <span className="eyebrow">
-          <Mail size={13} aria-hidden="true" />
-          WEEKLY RITUAL
+          <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+          Weekly ritual
         </span>
         <h2>{t.subTitle}</h2>
       </div>
@@ -65,7 +65,7 @@ export function SubscribeForm({
 
       <button type="submit" className="cta-button">
         <span>{t.subButton}</span>
-        <ArrowRight size={16} aria-hidden="true" />
+        <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
       </button>
       <p className="muted-note">{t.subPrivacy}</p>
     </form>

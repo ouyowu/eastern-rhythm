@@ -27,12 +27,12 @@ export default async function Subscribed({
     <main className="page-shell narrow">
       <div className="back-nav">
         <Link href={`/${lang}`} className="back-link">
-          <ArrowLeft size={15} aria-hidden="true" />
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
           <span>{t.home}</span>
         </Link>
       </div>
-      <section className="glass-card token-card">
-        <p className="eyebrow">SUBSCRIPTION</p>
+      <section className="surface-card token-card">
+        <p className="eyebrow">Subscription</p>
         <p className="token-msg">{msg}</p>
       </section>
     </main>
