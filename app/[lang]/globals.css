@@ -1393,3 +1393,433 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ==========================================================================
+   V2 Core Product Features: HomePreview, TodaySpotlight, DayMasterBlueprint,
+   DateFinder (30-day), AnnualTimeline (10-year) — strict 4px grid
+   ========================================================================== */
+
+/* 1. Home Value Preview Strip */
+.home-preview {
+  margin-top: 48px;
+}
+.preview-head {
+  margin-bottom: 20px;
+}
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.preview-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.preview-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--el-tint);
+  color: var(--el-hi);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-card h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.preview-card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+/* 2. Top-of-Result Spotlight + Day Master Blueprint */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-color: var(--border-strong);
+}
+.spotlight-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.spotlight-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.spotlight-orb-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.color-orb.lg {
+  width: 72px;
+  height: 72px;
+}
+.spotlight-el {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--el-hi);
+}
+.spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.spotlight-why {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.spotlight-almanac {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Day Master Blueprint */
+.blueprint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.blueprint-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.blueprint-tagline {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.blueprint-totem {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, var(--el), var(--el-deep));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.blueprint-totem b {
+  font-family: var(--font-serif-tc), serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+}
+.blueprint-totem span {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+}
+.blueprint-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bp-tab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.bp-tab:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.bp-tab.is-active {
+  background: var(--el-tint);
+  border-color: var(--el);
+  color: var(--ink);
+}
+.blueprint-panel {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+.blueprint-panel p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.dial-theme {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+/* 3. 10-Year Annual Turning Points */
+.annual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.annual-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.annual-pill {
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.annual-pill:hover {
+  border-color: var(--border-strong);
+}
+.annual-pill.is-active {
+  background: var(--el-tint);
+  border-color: var(--el);
+  color: var(--ink);
+}
+.annual-year {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.annual-pill.is-active .annual-year {
+  color: var(--ink);
+}
+.annual-gz {
+  font-family: var(--font-serif-tc), serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.annual-badge {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.annual-badge.lg {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+}
+.annual-badge.kind-turning {
+  background: var(--fire-tint);
+  color: var(--fire-hi);
+}
+.annual-badge.kind-harmony {
+  background: var(--wood-tint);
+  color: var(--wood-hi);
+}
+.annual-badge.kind-steady {
+  background: rgba(242, 244, 248, 0.06);
+  color: var(--ink-muted);
+}
+.annual-detail {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.annual-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.annual-detail-year {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--el-hi);
+}
+.annual-detail h3 {
+  margin: 4px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.annual-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* 4. 30-Day Best Days Finder */
+.finder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.finder-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.finder-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.finder-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.finder-chip.is-active {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-ink);
+}
+.finder-chip.is-warn.is-active {
+  background: var(--fire-tint);
+  border-color: var(--fire);
+  color: var(--fire-hi);
+}
+.finder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.finder-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(140px, 1.2fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+.finder-row.is-clash {
+  border-color: rgba(232, 83, 71, 0.28);
+}
+.finder-date-col {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.finder-date {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.finder-gz {
+  font-family: var(--font-serif-tc), serif;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.finder-mid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.finder-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--el);
+  flex-shrink: 0;
+}
+.finder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.finder-tag.good {
+  background: var(--wood-tint);
+  color: var(--wood-hi);
+}
+.finder-tag.warn {
+  background: var(--fire-tint);
+  color: var(--fire-hi);
+}
+
+@media (max-width: 900px) {
+  .preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+  .annual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .spotlight-body {
+    flex-direction: column;
+  }
+  .finder-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

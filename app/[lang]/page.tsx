@@ -1,20 +1,29 @@
 // Server-rendered GET form + deterministic BaZi chart; the weekly reading streams in via <Suspense>.
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { LunarUtil } from "lunar-javascript";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
 import { CITIES } from "@/engine/cities";
+import { dailyGuide } from "@/engine/daily";
+import { DAY_MASTER_PROFILES, TEN_GOD_THEME, wearExplanation } from "@/engine/archetype";
+import { annualOutlook } from "@/engine/annual";
 import { parseBirth } from "@/birth";
 import type { StoredBirth } from "@/subscribe/store";
 import { getReader } from "@/reading/provider";
 import { todayIn } from "@/reading/week";
-import { cityName, element, isLang, messages, pinyin, tenGod, type Messages } from "@/i18n";
+import { cityName, element, isLang, messages, pinyin, shortDate, tenGod, type Messages } from "@/i18n";
 import { EL_KEY, ORDER, ElementRadar } from "./ElementRadar";
 import { Ring } from "./Ring";
 import type { RingToken } from "./Ring3D";
 import { BirthForm } from "./BirthForm";
+import { HomePreview } from "./HomePreview";
+import { TodaySpotlight } from "./TodaySpotlight";
+import { DayMasterBlueprint } from "./DayMasterBlueprint";
 import { FourPillars, type PillarView } from "./FourPillars";
 import { LuckDial, type LuckItem } from "./LuckDial";
+import { AnnualTimeline, type AnnualViewItem } from "./AnnualTimeline";
 import { DailyDeck } from "./DailyDeck";
+import { DateFinder, type FinderDay } from "./DateFinder";
 import { WeeklyReading } from "./WeeklyReading";
 import { SubscribeForm } from "./SubscribeForm";
 
@@ -33,6 +42,12 @@ const STEM_ELEMENT: Record<string, Element> = {
   戊: "土", 己: "土",
   庚: "金", 辛: "金",
   壬: "水", 癸: "水",
+};
+
+const INTERACTION_TAG: Record<"冲" | "六合" | "五合", string> = {
+  冲: "Clash",
+  六合: "Branch harmony",
+  五合: "Stem harmony",
 };
 
 export default async function Page({
@@ -101,7 +116,9 @@ export default async function Page({
 
   const luckItems: LuckItem[] = chart
     ? chart.luckPillars.map((l) => {
-        const stemEl = STEM_ELEMENT[l.ganzhi[0]] ?? "土";
+        const stem = l.ganzhi[0];
+        const stemEl = STEM_ELEMENT[stem] ?? "土";
+        const tg = LunarUtil.SHI_SHEN[chart.dayMaster.stem + stem] ?? "";
         return {
           ganzhi: l.ganzhi,
           pinyin: pinyin(l.ganzhi),
@@ -109,6 +126,7 @@ export default async function Page({
           startYear: l.startYear,
           stemElKey: EL_KEY[stemEl],
           stemElName: element(stemEl, lang),
+          theme: TEN_GOD_THEME[tg],
         };
       })
     : [];
@@ -121,7 +139,42 @@ export default async function Page({
       }${chart.meta.ambiguous.length > 0 ? t.ambiguous : ""}`
     : "";
 
-  const currentYear = birth ? todayIn(birth.timeZone).year : new Date().getFullYear();
+  const today = birth ? todayIn(birth.timeZone) : undefined;
+  const currentYear = today ? today.year : new Date().getFullYear();
+
+  // Compute 30-day deterministic daily guide (feeds TodaySpotlight + 30-day DateFinder)
+  const days30 = chart && today ? dailyGuide(chart, today, 30) : [];
+  const todayGuide = days30[0];
+  const dmProfile = chart ? DAY_MASTER_PROFILES[chart.dayMaster.stem] : undefined;
+
+  const finderDays: FinderDay[] = days30.map((d) => ({
+    date: d.date,
+    dateLabel: shortDate(d.date, lang),
+    ganzhi: d.ganzhi,
+    wearElKey: EL_KEY[d.wear],
+    wearColors: t.colors[d.wear],
+    goodKeys: d.good,
+    avoidKeys: d.avoid,
+    clash: d.clash,
+    allAvoid: d.allAvoid,
+  }));
+
+  // Compute 10-year annual turning points (2026–2035)
+  const annualItems: AnnualViewItem[] = chart
+    ? annualOutlook(chart, currentYear, 10).map((a) => ({
+        year: a.year,
+        ganzhi: a.ganzhi,
+        pinyin: pinyin(a.ganzhi),
+        stemElKey: EL_KEY[a.stemElement],
+        stemElName: element(a.stemElement, lang),
+        theme: a.theme,
+        kind: a.kind,
+        summary: a.summary,
+        tags: a.interactions.map(
+          (ix) => `${INTERACTION_TAG[ix.type]} · ${t.pillars[ix.pillar]} (${ix.yearChar}–${ix.natalChar})`,
+        ),
+      }))
+    : [];
 
   return (
     <main className="page-shell" data-dm={chart ? EL_KEY[chart.dayMaster.element] : undefined}>
@@ -160,6 +213,8 @@ export default async function Page({
         </div>
       </section>
 
+      {!chart && !error && <HomePreview />}
+
       {error && (
         <div className="error-banner" role="alert">
           {error}
@@ -168,6 +223,43 @@ export default async function Page({
 
       {chart && (
         <div className="results-stack">
+          {/* Immediate WOW layer: Today's Wear Color + Day Master Career/Love Blueprint */}
+          <div className="spotlight-grid">
+            {todayGuide && (
+              <TodaySpotlight
+                dateLabel={shortDate(todayGuide.date, lang)}
+                ganzhi={todayGuide.ganzhi}
+                wearHanzi={todayGuide.wear}
+                wearElKey={EL_KEY[todayGuide.wear]}
+                wearElName={element(todayGuide.wear, lang)}
+                wearColors={t.colors[todayGuide.wear]}
+                why={wearExplanation(
+                  todayGuide.relation,
+                  element(todayGuide.wear, lang),
+                  element(todayGuide.dayElement, lang),
+                )}
+                good={todayGuide.good.map((a) => t.activities[a])}
+                avoid={todayGuide.avoid.map((a) => t.activities[a])}
+                clash={todayGuide.clash}
+                allAvoid={todayGuide.allAvoid}
+                labels={{
+                  good: t.good,
+                  avoid: t.avoid,
+                  clashDay: t.clashDay,
+                  allAvoid: t.allAvoid,
+                }}
+              />
+            )}
+
+            {dmProfile && (
+              <DayMasterBlueprint
+                profile={dmProfile}
+                elKey={EL_KEY[chart.dayMaster.element]}
+                elName={element(chart.dayMaster.element, lang)}
+              />
+            )}
+          </div>
+
           <FourPillars pillars={pillarViews} solarNote={solarNote} />
 
           <div className="analytics-grid">
@@ -200,7 +292,11 @@ export default async function Page({
             </section>
           </div>
 
+          <AnnualTimeline items={annualItems} />
+
           <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />
+
+          <DateFinder days={finderDays} />
 
           {reader ? (
             <Suspense

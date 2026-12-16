@@ -9,6 +9,7 @@ export type LuckItem = {
   startYear: number;
   stemElKey: string;
   stemElName: string;
+  theme?: string;
 };
 
 export function LuckDial({
@@ -114,6 +115,7 @@ export function LuckDial({
           <span className="dial-span">
             Age {active.startAge}–{active.startAge + 9} ({active.startYear}–{active.startYear + 9})
           </span>
+          {active.theme && <span className="dial-theme">{active.theme}</span>}
         </div>
       </div>
 
