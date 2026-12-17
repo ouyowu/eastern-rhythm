@@ -32,14 +32,7 @@ export default async function RootLayout({
         <header className="site-header">
           <div className="site-header-inner">
             <Link href={`/${lang}`} className="brand">
-              <span className="brand-mark" aria-hidden="true">
-                <span className="dot wood" />
-                <span className="dot fire" />
-                <span className="dot earth" />
-                <span className="dot metal" />
-                <span className="dot water" />
-              </span>
-              <span className="brand-name">Eastern Rhythm</span>
+              Eastern Rhythm
             </Link>
             <span className="header-meta">True solar time</span>
           </div>

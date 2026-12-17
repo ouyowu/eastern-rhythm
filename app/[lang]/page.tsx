@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { LunarUtil } from "lunar-javascript";
 import { buildChart, type Chart, type Element } from "@/engine/chart";
 import { CITIES } from "@/engine/cities";
-import { dailyGuide } from "@/engine/daily";
+import { dailyGuide, dayPillar } from "@/engine/daily";
 import { DAY_MASTER_PROFILES, TEN_GOD_THEME, wearExplanation } from "@/engine/archetype";
 import { annualOutlook } from "@/engine/annual";
 import { parseBirth } from "@/birth";
@@ -13,8 +13,6 @@ import { getReader } from "@/reading/provider";
 import { todayIn } from "@/reading/week";
 import { cityName, element, isLang, messages, pinyin, shortDate, tenGod, type Messages } from "@/i18n";
 import { EL_KEY, ORDER, ElementRadar } from "./ElementRadar";
-import { Ring } from "./Ring";
-import type { RingToken } from "./Ring3D";
 import { BirthForm } from "./BirthForm";
 import { HomePreview } from "./HomePreview";
 import { TodaySpotlight } from "./TodaySpotlight";
@@ -44,6 +42,9 @@ const STEM_ELEMENT: Record<string, Element> = {
   壬: "水", 癸: "水",
 };
 
+// Home page cover date: the form's default city.
+const HOME_TZ = CITIES.find((c) => c.id === "singapore")!.timeZone;
+
 const INTERACTION_TAG: Record<"冲" | "六合" | "五合", string> = {
   冲: "Clash",
   六合: "Branch harmony",
@@ -65,32 +66,6 @@ export default async function Page({
 
   const reader = getReader("page");
   const v = (k: string) => (typeof query[k] === "string" ? (query[k] as string) : undefined);
-
-  // Build 3D Ring tokens: 5 elements on home; chart characters on result (never hour if unknown!)
-  const ringTokens: RingToken[] = chart
-    ? (["year", "month", "day", "hour"] as const).flatMap((k) => {
-        const p = chart.pillars[k];
-        if (!p) return [];
-        return [
-          {
-            ch: p.stem,
-            elKey: EL_KEY[p.stemElement] as RingToken["elKey"],
-            elName: element(p.stemElement, lang),
-            sublabel: `${t.pillars[k]}`,
-          },
-          {
-            ch: p.branch,
-            elKey: EL_KEY[p.branchElement] as RingToken["elKey"],
-            elName: element(p.branchElement, lang),
-            sublabel: `${t.pillars[k]}`,
-          },
-        ];
-      })
-    : ORDER.map((e) => ({
-        ch: e,
-        elKey: EL_KEY[e] as RingToken["elKey"],
-        elName: element(e, lang),
-      }));
 
   // Build pillar views (strictly omit hour pillar when birth time is unknown)
   const pillarViews: PillarView[] = chart
@@ -176,132 +151,185 @@ export default async function Page({
       }))
     : [];
 
+  // Cover: the day's 干支 colours the home page (Singapore, the form's default city); on a result, the day master.
+  const coverDay = dayPillar(today ?? todayIn(HOME_TZ));
+  const coverEl = chart ? chart.dayMaster.element : coverDay.element;
+  const titleParts = t.title.match(/^(.*?)( in \d.*)$/);
+  const cityLabel = birth ? cityName(CITIES.find((c) => c.id === birth.cityId)!, lang) : "";
+
+  const form = (
+    <BirthForm
+      cities={CITIES.map((c) => ({ id: c.id, label: cityName(c, lang) }))}
+      defaults={{
+        date: v("date"),
+        time: v("time"),
+        unknownTime: v("unknownTime") === "on",
+        city: v("city") ?? "singapore",
+        gender: v("gender") === "male" ? "male" : "female",
+      }}
+      labels={{
+        birthDate: t.birthDate,
+        birthTime: t.birthTime,
+        unknownTime: t.unknownTime,
+        birthPlace: t.birthPlace,
+        gender: t.gender,
+        female: t.female,
+        male: t.male,
+        submit: t.submit,
+      }}
+    />
+  );
+
   return (
     <main className="page-shell" data-dm={chart ? EL_KEY[chart.dayMaster.element] : undefined}>
-      <section className={`hero-grid ${chart ? "is-result" : "is-home"}`}>
-        <div className="hero-copy">
-          <p className="eyebrow">Eastern five-element rhythm</p>
-          <h1>{t.title}</h1>
-          <p className="hero-sub">{t.trust}</p>
-
-          <div className="surface-card form-card">
-            <BirthForm
-              cities={CITIES.map((c) => ({ id: c.id, label: cityName(c, lang) }))}
-              defaults={{
-                date: v("date"),
-                time: v("time"),
-                unknownTime: v("unknownTime") === "on",
-                city: v("city") ?? "singapore",
-                gender: v("gender") === "male" ? "male" : "female",
-              }}
-              labels={{
-                birthDate: t.birthDate,
-                birthTime: t.birthTime,
-                unknownTime: t.unknownTime,
-                birthPlace: t.birthPlace,
-                gender: t.gender,
-                female: t.female,
-                male: t.male,
-                submit: t.submit,
-              }}
-            />
-          </div>
+      <section className={`cover ${chart ? "is-result" : "is-home"}`} data-el={EL_KEY[coverEl]}>
+        <p className="cover-plate" aria-hidden="true">Eastern Rhythm</p>
+        <p className="cover-issue">
+          {chart && birth ? (
+            <>
+              <span>
+                {birth.date.year}-{String(birth.date.month).padStart(2, "0")}-{String(birth.date.day).padStart(2, "0")} ·{" "}
+                {cityLabel}
+              </span>
+              <span>
+                {t.dayMaster} {chart.dayMaster.stem} · {element(chart.dayMaster.element, lang)}
+              </span>
+            </>
+          ) : (
+            <>
+              <span>{t.coverDay(coverDay.ganzhi, element(coverDay.element, lang))}</span>
+              <span>True solar time</span>
+            </>
+          )}
+        </p>
+        <div className="cover-giant" aria-hidden="true">
+          {chart ? chart.dayMaster.stem : coverDay.ganzhi}
         </div>
 
-        <div className="hero-visual">
-          <Ring items={ringTokens} />
+        <div className="cover-lines">
+          {chart && dmProfile ? (
+            <>
+              <div>
+                <h1>{dmProfile.archetype}</h1>
+                <p className="cover-dek">{dmProfile.tagline}</p>
+              </div>
+              {todayGuide && (
+                <p className="cover-aside">
+                  {t.todayWear(shortDate(todayGuide.date, lang), t.colors[todayGuide.wear])}
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <div>
+                <h1>
+                  {titleParts ? (
+                    <>
+                      {titleParts[1]}
+                      <em>{titleParts[2]}</em>
+                    </>
+                  ) : (
+                    t.title
+                  )}
+                </h1>
+                <p className="cover-dek">{t.trust}</p>
+              </div>
+              <div className="cover-insert">
+                <p className="insert-title">{t.insertTitle}</p>
+                {error && (
+                  <p className="error-banner" role="alert">
+                    {error}
+                  </p>
+                )}
+                {form}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
-      {!chart && !error && <HomePreview />}
-
-      {error && (
-        <div className="error-banner" role="alert">
-          {error}
+      {chart && days30.length > 0 && (
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">
+            {[0, 1].map((copy) =>
+              days30.slice(0, 7).map((d) => (
+                <span key={`${copy}-${d.date}`} data-el={EL_KEY[d.wear]}>
+                  <i className="ticker-dot" />
+                  {shortDate(d.date, lang)} — {t.colors[d.wear]}
+                </span>
+              )),
+            )}
+          </div>
         </div>
       )}
 
+      {!chart && !error && <HomePreview />}
+
       {chart && (
         <div className="results-stack">
-          {/* Immediate WOW layer: Today's Wear Color + Day Master Career/Love Blueprint */}
-          <div className="spotlight-grid">
-            {todayGuide && (
-              <TodaySpotlight
-                dateLabel={shortDate(todayGuide.date, lang)}
-                ganzhi={todayGuide.ganzhi}
-                wearHanzi={todayGuide.wear}
-                wearElKey={EL_KEY[todayGuide.wear]}
-                wearElName={element(todayGuide.wear, lang)}
-                wearColors={t.colors[todayGuide.wear]}
-                why={wearExplanation(
-                  todayGuide.relation,
-                  element(todayGuide.wear, lang),
-                  element(todayGuide.dayElement, lang),
-                )}
-                good={todayGuide.good.map((a) => t.activities[a])}
-                avoid={todayGuide.avoid.map((a) => t.activities[a])}
-                clash={todayGuide.clash}
-                allAvoid={todayGuide.allAvoid}
-                labels={{
-                  good: t.good,
-                  avoid: t.avoid,
-                  clashDay: t.clashDay,
-                  allAvoid: t.allAvoid,
-                }}
-              />
-            )}
+          {todayGuide && (
+            <TodaySpotlight
+              dateLabel={shortDate(todayGuide.date, lang)}
+              ganzhi={todayGuide.ganzhi}
+              wearElKey={EL_KEY[todayGuide.wear]}
+              wearElName={element(todayGuide.wear, lang)}
+              wearColors={t.colors[todayGuide.wear]}
+              why={wearExplanation(
+                todayGuide.relation,
+                element(todayGuide.wear, lang),
+                element(todayGuide.dayElement, lang),
+              )}
+              good={todayGuide.good.map((a) => t.activities[a])}
+              avoid={todayGuide.avoid.map((a) => t.activities[a])}
+              clash={todayGuide.clash}
+              allAvoid={todayGuide.allAvoid}
+              labels={{
+                good: t.good,
+                avoid: t.avoid,
+                clashDay: t.clashDay,
+                allAvoid: t.allAvoid,
+              }}
+            />
+          )}
 
-            {dmProfile && (
-              <DayMasterBlueprint
-                profile={dmProfile}
-                elKey={EL_KEY[chart.dayMaster.element]}
-                elName={element(chart.dayMaster.element, lang)}
-              />
-            )}
-          </div>
+          {dmProfile && (
+            <DayMasterBlueprint
+              profile={dmProfile}
+              elKey={EL_KEY[chart.dayMaster.element]}
+              elName={element(chart.dayMaster.element, lang)}
+            />
+          )}
 
           <FourPillars pillars={pillarViews} solarNote={solarNote} />
 
-          <div className="analytics-grid">
-            <section className="surface-card">
-              <div className="section-head compact">
-                <div>
-                  <p className="eyebrow">Elemental balance</p>
-                  <h2>Five elements</h2>
-                </div>
-              </div>
-              <ElementRadar
-                counts={chart.fiveElementCounts}
-                lang={lang}
-                dayMaster={chart.dayMaster}
-              />
-            </section>
+          <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />
 
-            <section className="surface-card">
-              <div className="section-head compact">
-                <div>
-                  <p className="eyebrow">Timing dial</p>
-                  <h2>10-year energy cycles</h2>
-                </div>
-              </div>
-              <LuckDial
-                items={luckItems}
-                approxNote={chart.luckPillarsApproximate ? t.luckApprox.trim() : undefined}
-                currentYear={currentYear}
-              />
-            </section>
-          </div>
+          <section className="spread">
+            <header className="spread-head">
+              <h2>Five elements</h2>
+            </header>
+            <ElementRadar counts={chart.fiveElementCounts} lang={lang} dayMaster={chart.dayMaster} />
+          </section>
+
+          <section className="spread">
+            <header className="spread-head">
+              <h2>10-year energy cycles</h2>
+            </header>
+            <LuckDial
+              items={luckItems}
+              approxNote={chart.luckPillarsApproximate ? t.luckApprox.trim() : undefined}
+              currentYear={currentYear}
+            />
+          </section>
 
           <AnnualTimeline items={annualItems} />
-
-          <DailyDeck chart={chart} timeZone={birth!.timeZone} lang={lang} />
 
           <DateFinder days={finderDays} />
 
           {reader ? (
             <Suspense
               fallback={
-                <section className="surface-card status-card">
+                <section className="spread status-card">
                   <p className="muted-note">{t.readingLoading}</p>
                 </section>
               }
@@ -309,13 +337,20 @@ export default async function Page({
               <WeeklyReading chart={chart} timeZone={birth!.timeZone} lang={lang} reader={reader} />
             </Suspense>
           ) : (
-            <section className="surface-card status-card">
-              <p className="eyebrow">Weekly guidance</p>
+            <section className="spread status-card">
+              <header className="spread-head">
+                <h2>Weekly guidance</h2>
+              </header>
               <p className="muted-note">{t.readingPending}</p>
             </section>
           )}
 
           <SubscribeForm lang={lang} query={query} />
+
+          <details className="spread edit-details">
+            <summary>{t.editDetails}</summary>
+            <div className="cover-insert">{form}</div>
+          </details>
         </div>
       )}
 

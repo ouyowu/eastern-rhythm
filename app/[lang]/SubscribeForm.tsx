@@ -1,7 +1,6 @@
 // Email sign-up under the result. Birth details travel as hidden fields; the browser's time zone is filled in
 // by a one-line script (without JavaScript the birth city's zone is used).
 import Link from "next/link";
-import { Mail, ArrowRight } from "lucide-react";
 import { messages, type Lang } from "@/i18n";
 import { subscribe } from "./actions";
 
@@ -16,12 +15,9 @@ export function SubscribeForm({
 }) {
   const t = messages(lang);
   return (
-    <form action={subscribe} className="surface-card subscribe-card">
+    <form action={subscribe} className="spread subscribe-card">
       <div className="subscribe-head">
-        <span className="eyebrow">
-          <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
-          Weekly ritual
-        </span>
+        <p className="kicker">Weekly ritual</p>
         <h2>{t.subTitle}</h2>
       </div>
 
@@ -65,7 +61,6 @@ export function SubscribeForm({
 
       <button type="submit" className="cta-button">
         <span>{t.subButton}</span>
-        <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
       </button>
       <p className="muted-note">{t.subPrivacy}</p>
     </form>

@@ -1,43 +1,55 @@
-# DESIGN.md — Eastern Rhythm Design System (English-Only Obsidian Studio Dark)
+# DESIGN.md — Eastern Rhythm design system ("Cover Story")
 
-> Updated 2026-12-13 per user decisions:
-> 1. **Pure English** (targeting Singapore/Malaysia English-educated Chinese, Western diaspora, and US/EU wellness & self-reflection audience).
-> 2. **Obsidian Studio Dark** theme (modern mysterious depth inspired by The Pattern + Awesmos; **zero black-and-gold clichés**).
+> 2026-12-17: Yang picked the magazine-cover direction plus the almanac's 宜/忌 seals
+> (「选杂志封面那个方向，加上黄历的宜忌印章」). Replaces the 2026-12-13 "Obsidian Studio Dark" system.
+> Process, drafts and screenshots: `docs/redesign-2026-12.md`. Tokens live in `app/[lang]/globals.css`, fonts in
+> `app/[lang]/fonts.ts`. English-only site (2026-12-13).
 
----
+## 1. Idea
 
-## 1. Color System — Obsidian Studio Dark + Luminous Five-Element Materials
+The site is a daily magazine. Every page with a chart opens on a **cover**: the nameplate, an issue line, one
+full-bleed element colour, and giant cropped Chinese characters as the cover image. Home: the day's 干支 (Singapore,
+the form's default city) and its element. Result: the day master's stem and element. Inside, sections are
+**spreads**: a black rule, a large Didone headline, ruled lists and columns instead of cards.
 
-- **Canvas**: `#090B12` (deep obsidian ink)
-- **Elevated Surface**: `#111521` / `rgba(17, 21, 33, 0.78)` with subtle backdrop blur
-- **Hairline Border**: `rgba(255, 255, 255, 0.08)` (hover: `rgba(255, 255, 255, 0.16)`)
-- **Primary Ink**: `#F4F6FB` (WCAG AAA on `#090B12`)
-- **Secondary Ink**: `#98A4BC` (WCAG AA on `#111521`)
+## 2. Colour
 
-### Fixed Five-Element Palette (shared across 3D tokens, pillars, radar & daily wear color)
+- Paper `#ffffff`, ink `#111111`, secondary ink `#5a5a5a`, rules `#111111`, hairlines `#dcdcdc`.
+- One colour per element (`[data-el]` / `[data-wear]` set `--el-text`, `--el-bg`, `--el-on`):
 
-| Element | `data-el` | Core Accent | Surface Tint | Text on Dark | 3D Material Finish |
-|---|---|---|---|---|---|
-| Wood (`木`) | `wood` | `#18C484` | `rgba(24, 196, 132, 0.14)` | `#5CE6B0` | Celadon Emerald Glazed Ceramic |
-| Fire (`火`) | `fire` | `#FF5447` | `rgba(255, 84, 71, 0.14)` | `#FF8C82` | Glossy Coral Vermilion Enamel |
-| Earth (`土`) | `earth` | `#F5A623` | `rgba(245, 166, 35, 0.14)` | `#F9C96B` | Warm Honey Amber Ceramic |
-| Metal (`金`) | `metal` | `#818CF8` | `rgba(129, 140, 248, 0.15)` | `#B4BCFF` | Brushed Cobalt-Silver Titanium |
-| Water (`水`) | `water` | `#22B8F0` | `rgba(34, 184, 240, 0.14)` | `#72D6FA` | Translucent Sapphire Glass |
+| Element | key | Text on white | Fill | Text on fill |
+|---|---|---|---|---|
+| Wood 木 | `wood` | `#17734d` | `#17734d` | white |
+| Fire 火 | `fire` | `#c8372a` | `#c8372a` | white |
+| Earth 土 | `earth` | `#946509` | `#d9a334` | ink |
+| Metal 金 | `metal` | `#6b7079` | `#d9dadd` | ink |
+| Water 水 | `water` | `#14335c` | `#14335c` | white |
 
----
+- Seals: 宜 vermilion `#c8372a`, 忌 navy `#14335c`, white glyph, square, no border radius.
+- Wear-colour swatches use hard colour stops (e.g. metal = white / silver / gold), never gloss or gradients.
+- Not used: black + gold, dark "obsidian" themes, blue-purple gradients, glossy orbs, rounded cards.
 
-## 2. Typography
+## 3. Type
 
-- **Editorial Headlines & Brand**: `Newsreader` (400, 500, optical-size humanist serif — Claude.ai editorial feel)
-- **Body & UI**: `Inter` (400, 500, 600, 700)
-- **Chinese Totem Characters**: `Noto Serif TC` (600, 700) — Traditional Chinese glyph forms only
-- **Tabular Data / Solar Time / Ages**: `JetBrains Mono` (400, 500)
+- Headlines, nameplate, kickers, numbers in lists: **Bodoni Moda** (Didone, optical sizes, italic for kickers).
+- Text and UI: **Schibsted Grotesk**. Body ≥ 16px; labels ≥ 12px.
+- Chinese characters: **Noto Serif TC** 600 / 900 (Traditional forms).
+- All via `next/font/google`, self-hosted at build time (no request to Google from the visitor).
 
----
+## 4. Components (one pattern each)
 
-## 3. Motion & Accessibility Rules
+- Cover (`.cover`), issue line, form as a white "subscription insert" on the cover.
+- Ticker of the week's wear colours under the result cover.
+- Spread (`.spread`, `.spread-head`, `.kicker` used sparingly).
+- Today: colour swatch + 宜 / 忌 seals in a ruled three-cell almanac block.
+- Pillars as ruled columns, the day master column reversed (black).
+- The week in colour: seven fabric strips (rows on mobile) with mini 宜/忌 seals.
+- Five elements: one proportional colour bar + counts. 10-year cycles: contents-page rows, current decade reversed.
+- Tabs and filters are underlined text, not pills.
 
-- One hero WebGL component (`Ring3D.tsx`) loaded via `next/dynamic({ ssr: false })`.
-- Decorative 3D canvas marked `aria-hidden="true"`; all chart facts rendered in semantic HTML.
-- `@media (prefers-reduced-motion: reduce)` disables all orbital spin, flap transitions, and domino auto-play.
-- Full keyboard navigation on Gender toggle, Luck Dial ticks, and 7-day Domino Deck controls.
+## 5. Motion and accessibility
+
+- CSS only: nameplate drops in, cover characters slide in, columns and strips rise, the colour bar grows, seals are
+  stamped, the ticker scrolls. No WebGL.
+- `prefers-reduced-motion: reduce` turns every animation off.
+- Tap targets ≥ 44px; decorative characters are `aria-hidden`; every chart fact is real text.

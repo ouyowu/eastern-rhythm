@@ -1,0 +1,469 @@
+{
+ "pillars": {
+  "year": {
+   "ganzhi": "庚午",
+   "stem": "庚",
+   "branch": "午",
+   "stemElement": "金",
+   "branchElement": "火",
+   "hiddenStems": [
+    "丁",
+    "己"
+   ],
+   "stemTenGod": "比肩",
+   "hiddenTenGods": [
+    "正官",
+    "正印"
+   ]
+  },
+  "month": {
+   "ganzhi": "辛巳",
+   "stem": "辛",
+   "branch": "巳",
+   "stemElement": "金",
+   "branchElement": "火",
+   "hiddenStems": [
+    "丙",
+    "庚",
+    "戊"
+   ],
+   "stemTenGod": "劫财",
+   "hiddenTenGods": [
+    "七杀",
+    "比肩",
+    "偏印"
+   ]
+  },
+  "day": {
+   "ganzhi": "庚辰",
+   "stem": "庚",
+   "branch": "辰",
+   "stemElement": "金",
+   "branchElement": "土",
+   "hiddenStems": [
+    "戊",
+    "乙",
+    "癸"
+   ],
+   "stemTenGod": null,
+   "hiddenTenGods": [
+    "偏印",
+    "正财",
+    "伤官"
+   ]
+  },
+  "hour": {
+   "ganzhi": "癸未",
+   "stem": "癸",
+   "branch": "未",
+   "stemElement": "水",
+   "branchElement": "土",
+   "hiddenStems": [
+    "己",
+    "丁",
+    "乙"
+   ],
+   "stemTenGod": "伤官",
+   "hiddenTenGods": [
+    "正印",
+    "正官",
+    "正财"
+   ]
+  }
+ },
+ "dm": {
+  "stem": "庚",
+  "element": "金"
+ },
+ "counts": {
+  "木": 0,
+  "火": 2,
+  "土": 2,
+  "金": 3,
+  "水": 1
+ },
+ "luck": [
+  {
+   "ganzhi": "庚辰",
+   "startYear": 1993,
+   "startAge": 4
+  },
+  {
+   "ganzhi": "己卯",
+   "startYear": 2003,
+   "startAge": 14
+  },
+  {
+   "ganzhi": "戊寅",
+   "startYear": 2013,
+   "startAge": 24
+  },
+  {
+   "ganzhi": "丁丑",
+   "startYear": 2023,
+   "startAge": 34
+  },
+  {
+   "ganzhi": "丙子",
+   "startYear": 2033,
+   "startAge": 44
+  },
+  {
+   "ganzhi": "乙亥",
+   "startYear": 2043,
+   "startAge": 54
+  },
+  {
+   "ganzhi": "甲戌",
+   "startYear": 2053,
+   "startAge": 64
+  },
+  {
+   "ganzhi": "癸酉",
+   "startYear": 2063,
+   "startAge": 74
+  }
+ ],
+ "meta": {
+  "gender": "female",
+  "birthTimeKnown": true,
+  "trueSolarTime": "1990-05-15 13:29",
+  "solarCorrectionMinutes": -61,
+  "ambiguous": [],
+  "conventions": [
+   "true-solar-time",
+   "late-zi-hour-same-day",
+   "five-elements-equal-weight-visible",
+   "luck-start-3-days-per-year"
+  ]
+ },
+ "profile": {
+  "stem": "庚",
+  "polarity": "Yang",
+  "archetype": "The Forged Blade",
+  "tagline": "Decisive, direct, and energized by clear standards and tough challenges.",
+  "coreNature": "You cut through ambiguity quickly. Fairness, competence, and action matter more to you than polite stalling, and pressure tends to sharpen your focus.",
+  "career": "Thrives in turnarounds, engineering, law, sales leadership, trading, or high-stakes execution where crisp judgment and courage are rewarded.",
+  "love": "Fiercely loyal and protective, with zero patience for games. You respect a partner who speaks plainly and stands on their own two feet.",
+  "blindSpot": "Sharp edges under stress. Directness is a strength, but pausing one beat before delivering blunt feedback prevents unnecessary friction."
+ },
+ "days": [
+  {
+   "date": "2026-12-17",
+   "ganzhi": "乙丑",
+   "dayElement": "木",
+   "relation": "iControl",
+   "wear": "金",
+   "good": [
+    "wedding",
+    "pray",
+    "travel",
+    "move",
+    "trade",
+    "renovate"
+   ],
+   "avoid": [],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today's 木 invites active effort and decision-making. Wearing 金 keeps you grounded and steady."
+  },
+  {
+   "date": "2026-12-18",
+   "ganzhi": "丙寅",
+   "dayElement": "火",
+   "relation": "controlsMe",
+   "wear": "土",
+   "good": [
+    "trade",
+    "travel"
+   ],
+   "avoid": [
+    "wedding",
+    "renovate",
+    "pray",
+    "move"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today's 火 brings external pressure or high standards. Wearing 土 bridges that pressure into usable support."
+  },
+  {
+   "date": "2026-12-19",
+   "ganzhi": "丁卯",
+   "dayElement": "火",
+   "relation": "controlsMe",
+   "wear": "土",
+   "good": [],
+   "avoid": [
+    "wedding",
+    "move"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today's 火 brings external pressure or high standards. Wearing 土 bridges that pressure into usable support."
+  },
+  {
+   "date": "2026-12-20",
+   "ganzhi": "戊辰",
+   "dayElement": "土",
+   "relation": "feedsMe",
+   "wear": "土",
+   "good": [
+    "pray",
+    "travel",
+    "renovate",
+    "move"
+   ],
+   "avoid": [
+    "trade"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today's 土 energy naturally nourishes your Day Master. Wearing 土 helps you absorb that support."
+  },
+  {
+   "date": "2026-12-21",
+   "ganzhi": "己巳",
+   "dayElement": "土",
+   "relation": "feedsMe",
+   "wear": "土",
+   "good": [
+    "wedding",
+    "pray"
+   ],
+   "avoid": [
+    "renovate"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today's 土 energy naturally nourishes your Day Master. Wearing 土 helps you absorb that support."
+  },
+  {
+   "date": "2026-12-22",
+   "ganzhi": "庚午",
+   "dayElement": "金",
+   "relation": "same",
+   "wear": "金",
+   "good": [],
+   "avoid": [
+    "move"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today carries your own element (金). Wearing 金 tones reinforces focus and confidence."
+  },
+  {
+   "date": "2026-12-23",
+   "ganzhi": "辛未",
+   "dayElement": "金",
+   "relation": "same",
+   "wear": "金",
+   "good": [
+    "travel",
+    "haircut",
+    "renovate"
+   ],
+   "avoid": [
+    "trade"
+   ],
+   "allAvoid": false,
+   "clash": false,
+   "why": "Today carries your own element (金). Wearing 金 tones reinforces focus and confidence."
+  }
+ ],
+ "annual": [
+  {
+   "year": 2026,
+   "ganzhi": "丙午",
+   "stem": "丙",
+   "branch": "午",
+   "stemElement": "火",
+   "branchElement": "火",
+   "tenGod": "七杀",
+   "theme": "High-stakes challenge & rapid growth",
+   "kind": "harmony",
+   "interactions": [
+    {
+     "type": "六合",
+     "pillar": "hour",
+     "natalChar": "未",
+     "yearChar": "午"
+    }
+   ],
+   "summary": "Alignment window supporting your long-term projects and personal legacy. Favorable year to deepen key partnerships, launch collaborations, and lean into high-stakes challenge & rapid growth."
+  },
+  {
+   "year": 2027,
+   "ganzhi": "丁未",
+   "stem": "丁",
+   "branch": "未",
+   "stemElement": "火",
+   "branchElement": "土",
+   "tenGod": "正官",
+   "theme": "Structure, recognition & responsibility",
+   "kind": "harmony",
+   "interactions": [
+    {
+     "type": "六合",
+     "pillar": "year",
+     "natalChar": "午",
+     "yearChar": "未"
+    }
+   ],
+   "summary": "Alignment window supporting your social circle and wider environment. Favorable year to deepen key partnerships, launch collaborations, and lean into structure, recognition & responsibility."
+  },
+  {
+   "year": 2028,
+   "ganzhi": "戊申",
+   "stem": "戊",
+   "branch": "申",
+   "stemElement": "土",
+   "branchElement": "金",
+   "tenGod": "偏印",
+   "theme": "Deep insight, intuition & niche study",
+   "kind": "harmony",
+   "interactions": [
+    {
+     "type": "六合",
+     "pillar": "month",
+     "natalChar": "巳",
+     "yearChar": "申"
+    }
+   ],
+   "summary": "Alignment window supporting your career path and daily work structure. Favorable year to deepen key partnerships, launch collaborations, and lean into deep insight, intuition & niche study."
+  },
+  {
+   "year": 2029,
+   "ganzhi": "己酉",
+   "stem": "己",
+   "branch": "酉",
+   "stemElement": "土",
+   "branchElement": "金",
+   "tenGod": "正印",
+   "theme": "Support, mentors & recharging roots",
+   "kind": "harmony",
+   "interactions": [
+    {
+     "type": "六合",
+     "pillar": "day",
+     "natalChar": "辰",
+     "yearChar": "酉"
+    }
+   ],
+   "summary": "Alignment window supporting your personal rhythm and close partnerships. Favorable year to deepen key partnerships, launch collaborations, and lean into support, mentors & recharging roots."
+  },
+  {
+   "year": 2030,
+   "ganzhi": "庚戌",
+   "stem": "庚",
+   "branch": "戌",
+   "stemElement": "金",
+   "branchElement": "土",
+   "tenGod": "比肩",
+   "theme": "Independence, peers & self-reliance",
+   "kind": "turning",
+   "interactions": [
+    {
+     "type": "冲",
+     "pillar": "day",
+     "natalChar": "辰",
+     "yearChar": "戌"
+    }
+   ],
+   "summary": "Turning-point year activating your personal rhythm and close partnerships. Keep extra buffer in big commitments, stay flexible, and treat friction as a prompt to upgrade rather than force outcomes."
+  },
+  {
+   "year": 2031,
+   "ganzhi": "辛亥",
+   "stem": "辛",
+   "branch": "亥",
+   "stemElement": "金",
+   "branchElement": "水",
+   "tenGod": "劫财",
+   "theme": "Collaboration, competition & bold moves",
+   "kind": "turning",
+   "interactions": [
+    {
+     "type": "冲",
+     "pillar": "month",
+     "natalChar": "巳",
+     "yearChar": "亥"
+    }
+   ],
+   "summary": "Turning-point year activating your career path and daily work structure. Keep extra buffer in big commitments, stay flexible, and treat friction as a prompt to upgrade rather than force outcomes."
+  },
+  {
+   "year": 2032,
+   "ganzhi": "壬子",
+   "stem": "壬",
+   "branch": "子",
+   "stemElement": "水",
+   "branchElement": "水",
+   "tenGod": "食神",
+   "theme": "Creative flow, craft & enjoyment",
+   "kind": "turning",
+   "interactions": [
+    {
+     "type": "冲",
+     "pillar": "year",
+     "natalChar": "午",
+     "yearChar": "子"
+    }
+   ],
+   "summary": "Turning-point year activating your social circle and wider environment. Keep extra buffer in big commitments, stay flexible, and treat friction as a prompt to upgrade rather than force outcomes."
+  },
+  {
+   "year": 2033,
+   "ganzhi": "癸丑",
+   "stem": "癸",
+   "branch": "丑",
+   "stemElement": "水",
+   "branchElement": "土",
+   "tenGod": "伤官",
+   "theme": "Breakthrough expression & reinvention",
+   "kind": "turning",
+   "interactions": [
+    {
+     "type": "冲",
+     "pillar": "hour",
+     "natalChar": "未",
+     "yearChar": "丑"
+    }
+   ],
+   "summary": "Turning-point year activating your long-term projects and personal legacy. Keep extra buffer in big commitments, stay flexible, and treat friction as a prompt to upgrade rather than force outcomes."
+  },
+  {
+   "year": 2034,
+   "ganzhi": "甲寅",
+   "stem": "甲",
+   "branch": "寅",
+   "stemElement": "木",
+   "branchElement": "木",
+   "tenGod": "偏财",
+   "theme": "Opportunity, trade & dynamic income",
+   "kind": "steady",
+   "interactions": [],
+   "summary": "Steady building year colored by opportunity, trade & dynamic income. Good for consistent compounding without major natal friction."
+  },
+  {
+   "year": 2035,
+   "ganzhi": "乙卯",
+   "stem": "乙",
+   "branch": "卯",
+   "stemElement": "木",
+   "branchElement": "木",
+   "tenGod": "正财",
+   "theme": "Steady income, assets & discipline",
+   "kind": "harmony",
+   "interactions": [
+    {
+     "type": "五合",
+     "pillar": "day",
+     "natalChar": "庚",
+     "yearChar": "乙"
+    }
+   ],
+   "summary": "Alignment window supporting your personal rhythm and close partnerships. Favorable year to deepen key partnerships, launch collaborations, and lean into steady income, assets & discipline."
+  }
+ ]
+}

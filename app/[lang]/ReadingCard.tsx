@@ -20,11 +20,11 @@ export function ReadingCard({
   const actions = full ? reading.actions : reading.actions.slice(0, 1);
 
   return (
-    <section className="surface-card reading-section">
+    <section className="spread reading-section">
       <div className="reading-head">
-        <span className="eyebrow">
+        <p className="kicker">
           {t.weekTitle(shortDate(input.week.start, lang), shortDate(input.week.end, lang))}
-        </span>
+        </p>
         <h2>{reading.headline}</h2>
         <p className="reading-hook">{reading.hook}</p>
       </div>

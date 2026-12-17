@@ -18,6 +18,10 @@ const UI = {
   "zh-Hant": {
     title: "30 秒看懂你的能量節律",
     trust: "天文真太陽時排盤 · 無需註冊即可查看簡版",
+    insertTitle: "你的出生資料",
+    coverDay: (gz: string, el: string) => `新加坡今日：${gz}・${el}日`,
+    todayWear: (date: string, colors: string) => `今天 ${date}：穿${colors}。`,
+    editDetails: "修改出生資料",
     birthDate: "出生日期",
     birthTime: "出生時間",
     unknownTime: "不記得時辰",
@@ -92,6 +96,10 @@ const UI = {
   en: {
     title: "Decode your Eastern Energy Rhythm in 30 seconds",
     trust: "Astronomical true solar time · No sign-up for the free summary",
+    insertTitle: "Your birth details",
+    coverDay: (gz: string, el: string) => `Today in Singapore: ${gz} · ${el} day`,
+    todayWear: (date: string, colors: string) => `Today, ${date}: wear ${colors}.`,
+    editDetails: "Change birth details",
     birthDate: "Date of birth",
     birthTime: "Time of birth",
     unknownTime: "I don't know my birth time",

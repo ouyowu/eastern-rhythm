@@ -79,3 +79,9 @@ export function dailyGuide(chart: Chart, start: { year: number; month: number; d
     };
   });
 }
+
+// The day's 干支 and its stem's element, for a page that has no chart yet (the home page's cover).
+export function dayPillar(date: { year: number; month: number; day: number }): { ganzhi: string; element: Element } {
+  const ganzhi: string = Solar.fromYmdHms(date.year, date.month, date.day, 12, 0, 0).getLunar().getDayInGanZhi();
+  return { ganzhi, element: LunarUtil.WU_XING_GAN[ganzhi[0]] as Element };
+}

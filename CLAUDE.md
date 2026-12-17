@@ -34,8 +34,8 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   (pillars, ten gods, hidden stems, five-element counts, luck pillars; conventions listed in `CONVENTIONS`),
   `transits.ts` (daily 干支 + 冲 / 六合 / 五合 against the natal chart), `cities.ts` (starter birthplace list).
 - `app/[lang]/` — Next.js App Router, one route per language (`/zh-Hant`, `/en`); `page.tsx` is a server-rendered GET
-  form, no client JS yet. Look: light/dark colourful theme, one hue per element (`globals.css`, `[data-el]`); motion is
-  CSS only (3D ring `Ring.tsx`, coverflow deck) and off under prefers-reduced-motion. `proxy.ts` redirects paths without a language from Accept-Language (any zh → 繁體).
+  form, no client JS yet. Look: magazine "Cover Story" (DESIGN.md, 2026-12-17): white paper, Didone headlines, one
+  colour per element (`globals.css`, `[data-el]`), 宜/忌 seals; motion is CSS only and off under prefers-reduced-motion. `proxy.ts` redirects paths without a language from Accept-Language (any zh → 繁體).
 - `src/i18n/` — UI strings and display terms (ten gods, elements, pinyin). Engine output stays in Chinese characters;
   only display changes.
 - `src/reading/` — weekly reading: `signals.ts` (chart + week → model input, every fact a citable signal id),
@@ -51,7 +51,7 @@ free result card + paid report, weekly email (+ optional .ics). Languages: 繁�
   (`reading_starts`); stored ones are always served. Re-run `db/schema.sql` after deploying schema changes.
 - `src/engine/daily.ts` — daily guide, no model: colour to wear from the day stem's element vs the day master (rule chosen
   by the user 2026-12-11, table in the file header), the almanac's 宜/忌 from lunar-javascript cut down to a few modern
-  activities (same for everyone), and days whose branch clashes with the natal day branch. Shown as 7 swipeable cards
+  activities (same for everyone), and days whose branch clashes with the natal day branch. Shown as 7 colour strips
   (`DailyDeck.tsx`). The daily email (`src/email/daily.ts`, `src/subscribe/daily.ts`, local 07:00, `/api/cron/daily`
   from `.github/workflows/daily-email.yml`) is paused since 2026-12-14 (user decision): no checkbox on the form, no
   schedule, not in the privacy policy. Resuming means restoring all three (see the workflow file).
