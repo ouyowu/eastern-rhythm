@@ -20,7 +20,7 @@ gradients, motion off under `prefers-reduced-motion`.
 2. Port the chosen direction into the existing components through global tokens in `app/[lang]/globals.css`
    and `fonts.ts`, so every page (result, subscribed, confirm, unsubscribe, privacy, terms) follows.
 3. Verify: typecheck + tests + build, local screenshots at 375/1440, no horizontal scroll, no console errors.
-4. Branch, push, PR with before/after screenshots. Do not merge. PR: https://github.com/ouyowu/eastern-rhythm/pull/10 (CI 2/2 green) — waiting for Yang.
+4. Branch, push, PR with before/after screenshots. Do not merge. PR: https://github.com/ouyowu/eastern-rhythm/pull/10 — merged 2026-12-17 by Yang's request.
 
 ## Directions (2026-12-17)
 
@@ -62,6 +62,10 @@ from C. Shown: A, B, C (`directions/shots/board-*.jpg`).
   without birth time), error state, privacy, terms, subscribed, confirm, unsubscribe; no console errors.
   After screenshots: `docs/redesign-2026-12/after/`. Screenshots are taken with reduced motion (headless Chrome
   freezes CSS animations mid-way otherwise).
-  Follow-ups: `three` / `@types/three` are no longer imported and can be removed from `package.json`
-  (not done here: `pnpm install` fails locally on ignored build scripts, and editing the lockfile by hand is risky).
+  Follow-up: `three` / `@types/three` no longer imported (removed 2026-12-17, see below).
   The repo has no lint script (`pnpm lint` does not exist), so "lint" = typecheck.
+- 2026-12-17 — PR #10 merged (29be742); Vercel deploy succeeded. Live check on easternrhythm.com: home, result,
+  privacy, terms, sitemap, robots return 200; `/` redirects to `/en`; the error state shows; fonts load only from
+  easternrhythm.com; seals, pillars, strips and tabs work; no console errors (tracked after page load).
+  Remote branch deleted. Then removed `three` and `@types/three` (`pnpm remove`; lockfile only loses three's own
+  packages) and updated THIRD_PARTY_LICENSES.md. tsc, vitest 65/65 and next build pass.
