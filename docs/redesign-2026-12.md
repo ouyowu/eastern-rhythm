@@ -20,7 +20,7 @@ gradients, motion off under `prefers-reduced-motion`.
 2. Port the chosen direction into the existing components through global tokens in `app/[lang]/globals.css`
    and `fonts.ts`, so every page (result, subscribed, confirm, unsubscribe, privacy, terms) follows.
 3. Verify: typecheck + tests + build, local screenshots at 375/1440, no horizontal scroll, no console errors.
-4. Branch, push, PR with before/after screenshots. Do not merge. **← now**
+4. Branch, push, PR with before/after screenshots. Do not merge. PR: https://github.com/ouyowu/eastern-rhythm/pull/10 (CI 2/2 green) — waiting for Yang.
 
 ## Directions (2026-12-17)
 
