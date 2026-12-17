@@ -12,6 +12,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "blindSpot", label: "Blind spot" },
 ];
 
+// The cover story: the day master's archetype (title and tagline are on the cover above).
 export function DayMasterBlueprint({
   profile,
   elKey,
@@ -24,20 +25,13 @@ export function DayMasterBlueprint({
   const [tab, setTab] = useState<TabKey>("coreNature");
 
   return (
-    <section className="surface-card blueprint-card" data-el={elKey}>
-      <div className="blueprint-head">
-        <div className="blueprint-title-wrap">
-          <p className="eyebrow">
-            Day master archetype · {profile.polarity} {elName}
-          </p>
-          <h2>{profile.archetype}</h2>
-          <p className="blueprint-tagline">{profile.tagline}</p>
-        </div>
-        <div className="blueprint-totem" data-el={elKey} aria-hidden="true">
-          <b>{profile.stem}</b>
-          <span>{elName}</span>
-        </div>
-      </div>
+    <section className="spread blueprint" data-el={elKey}>
+      <header className="spread-head">
+        <p className="kicker">Cover story</p>
+        <h2>
+          {profile.polarity} {elName}, <span className="han">{profile.stem}</span>
+        </h2>
+      </header>
 
       <div className="blueprint-tabs" role="tablist" aria-label="Day master domains">
         {TABS.map((t) => (
@@ -46,7 +40,7 @@ export function DayMasterBlueprint({
             type="button"
             role="tab"
             aria-selected={tab === t.key}
-            className={`bp-tab ${tab === t.key ? "is-active" : ""}`}
+            className={`tab ${tab === t.key ? "is-active" : ""}`}
             onClick={() => setTab(t.key)}
           >
             {t.label}
@@ -54,9 +48,9 @@ export function DayMasterBlueprint({
         ))}
       </div>
 
-      <div className="blueprint-panel" role="tabpanel">
-        <p>{profile[tab]}</p>
-      </div>
+      <p className="blueprint-panel" role="tabpanel" key={tab}>
+        {profile[tab]}
+      </p>
     </section>
   );
 }

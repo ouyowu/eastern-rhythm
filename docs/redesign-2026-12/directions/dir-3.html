@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C — Almanac Jacket</title>
+<style>
+:root{
+  --paper:#ebede6; --paper2:#f6f7f3; --ver:#c23a2c; --ind:#1f2c4b; --ink:#171717; --ink2:#55585e;
+  --wood:#3f7d55; --fire:#c23a2c; --earth:#b88422; --metal:#7c8189; --water:#1f2c4b;
+  --geo:"Futura","Avenir Next","Century Gothic",sans-serif;
+  --body:"Avenir Next","Helvetica Neue",sans-serif;
+  --kai:"Kaiti TC","STKaiti","BiauKai",serif;
+  --han:"Songti TC","Noto Serif TC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:hidden}
+.view{display:none}.view.on{display:grid}
+/* jacket frame */
+.jacket{grid-template-columns:132px minmax(0,1fr);min-height:100vh;border:10px solid var(--paper)}
+.spine{background:var(--ver);color:var(--paper2);display:flex;flex-direction:column;align-items:center;padding:26px 0;position:sticky;top:0;height:100vh;outline:2px solid var(--ver);outline-offset:-10px;box-shadow:inset 0 0 0 12px var(--ver),inset 0 0 0 13px rgba(255,255,255,.55)}
+.spine .v{writing-mode:vertical-rl;font:400 74px/1 var(--kai);letter-spacing:.12em;margin-top:22px}
+.spine .en{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/1 var(--geo);letter-spacing:.32em;margin-top:auto}
+.spine .seal{width:46px;height:46px;border:2px solid var(--paper2);display:grid;place-items:center;font:400 24px/1 var(--kai);margin-top:22px}
+main{padding:0 clamp(18px,4vw,64px) 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding:22px 0 14px;font:500 14px/1 var(--geo);letter-spacing:.08em}
+.top b{font-weight:600}
+h1,h2{font-family:var(--geo);font-weight:500;letter-spacing:-.01em}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;padding:56px 0 64px;border-bottom:3px double var(--ink)}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1}
+.hero h1 span{color:var(--ver)}
+.hero .sub{font-size:19px;color:var(--ink2);margin-top:20px;max-width:34ch}
+.wheel{margin-top:38px;display:flex;gap:10px}
+.wheel i{font:normal 400 40px/1 var(--kai);width:64px;height:64px;display:grid;place-items:center;color:var(--paper2);animation:stamp .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(1.6) rotate(-8deg);opacity:0}}
+/* form as almanac cells */
+.cells{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--paper2);align-self:start}
+.cell{border:1px solid rgba(0,0,0,.25);padding:12px 14px 14px;min-height:84px}
+.cell label{display:block;font:500 13px/1 var(--geo);letter-spacing:.06em;color:var(--ver);margin-bottom:12px}
+.cell .val{font-size:19px}.cell .ph{color:#999}
+.cell.wide{grid-column:1/-1;min-height:0;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink2)}
+.cell.wide i{width:18px;height:18px;border:1.5px solid var(--ink)}
+.tog{display:flex;gap:8px}.tog span{padding:4px 12px;border:1.5px solid var(--ink);font-size:16px}.tog .on{background:var(--ink);color:var(--paper2)}
+.submit{grid-column:1/-1;background:var(--ind);color:var(--paper2);font:500 18px/1 var(--geo);letter-spacing:.06em;padding:20px;text-align:center}
+.gets{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px double var(--ink)}
+.get{padding:34px 22px 36px;border-right:1px solid rgba(0,0,0,.25)}
+.get:last-child{border-right:0}
+.get .s{width:76px;height:76px;background:var(--c);color:var(--paper2);display:grid;place-items:center;font:400 48px/1 var(--kai);margin-bottom:22px}
+.get h3{font:500 22px/1.2 var(--geo);margin-bottom:10px}
+.get p{color:var(--ink2)}
+.disc{font-size:13px;color:var(--ink2);padding:26px 0;text-align:center}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:16px 0;font-size:13px}
+/* result */
+.leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding:48px 0 56px;border-bottom:3px double var(--ink)}
+.leaf h1{font-size:clamp(42px,5.2vw,76px);line-height:1}
+.leaf .tag{font-size:19px;color:var(--ink2);margin-top:16px;max-width:34ch}
+.leaf .meta{font:500 13px/1.4 var(--geo);letter-spacing:.06em;margin-top:28px;border-top:1px solid var(--ink);padding-top:12px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:var(--paper2);direction:rtl}
+.col{direction:ltr;border-left:1px solid rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;padding:14px 4px 16px}
+.col .lab{font:500 13px/1 var(--geo);letter-spacing:.08em;color:var(--ver)}
+.col .vt{writing-mode:vertical-rl;font:400 clamp(58px,6.4vw,92px)/1.08 var(--han);margin:16px 0 14px;font-weight:600}
+.col .tg{font-size:13px;color:var(--ink2);text-align:center;border-top:1px solid rgba(0,0,0,.25);padding-top:10px;width:86%}
+.col.dm{background:var(--ind);color:var(--paper2)}.col.dm .tg{color:#c9cfdd;border-color:rgba(255,255,255,.3)}.col.dm .lab{color:#f1a79f}
+.block{padding:52px 0;border-bottom:3px double var(--ink)}
+.block h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin-bottom:8px}
+.block .lede{color:var(--ink2);font-size:17px;max-width:56ch;margin-bottom:30px}
+.today{display:grid;grid-template-columns:1fr 1fr 1fr;border:2px solid var(--ink);background:var(--paper2)}
+.today>div{padding:22px;border-right:1px solid rgba(0,0,0,.25)}.today>div:last-child{border:0}
+.seal{display:inline-grid;place-items:center;width:62px;height:62px;font:400 40px/1 var(--kai);color:var(--paper2);margin-bottom:14px;animation:stamp .55s cubic-bezier(.3,1.6,.5,1) both}
+.seal.yi{background:var(--ver)}.seal.ji{background:var(--ind)}
+.today ul{list-style:none;font-size:17px;line-height:1.8}
+.chipw{width:100%;height:84px;background:linear-gradient(90deg,#f4f4f2 0 33%,#c7cad0 33% 66%,#cfa64a 66%);border:1px solid rgba(0,0,0,.2);margin-bottom:14px}
+.today h3{font:500 22px/1.2 var(--geo)}
+.why{font-size:15px;color:var(--ink2);margin-top:8px}
+.pages{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.pg{flex:0 0 150px;scroll-snap-align:start;background:var(--paper2);border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;padding:0 0 14px;position:relative}
+.pg .hd{width:100%;background:var(--c);color:var(--paper2);text-align:center;font:500 13px/1 var(--geo);letter-spacing:.08em;padding:8px 0}
+.pg .n{font:500 64px/1 var(--geo);margin-top:12px}
+.pg .gz{writing-mode:vertical-rl;font:400 28px/1.1 var(--kai);margin:8px 0}
+.pg .w{font-size:13px;text-align:center;padding:0 8px;line-height:1.35}
+.pg .x{position:absolute;top:44px;right:8px;width:30px;height:30px;font:400 18px/30px var(--kai);text-align:center;color:var(--paper2);background:var(--ver)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--ink);background:var(--paper2)}
+.five div{min-width:0;border-right:1px solid rgba(0,0,0,.25);padding:18px 4px;text-align:center}.five div:last-child{border:0}
+.five .k{font:400 calc(28px + var(--n)*12px)/1 var(--kai);color:var(--c);height:72px;display:grid;place-items:center}
+.five .k.zero{color:transparent;-webkit-text-stroke:1px var(--c)}
+.five b{display:block;font:500 15px/1 var(--geo);margin-top:8px}.five span{color:var(--ink2);font-size:14px}
+.ruler{display:grid;grid-template-columns:repeat(8,1fr);border:2px solid var(--ink);background:var(--paper2)}
+.ruler div{border-right:1px solid rgba(0,0,0,.25);padding:14px 6px;text-align:center}.ruler div:last-child{border:0}
+.ruler .gz{font:400 30px/1.1 var(--kai)}.ruler .a{font:500 13px/1.3 var(--geo);color:var(--ink2);margin-top:6px}
+.ruler .now{background:var(--ver);color:var(--paper2)}.ruler .now .a{color:#fbe0dc}
+.subrow{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.subrow .in{border-bottom:2px solid var(--ink);padding:12px 0;color:#999;font-size:18px}
+@media (max-width:820px){
+  .jacket{grid-template-columns:1fr;border-width:0;min-height:0;align-content:start}
+  .spine{position:relative;height:auto;flex-direction:row;padding:14px 18px;gap:14px;box-shadow:none;outline:0}
+  .spine .v{writing-mode:horizontal-tb;font-size:30px;margin:0;letter-spacing:.06em;white-space:nowrap}
+  .spine .en{writing-mode:horizontal-tb;transform:none;margin:0 0 0 auto;letter-spacing:.2em}
+  .spine .seal{margin:0;width:38px;height:38px;font-size:20px}
+  .top{font-size:12px}
+  .hero,.leaf{grid-template-columns:1fr;gap:30px;padding:32px 0 40px}
+  .wheel i{width:52px;height:52px;font-size:32px}
+  .gets{grid-template-columns:1fr}.get{border-right:0;border-bottom:1px solid rgba(0,0,0,.25);padding:24px 14px}.get:nth-child(2){border-right:0}
+  .get .s{width:56px;height:56px;font-size:34px;margin-bottom:14px}.get h3{font-size:19px}
+  .today{grid-template-columns:1fr}.today>div{border-right:0;border-bottom:1px solid rgba(0,0,0,.25)}
+  .five{grid-template-columns:repeat(5,1fr)}.five .k{font-size:calc(20px + var(--n)*8px);height:52px}.five span{font-size:12px}
+  .ruler{grid-template-columns:repeat(4,1fr)}.ruler div:nth-child(4){border-right:0}.ruler div:nth-child(-n+4){border-bottom:1px solid rgba(0,0,0,.25)}
+  .subrow{grid-template-columns:1fr}
+  .col .vt{font-size:54px}
+  footer{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="view jacket" id="home">
+  <aside class="spine"><div class="seal">曆</div><div class="v">東方節律</div><div class="en">EASTERN RHYTHM</div></aside>
+  <main>
+    <div class="top"><b>Eastern Rhythm</b><span>Thursday 17 December 2026 · 乙丑</span></div>
+    <section class="hero">
+      <div>
+        <h1>Decode your Eastern Energy Rhythm <span>in 30 seconds</span></h1>
+        <p class="sub">Astronomical true solar time · No sign-up for the free summary</p>
+        <div class="wheel" aria-hidden="true" id="wheel"></div>
+      </div>
+      <div class="cells">
+        <div class="cell"><label>Date of birth</label><div class="val ph">dd / mm / yyyy</div></div>
+        <div class="cell"><label>Time of birth</label><div class="val ph">-- : --</div></div>
+        <div class="cell wide"><i></i>I don't know my birth time</div>
+        <div class="cell"><label>Place of birth</label><div class="val">Singapore</div></div>
+        <div class="cell"><label>Gender</label><div class="tog"><span class="on">Female</span><span>Male</span></div></div>
+        <div class="submit">Generate my chart</div>
+      </div>
+    </section>
+    <section class="gets">
+      <div class="get" style="--c:var(--ver)"><div class="s">色</div><h3>Today's wear color &amp; ritual</h3><p>Daily color tone matched to your Day Master plus why it balances today's energy, alongside almanac dos and don'ts.</p></div>
+      <div class="get" style="--c:var(--ind)"><div class="s">性</div><h3>Career &amp; love blueprint</h3><p>Plain-English archetype for your Day Master — how you work, build wealth, bond in relationships, and where you burn out.</p></div>
+      <div class="get" style="--c:var(--earth)"><div class="s">擇</div><h3>30-day best days finder</h3><p>Filter the next 30 days for deals, new jobs, travel, or moving — and spot personal clash days to slow down.</p></div>
+      <div class="get" style="--c:var(--wood)"><div class="s">運</div><h3>10-year turning points</h3><p>See which upcoming years (2026–2035) activate alignment opportunities or major transition windows in your chart.</p></div>
+    </section>
+    <p class="disc">For entertainment and self-reflection only. Not medical, legal or financial advice.</p>
+    <footer><span>Eastern Rhythm · Self-reflection and timing</span><span>Privacy &nbsp; Terms</span></footer>
+  </main>
+</div>
+
+<div class="view jacket" id="result">
+  <aside class="spine"><div class="seal">庚</div><div class="v">東方節律</div><div class="en">EASTERN RHYTHM</div></aside>
+  <main>
+    <div class="top"><b>Eastern Rhythm</b><span>Born 15 May 1990 · Singapore</span></div>
+    <section class="leaf">
+      <div>
+        <h1>The Forged Blade</h1>
+        <p class="tag">Decisive, direct, and energized by clear standards and tough challenges.</p>
+        <div class="meta">Day master 庚 · Yang Metal<br>True solar time 1990-05-15 13:29 (−61 min)</div>
+      </div>
+      <div class="cols" id="cols"></div>
+    </section>
+
+    <section class="block">
+      <h2>Today, Dec 17 (Thu) · 乙丑</h2>
+      <p class="lede">Today's Wood invites active effort and decision-making. Wearing Metal keeps you grounded and steady.</p>
+      <div class="today">
+        <div><div class="chipw"></div><h3>Wear white, gold or silver</h3><p class="why">Metal — your own element balances a Wood day.</p></div>
+        <div><div class="seal yi">宜</div><ul><li>Weddings</li><li>Prayer</li><li>Travel</li><li>Moving house</li><li>Deals &amp; contracts</li><li>Building work</li></ul></div>
+        <div><div class="seal ji" style="animation-delay:.15s">忌</div><ul><li style="color:var(--ink2)">Nothing in the almanac today.</li></ul><p class="why" style="margin-top:14px">Dos and don'ts come from the traditional almanac and are the same for everyone.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>The next 7 days</h2>
+      <p class="lede">Colours follow how each day's element meets your day master.</p>
+      <div class="pages" id="pages"></div>
+    </section>
+
+    <section class="block">
+      <h2>Five elements</h2>
+      <p class="lede">Metal leads with 3 of 8. Wood is absent.</p>
+      <div class="five" id="five"></div>
+    </section>
+
+    <section class="block">
+      <h2>10-year energy cycles</h2>
+      <p class="lede">Now: 丁丑 · Ding Chou · Fire, age 34–43 (2023–2032). Structure, recognition &amp; responsibility.</p>
+      <div class="ruler" id="ruler"></div>
+    </section>
+
+    <section class="block subrow">
+      <h2>Get next week's rhythm every Monday at 8 am</h2>
+      <div><div class="in">you@example.com</div><div class="submit" style="margin-top:16px">Subscribe for free</div><p class="why">We keep your birth details to compute each week; unsubscribing deletes them.</p></div>
+    </section>
+    <p class="disc">For entertainment and self-reflection only. Not medical, legal or financial advice.</p>
+    <footer><span>Eastern Rhythm · Self-reflection and timing</span><span>Privacy &nbsp; Terms</span></footer>
+  </main>
+</div>
+
+<script>
+const v=(location.hash||"#home").slice(1);document.getElementById(v==="result"?"result":"home").classList.add("on");
+const EL={木:"wood",火:"fire",土:"earth",金:"metal",水:"water"},EN={木:"Wood",火:"Fire",土:"Earth",金:"Metal",水:"Water"};
+document.getElementById("wheel").innerHTML=["木","火","土","金","水"].map((e,i)=>`<i style="background:var(--${EL[e]});animation-delay:${.2+i*.12}s">${e}</i>`).join("");
+const P=[["Year","庚午","Companion"],["Month","辛巳","Rob Wealth"],["Day","庚辰","Day Master"],["Hour","癸未","Hurting Officer"]];
+const PE={庚:"金",辛:"金",癸:"水",午:"火",巳:"火",辰:"土",未:"土"};
+document.getElementById("cols").innerHTML=P.map(p=>`<div class="col ${p[0]==="Day"?"dm":""}"><div class="lab">${p[0]}</div><div class="vt">${[...p[1]].map(c=>`<span style="color:${p[0]==="Day"?"inherit":`var(--${EL[PE[c]]})`}">${c}</span>`).join("")}</div><div class="tg">${p[2]}<br>${EN[PE[p[1][0]]]} · ${EN[PE[p[1][1]]]}</div></div>`).join("");
+const W=[["17","Thu","乙丑","金","Weddings, Prayer, Travel"],["18","Fri","丙寅","土","Deals & contracts, Travel"],["19","Sat","丁卯","土","Avoid weddings, moving"],["20","Sun","戊辰","土","Prayer, Travel, Building work"],["21","Mon","己巳","土","Weddings, Prayer"],["22","Tue","庚午","金","Avoid moving house"],["23","Wed","辛未","金","Travel, Haircut, Building work"]];
+const WC={金:"White, gold or silver",土:"Yellow or brown"},HC={金:"var(--metal)",土:"var(--earth)"};
+document.getElementById("pages").innerHTML=W.map(w=>`<div class="pg" style="--c:${HC[w[3]]}"><div class="hd">DEC · ${w[1].toUpperCase()}</div><div class="n">${w[0]}</div><div class="gz">${w[2]}</div><div class="w"><b>${WC[w[3]]}</b><br>${w[4]}</div></div>`).join("");
+const C=[["木",0],["火",2],["土",2],["金",3],["水",1]];
+document.getElementById("five").innerHTML=C.map(c=>`<div style="--c:var(--${EL[c[0]]});--n:${c[1]}"><div class="k ${c[1]?"":"zero"}">${c[0]}</div><b>${EN[c[0]]}</b><span>${c[1]} of 8</span></div>`).join("");
+const L=[["庚辰",4,1993],["己卯",14,2003],["戊寅",24,2013],["丁丑",34,2023],["丙子",44,2033],["乙亥",54,2043],["甲戌",64,2053],["癸酉",74,2063]];
+document.getElementById("ruler").innerHTML=L.map(l=>`<div class="${l[2]===2023?"now":""}"><div class="gz">${l[0]}</div><div class="a">Age ${l[1]}<br>${l[2]}</div></div>`).join("");
+</script>
+</body>
+</html>

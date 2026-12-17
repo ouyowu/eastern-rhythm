@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildChart, type Element } from "./chart";
-import { dailyGuide, relationOf, wearFor } from "./daily";
+import { dailyGuide, dayPillar, relationOf, wearFor } from "./daily";
 
 const chart = buildChart({ date: { year: 1994, month: 8, day: 15 }, time: { hour: 14, minute: 22 }, timeZone: "Asia/Shanghai", longitude: 116.4, gender: "female" });
 
@@ -53,5 +53,13 @@ describe("dailyGuide", () => {
     const days = dailyGuide(chart, { year: 2026, month: 12, day: 1 }, 30);
     for (const d of days) expect(d.clash).toBe(d.ganzhi[1] === "卯");
     expect(days.some((d) => d.clash)).toBe(true);
+  });
+});
+
+describe("dayPillar", () => {
+  it("matches the daily guide's 干支 and the stem's element", () => {
+    const d = dailyGuide(chart, { year: 2026, month: 12, day: 17 }, 1)[0];
+    expect(dayPillar({ year: 2026, month: 12, day: 17 })).toEqual({ ganzhi: d.ganzhi, element: d.dayElement });
+    expect(dayPillar({ year: 1949, month: 10, day: 1 }).ganzhi).toBe("甲子");
   });
 });

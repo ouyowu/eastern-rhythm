@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Calendar } from "lucide-react";
+
 import type { Activity } from "@/engine/daily";
 
 export interface FinderDay {
@@ -36,17 +36,11 @@ export function DateFinder({ days }: { days: FinderDay[] }) {
       : days.filter((d) => !d.allAvoid && d.goodKeys.includes(filter));
 
   return (
-    <section className="surface-card finder-card">
-      <div className="section-head compact">
-        <div>
-          <p className="eyebrow">
-            <Calendar size={16} strokeWidth={1.5} aria-hidden="true" />
-            30-day best days finder
-          </p>
-          <h2>Pick the right day for your next move</h2>
-        </div>
-        <span className="solar-meta">Next 30 days · Personal clash checked</span>
-      </div>
+    <section className="spread finder-card">
+      <header className="spread-head">
+        <h2>Pick the right day for your next move</h2>
+        <p className="spread-lede">Next 30 days · Personal clash checked</p>
+      </header>
 
       <div className="finder-filters" role="tablist" aria-label="Filter upcoming 30 days by activity">
         {FILTERS.map((f) => (
@@ -82,7 +76,6 @@ export function DateFinder({ days }: { days: FinderDay[] }) {
               <div className="finder-status">
                 {d.clash ? (
                   <span className="finder-tag warn">
-                    <AlertTriangle size={14} strokeWidth={1.5} aria-hidden="true" />
                     Personal clash · Slow down
                   </span>
                 ) : (

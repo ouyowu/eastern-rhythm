@@ -1,7 +1,4 @@
-"use client";
-
-import type { MouseEvent } from "react";
-
+// The chart as a magazine spread: one column per pillar, stem over branch, the day master's column shaded.
 export type PillarView = {
   key: "year" | "month" | "day" | "hour";
   label: string;
@@ -16,79 +13,32 @@ export type PillarView = {
   isDayMaster: boolean;
 };
 
-export function FourPillars({
-  pillars,
-  solarNote,
-}: {
-  pillars: PillarView[];
-  solarNote: string;
-}) {
-  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-    el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-  };
-
-  const handleLeave = (e: MouseEvent<HTMLDivElement>) => {
-    e.currentTarget.style.setProperty("--rx", "0deg");
-    e.currentTarget.style.setProperty("--ry", "0deg");
-  };
-
+export function FourPillars({ pillars, solarNote }: { pillars: PillarView[]; solarNote: string }) {
   return (
-    <section className="surface-card pillars-section">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow">Natal blueprint</p>
-          <h2>{pillars.length === 4 ? "Your four pillars" : "Your three pillars"}</h2>
-        </div>
-        <p className="solar-meta">{solarNote}</p>
-      </div>
+    <section className="spread">
+      <header className="spread-head">
+        <h2>{pillars.length === 4 ? "Your four pillars" : "Your three pillars"}</h2>
+        <p className="spread-lede">{solarNote}</p>
+      </header>
 
-      <div className={`pillars-grid cols-${pillars.length}`}>
+      <div className={`pillars cols-${pillars.length}`}>
         {pillars.map((p, idx) => (
           <div
             key={p.key}
-            className={`pillar-card ${p.isDayMaster ? "is-day-master" : ""}`}
-            onMouseMove={handleMove}
-            onMouseLeave={handleLeave}
+            className={`pillar ${p.isDayMaster ? "is-day-master" : ""}`}
+            style={{ animationDelay: `${idx * 90}ms` }}
           >
-            <div className="pillar-top">
-              <span className="pillar-label">{p.label}</span>
-              {p.isDayMaster ? (
-                <span className="dm-badge">{p.role}</span>
-              ) : (
-                <span className="tengod-tag">{p.role}</span>
-              )}
-            </div>
-
-            <div className="flap-stack">
-              <div
-                className="flap-tile"
-                data-el={p.stemElKey}
-                style={{ animationDelay: `${idx * 110}ms` }}
-              >
-                <span className="flap-hinge" aria-hidden="true" />
-                <b className="flap-char">{p.stem}</b>
-                <span className="flap-el">{p.stemElName}</span>
-              </div>
-
-              <div
-                className="flap-tile"
-                data-el={p.branchElKey}
-                style={{ animationDelay: `${idx * 110 + 90}ms` }}
-              >
-                <span className="flap-hinge" aria-hidden="true" />
-                <b className="flap-char">{p.branch}</b>
-                <span className="flap-el">{p.branchElName}</span>
-              </div>
-            </div>
-
-            <div className="pillar-foot">
-              <span className="pillar-pinyin">{p.pinyin}</span>
-            </div>
+            <span className="pillar-label">{p.label}</span>
+            <b className="pillar-char" data-el={p.stemElKey}>
+              {p.stem}
+            </b>
+            <span className="pillar-el">{p.stemElName}</span>
+            <b className="pillar-char" data-el={p.branchElKey}>
+              {p.branch}
+            </b>
+            <span className="pillar-el">{p.branchElName}</span>
+            <span className="pillar-role">{p.role}</span>
+            <span className="pillar-pinyin">{p.pinyin}</span>
           </div>
         ))}
       </div>

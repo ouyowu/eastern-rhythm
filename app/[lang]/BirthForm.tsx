@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 
 type CityOption = { id: string; label: string };
 
@@ -37,7 +36,6 @@ export function BirthForm({
       <div className="form-grid">
         <label className="field">
           <span className="field-label">
-            <Calendar size={16} strokeWidth={1.5} aria-hidden="true" />
             {labels.birthDate}
           </span>
           <input
@@ -51,7 +49,6 @@ export function BirthForm({
 
         <div className="field">
           <label className="field-label" htmlFor="birth-time-input">
-            <Clock size={16} strokeWidth={1.5} aria-hidden="true" />
             {labels.birthTime}
           </label>
           <input
@@ -75,7 +72,6 @@ export function BirthForm({
 
         <label className="field">
           <span className="field-label">
-            <MapPin size={16} strokeWidth={1.5} aria-hidden="true" />
             {labels.birthPlace}
           </span>
           <select name="city" defaultValue={defaults.city} className="field-input">
@@ -123,7 +119,6 @@ export function BirthForm({
 
       <button type="submit" className="cta-button">
         <span>{labels.submit}</span>
-        <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
       </button>
     </form>
   );

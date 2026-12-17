@@ -28,14 +28,13 @@ export function AnnualTimeline({ items }: { items: AnnualViewItem[] }) {
   const active = items[selected] ?? items[0];
 
   return (
-    <section className="surface-card annual-card">
-      <div className="section-head compact">
-        <div>
-          <p className="eyebrow">10-year annual outlook</p>
-          <h2>Key turning points &amp; opportunity years ({items[0].year}–{items[items.length - 1].year})</h2>
-        </div>
-        <span className="solar-meta">Natal clashes &amp; harmonies</span>
-      </div>
+    <section className="spread annual-card">
+      <header className="spread-head">
+        <h2>
+          Turning points, {items[0].year}–{items[items.length - 1].year}
+        </h2>
+        <p className="spread-lede">Natal clashes &amp; harmonies, year by year.</p>
+      </header>
 
       <div className="annual-grid" role="tablist" aria-label="Select year from 10-year outlook">
         {items.map((item, idx) => (
