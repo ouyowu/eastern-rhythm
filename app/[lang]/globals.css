@@ -381,6 +381,29 @@ select.field-input {
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ---------- small screens ---------- */
+/* learn: explainer pages */
+.learn-head h1 { font: 400 clamp(44px, 7vw, 88px)/0.98 var(--display); letter-spacing: -0.02em; margin-bottom: 24px; text-wrap: balance; }
+.learn-answer { font-size: 20px; line-height: 1.5; max-width: 62ch; }
+.learn-section { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.learn-section h2 { font: 400 clamp(30px, 4vw, 44px)/1.05 var(--display); letter-spacing: -0.01em; margin-bottom: 16px; }
+.learn-section > p { max-width: 68ch; margin-top: 14px; }
+.learn-section .pillars { margin: 28px 0; }
+.learn .pillar-char { font-size: clamp(48px, 9vw, 96px); }
+.learn-list li { max-width: 68ch; margin-top: 14px; padding-left: 18px; border-left: 1px solid var(--rule); }
+.stem-list { margin-top: 20px; }
+.stem-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--hair); }
+.stem-list li > .han { font-size: 52px; font-weight: 900; line-height: 1; color: var(--el-text); }
+.stem-list h3 { font: 400 24px/1.2 var(--display); }
+.stem-list p { margin-top: 4px; color: var(--ink-2); }
+.stem-list strong { color: var(--ink); font-weight: 500; }
+.learn-table-wrap { overflow-x: auto; margin-top: 20px; }
+.learn-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.learn-table th, .learn-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--hair); }
+.learn-table thead th { border-top: 1px solid var(--rule); font-weight: 500; }
+.learn-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 22px; background: var(--ink); color: #ffffff; text-decoration: none; font-weight: 500; }
+.learn-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+.learn .disclaimer { padding-left: 0; padding-right: 0; margin-top: 40px; }
+
 @media (max-width: 820px) {
   .cover { min-height: 0; padding-bottom: 24px; }
   .cover.is-result { min-height: clamp(520px, 82svh, 720px); }
