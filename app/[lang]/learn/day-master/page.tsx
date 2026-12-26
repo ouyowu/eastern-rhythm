@@ -5,18 +5,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { element, messages, pinyin, tenGod } from "@/i18n";
 import { RELATION_GROUPS, TEN_DAY_MASTERS, dayMasterExample, relationPhrase } from "@/learn/dayMaster";
+import { SITE, SITE_NAME, pageMeta } from "@/seo";
 import { EL_KEY } from "../../ElementRadar";
 
-const URL = "https://easternrhythm.com/en/learn/day-master";
+const PATH = "/en/learn/day-master";
+const URL = SITE + PATH;
+const PUBLISHED = "2026-12-26";
 const TITLE = "What is a Day Master in BaZi? The 10 Day Masters explained";
 const DESCRIPTION =
   "Your Day Master is the Heavenly Stem of your day pillar: one of ten, each Yin or Yang in one of the five elements. How to find it, a worked example, and what it does not tell you.";
 
-export const metadata: Metadata = {
-  title: `${TITLE} — Eastern Rhythm`,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-};
+export const metadata: Metadata = pageMeta(`${TITLE} — ${SITE_NAME}`, DESCRIPTION, PATH, "article");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const stemPinyin = (stem: string) => pinyin(`${stem}子`).split(" ")[0];
@@ -39,8 +38,11 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
     headline: TITLE,
     description: DESCRIPTION,
     inLanguage: "en",
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
     mainEntityOfPage: URL,
-    publisher: { "@type": "Organization", name: "Eastern Rhythm", url: "https://easternrhythm.com/en" },
+    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE}/en` },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE}/en` },
   };
 
   return (
@@ -49,7 +51,7 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
 
       <article>
         <header className="learn-head">
-          <p className="kicker">BaZi basics</p>
+          <p className="kicker">BaZi basics · 26 December 2026</p>
           <h1>What is a Day Master?</h1>
           <p className="learn-answer">
             Your Day Master is the Heavenly Stem of your day pillar, the top character in the day column of a BaZi

@@ -8,6 +8,7 @@ import { dailyGuide, dayPillar } from "@/engine/daily";
 import { DAY_MASTER_PROFILES, TEN_GOD_THEME, wearExplanation } from "@/engine/archetype";
 import { annualOutlook } from "@/engine/annual";
 import { parseBirth } from "@/birth";
+import { SITE, SITE_NAME, pageMeta } from "@/seo";
 import type { StoredBirth } from "@/subscribe/store";
 import { getReader } from "@/reading/provider";
 import { todayIn } from "@/reading/week";
@@ -27,6 +28,16 @@ import { SubscribeForm } from "./SubscribeForm";
 
 type Params = Record<string, string | string[] | undefined>;
 
+// Result pages share the home page's path and differ only in the query string, so the canonical is the home page.
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return pageMeta(
+    "Eastern Rhythm — Decode Your Five-Element Energy & Daily Timing",
+    "Astronomical true solar time BaZi chart, Five-Element balance, 10-year energy cycles, and daily wear color & timing ritual.",
+    `/${isLang(lang) ? lang : "en"}`,
+  );
+}
+
 function compute(params: Params, t: Messages): { chart?: Chart; birth?: StoredBirth; error?: string } {
   if (!params.date) return {};
   const r = parseBirth(params);
@@ -41,6 +52,11 @@ const STEM_ELEMENT: Record<string, Element> = {
   庚: "金", 辛: "金",
   壬: "水", 癸: "水",
 };
+
+const HOME_JSON_LD = [
+  { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: `${SITE}/en` },
+  { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${SITE}/en`, inLanguage: "en" },
+];
 
 // Home page cover date: the form's default city.
 const HOME_TZ = CITIES.find((c) => c.id === "singapore")!.timeZone;
@@ -182,6 +198,7 @@ export default async function Page({
 
   return (
     <main className="page-shell" data-dm={chart ? EL_KEY[chart.dayMaster.element] : undefined}>
+      {chart ? null : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }} />}
       <section className={`cover ${chart ? "is-result" : "is-home"}`} data-el={EL_KEY[coverEl]}>
         <p className="cover-plate" aria-hidden="true">Eastern Rhythm</p>
         <p className="cover-issue">
