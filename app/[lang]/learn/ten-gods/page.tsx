@@ -3,23 +3,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SITE, SITE_NAME, pageMeta } from "@/seo";
 import { element, messages, pinyin, tenGod } from "@/i18n";
 import { TEN_GOD_THEME } from "@/engine/archetype";
 import { dayMasterExample, relationPhrase } from "@/learn/dayMaster";
 import { TEN_GOD_RULES, polarity, tenGodsFor } from "@/learn/tenGods";
 import { EL_KEY } from "../../ElementRadar";
 
-const URL = "https://easternrhythm.com/en/learn/ten-gods";
+const PATH = "/en/learn/ten-gods";
+const URL = SITE + PATH;
 const TITLE = "What are the Ten Gods in BaZi? The rule and a worked example";
 const DESCRIPTION =
   "The Ten Gods are ten names for how each stem in a BaZi chart relates to the Day Master: five element relations, each in a same-polarity and an opposite-polarity form.";
 const PUBLISHED = "2026-12-26";
 
-export const metadata: Metadata = {
-  title: `${TITLE} — Eastern Rhythm`,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-};
+export const metadata: Metadata = pageMeta(`${TITLE} — ${SITE_NAME}`, DESCRIPTION, PATH, "article");
 
 const stemPinyin = (stem: string) => pinyin(`${stem}子`).split(" ")[0];
 const zhHant = (term: string) => tenGod(term, "zh-Hant");

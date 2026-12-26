@@ -3,21 +3,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SITE, SITE_NAME, pageMeta } from "@/seo";
 import { cityName, messages, pinyin } from "@/i18n";
 import { equationRange, hhmm, hourBlocks, hourBoundaryExample, noonByCity, solarExample } from "@/learn/trueSolarTime";
 
-const URL = "https://easternrhythm.com/en/learn/true-solar-time";
+const PATH = "/en/learn/true-solar-time";
+const URL = SITE + PATH;
 const TITLE = "What is true solar time in BaZi? The two corrections, with an example";
 const DESCRIPTION =
   "True solar time is the time by the sun at your birthplace. A BaZi chart shifts the clock time for longitude and for the season before it picks the hour pillar. Worked example and a table by city.";
 const PUBLISHED = "2026-12-26";
 const TABLE_DATE = { year: 2026, month: 8, day: 15 };
 
-export const metadata: Metadata = {
-  title: `${TITLE} — Eastern Rhythm`,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-};
+export const metadata: Metadata = pageMeta(`${TITLE} — ${SITE_NAME}`, DESCRIPTION, PATH, "article");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const signed = (n: number, digits = 0) => (Number(n.toFixed(digits)) === 0 ? "0" : `${n < 0 ? "−" : "+"}${Math.abs(n).toFixed(digits)}`);

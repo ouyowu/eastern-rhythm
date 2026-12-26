@@ -2,18 +2,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SITE_NAME, pageMeta } from "@/seo";
 import { messages } from "@/i18n";
 
-const URL = "https://easternrhythm.com/en/learn";
+const PATH = "/en/learn";
 const TITLE = "BaZi basics: short explainers with worked examples";
 const DESCRIPTION =
   "Plain-English explainers of the terms in a BaZi (Four Pillars) chart: the Day Master, the Ten Gods and true solar time. Each example is calculated by the code that draws the charts.";
 
-export const metadata: Metadata = {
-  title: `${TITLE} — Eastern Rhythm`,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-};
+export const metadata: Metadata = pageMeta(`${TITLE} — ${SITE_NAME}`, DESCRIPTION, PATH, "website");
 
 const GUIDES = [
   {
