@@ -8,12 +8,7 @@ import "./globals.css";
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
 // Birth details travel in the query string: never send the address to other sites.
-export const metadata = {
-  title: "Eastern Rhythm — Decode Your Five-Element Energy & Daily Timing",
-  description:
-    "Astronomical true solar time BaZi chart, Five-Element balance, 10-year energy cycles, and daily wear color & timing ritual.",
-  referrer: "no-referrer" as const,
-};
+export const metadata = { referrer: "no-referrer" as const };
 
 export default async function RootLayout({
   children,
