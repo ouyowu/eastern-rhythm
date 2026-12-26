@@ -49,7 +49,9 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
 
       <article>
         <header className="learn-head">
-          <p className="kicker">BaZi basics</p>
+          <p className="kicker">
+            <Link href="/en/learn">BaZi basics</Link>
+          </p>
           <h1>What is a Day Master?</h1>
           <p className="learn-answer">
             Your Day Master is the Heavenly Stem of your day pillar, the top character in the day column of a BaZi
@@ -132,8 +134,8 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
               without knowing your birth time. The hour pillar is the part that needs a time.
             </li>
             <li>
-              <strong>Births near midnight are the exception.</strong> This site converts the clock time to true solar
-              time for the birthplace. In the example the clock said {pad(birth.time.hour)}:{pad(birth.time.minute)}{" "}
+              <strong>Births near midnight are the exception.</strong> This site converts the clock time to{" "}
+              <Link href="/en/learn/true-solar-time">true solar time</Link> for the birthplace. In the example the clock said {pad(birth.time.hour)}:{pad(birth.time.minute)}{" "}
               and true solar time was {chart.meta.trueSolarTime!.slice(11)} ({chart.meta.solarCorrectionMinutes} min).
               A correction like that can move a birth just after midnight back to the previous day, which changes the
               day pillar.
@@ -155,7 +157,7 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
           <h2>How the rest of the chart is read from it</h2>
           <p>
             Each element stands in one of five relations to the Day Master's element. Each relation has a Yang and a
-            Yin version, which gives the ten gods you see under the other pillars.
+            Yin version, which gives the <Link href="/en/learn/ten-gods">Ten Gods</Link> you see under the other pillars.
           </p>
           <div className="learn-table-wrap">
             <table className="learn-table">

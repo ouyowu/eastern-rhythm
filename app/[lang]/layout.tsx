@@ -44,7 +44,7 @@ export default async function RootLayout({
           <div className="site-footer-inner">
             <span className="footer-brand">Eastern Rhythm · Self-reflection and timing</span>
             <nav className="footer-links" aria-label="Footer">
-              <Link href="/en/learn/day-master">What is a Day Master?</Link>
+              <Link href="/en/learn">BaZi basics</Link>
               <Link href={`/${lang}/privacy`}>{t.privacy}</Link>
               <Link href={`/${lang}/terms`}>{t.terms}</Link>
             </nav>
