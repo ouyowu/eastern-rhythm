@@ -96,8 +96,9 @@ export default async function TenGodsGuide({ params }: { params: Promise<{ lang:
           </div>
           <p>
             Polarity alternates along the ten stems: <span className="han">甲</span> is Yang,{" "}
-            <span className="han">乙</span> is Yin, and so on. The elements produce one another in the order Wood,
-            Fire, Earth, Metal, Water, and each controls the one two steps ahead.
+            <span className="han">乙</span> is Yin, and so on. The <Link href="/en/learn/five-elements">five
+            elements</Link> produce one another in the order Wood, Fire, Earth, Metal, Water, and each controls the one two
+            steps ahead.
           </p>
         </section>
 

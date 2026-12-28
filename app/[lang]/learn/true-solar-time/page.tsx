@@ -139,7 +139,7 @@ export default async function TrueSolarTimeGuide({ params }: { params: Promise<{
         <section className="learn-section">
           <h2>When it changes the chart</h2>
           <p>
-            The hour pillar comes from twelve two-hour blocks, one per Earthly Branch. A correction matters when it
+            The <Link href="/en/learn/hour-pillar">hour pillar</Link> comes from twelve two-hour blocks, one per Earthly Branch. A correction matters when it
             carries the birth across one of these edges.
           </p>
           <div className="learn-table-wrap">

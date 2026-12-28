@@ -8,7 +8,7 @@ import { messages } from "@/i18n";
 const PATH = "/en/learn";
 const TITLE = "BaZi basics: short explainers with worked examples";
 const DESCRIPTION =
-  "Plain-English explainers of the terms in a BaZi (Four Pillars) chart: the Day Master, the Ten Gods and true solar time. Each example is calculated by the code that draws the charts.";
+  "Plain-English explainers of the terms in a BaZi (Four Pillars) chart: the Day Master, the Ten Gods, the five elements, stems and branches, luck pillars and more. Each example is calculated by the code that draws the charts.";
 
 export const metadata: Metadata = pageMeta(`${TITLE} — ${SITE_NAME}`, DESCRIPTION, PATH, "website");
 
@@ -27,6 +27,31 @@ const GUIDES = [
     href: "/en/learn/true-solar-time",
     title: "What is true solar time?",
     summary: "The time by the sun at your birthplace, and when using it changes the hour pillar or the day pillar.",
+  },
+  {
+    href: "/en/learn/stems-and-branches",
+    title: "Heavenly Stems and Earthly Branches",
+    summary: "The 10 stems, the 12 branches with their animals and hidden stems, and the 60 pairs they make.",
+  },
+  {
+    href: "/en/learn/five-elements",
+    title: "The five elements",
+    summary: "The generating and controlling cycles, and why a chart “missing” an element may still contain it.",
+  },
+  {
+    href: "/en/learn/hour-pillar",
+    title: "The hour pillar",
+    summary: "The twelve two-hour blocks, the table for the stem, births after 23:00 and unknown birth times.",
+  },
+  {
+    href: "/en/learn/luck-pillars",
+    title: "Luck pillars",
+    summary: "The 10-year cycles: how their direction and start age are worked out, step by step.",
+  },
+  {
+    href: "/en/learn/year-of-the-goat-2027",
+    title: "2027: the year of the Fire Goat",
+    summary: "When the 丁未 year starts, by city, and why Li Chun and Lunar New Year give two different dates.",
   },
 ];
 

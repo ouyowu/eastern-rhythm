@@ -65,8 +65,8 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
         <section className="learn-section">
           <h2>Where it sits in a chart</h2>
           <p>
-            A BaZi chart has four pillars: year, month, day and hour. Each pillar is two characters, a Heavenly Stem
-            on top and an Earthly Branch below. The stem of the day pillar is the Day Master.
+            A BaZi chart has four pillars: year, month, day and hour. Each pillar is two characters, a{" "}
+            <Link href="/en/learn/stems-and-branches">Heavenly Stem on top and an Earthly Branch below</Link>. The stem of the day pillar is the Day Master.
           </p>
           <p>
             This example is calculated by the same code that draws every chart on this site, for a birth on{" "}
@@ -133,7 +133,8 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
           <ul className="learn-list">
             <li>
               <strong>Your birth date is enough.</strong> The Day Master comes from the day pillar, so you can find it
-              without knowing your birth time. The hour pillar is the part that needs a time.
+              without knowing your birth time. The{" "}
+              <Link href="/en/learn/hour-pillar">hour pillar</Link> is the part that needs a time.
             </li>
             <li>
               <strong>Births near midnight are the exception.</strong> This site converts the clock time to{" "}
@@ -158,7 +159,7 @@ export default async function DayMasterGuide({ params }: { params: Promise<{ lan
         <section className="learn-section">
           <h2>How the rest of the chart is read from it</h2>
           <p>
-            Each element stands in one of five relations to the Day Master's element. Each relation has a Yang and a
+            Each of the <Link href="/en/learn/five-elements">five elements</Link> stands in one of five relations to the Day Master's element. Each relation has a Yang and a
             Yin version, which gives the <Link href="/en/learn/ten-gods">Ten Gods</Link> you see under the other pillars.
           </p>
           <div className="learn-table-wrap">

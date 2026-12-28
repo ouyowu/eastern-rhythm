@@ -403,6 +403,23 @@ select.field-input {
 .learn-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 22px; background: var(--ink); color: #ffffff; text-decoration: none; font-weight: 500; }
 .learn-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
 .learn .disclaimer { padding-left: 0; padding-right: 0; margin-top: 40px; }
+.learn-figure { max-width: 620px; margin: 28px 0; }
+.learn-figure svg { display: block; width: 100%; height: auto; }
+.learn-figure figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.fig-text { font: 400 13px var(--sans); fill: var(--ink); }
+.fig-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 6; }
+.fig-strong { font-weight: 600; }
+.fig-han { font-family: var(--han); font-weight: 600; fill: var(--ink); }
+.fig-el { fill: var(--el-bg); }
+.fig-on { fill: var(--el-on); }
+.fig-ink { fill: var(--ink); }
+.fig-gap { stroke: var(--paper); stroke-width: 2; }
+.fig-box { fill: var(--paper); stroke: var(--ink); }
+.fig-line { stroke: var(--ink); stroke-width: 1.5; }
+.fig-hair { stroke: var(--hair); }
+.fig-dash { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.fig-outline { fill: none; stroke: var(--ink); stroke-width: 3; }
+.learn-table mark { background: var(--ink); color: #ffffff; padding: 2px 4px; }
 
 @media (max-width: 820px) {
   .cover { min-height: 0; padding-bottom: 24px; }
