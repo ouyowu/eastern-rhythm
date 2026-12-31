@@ -9,7 +9,12 @@ export function proxy(request: NextRequest) {
     request.nextUrl.pathname = pathname.replace(/^\/zh-Hant/, "/en");
     return NextResponse.redirect(request.nextUrl);
   }
-  request.nextUrl.pathname = `/en${pathname === "/" ? "" : pathname}`;
+  if (pathname === "/") {
+    // Permanent (user decision 2026-12-31): /en is the home page. Other paths stay temporary.
+    request.nextUrl.pathname = "/en";
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+  request.nextUrl.pathname = `/en${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 
